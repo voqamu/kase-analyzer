@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Акции, фонды и облигации KASE и AIX — анализ и вероятностный прогноз</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --surface-2: #f3f3f3;
+  --ink: #191919; --ink-2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --border: rgba(11,11,11,0.10);
+  --s1: #257de0; --s1-soft: #cce3fd;
+  --ord-1: #84b9f3; --ord-2: #257de0; --ord-3: #0f4a96;
+  --neutral-bar: #a8a8a8;
+  --good: #0aac23; --warn: #fbb315; --crit: #dc3c3d; --none: #b5b5b5; --neg: #ec4647;
+  --up: #006c10; --down: #c22f30;
+  --focus: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --surface-2: #232323;
+    --ink: #efefef; --ink-2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --border: rgba(255,255,255,0.10);
+    --s1: #338ced; --s1-soft: #1b3a5e;
+    --ord-1: #1757ac; --ord-2: #338ced; --ord-3: #9dc8f7;
+    --neutral-bar: #6b6b6b;
+    --none: #5c5c5c; --neg: #eb6263;
+    --up: #53c556; --down: #eb6263;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1500px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 24px; margin: 0 0 4px; font-weight: 650; }
+h2 { font-size: 18px; margin: 40px 0 6px; font-weight: 650; }
+h3 { font-size: 15px; margin: 20px 0 8px; font-weight: 600; }
+.sub { color: var(--ink-2); margin: 0 0 16px; }
+.muted { color: var(--ink-2); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.warning { border-left: 3px solid var(--warn); padding: 10px 14px; background: var(--surface); border-radius: 6px;
+  margin: 12px 0 20px; color: var(--ink); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.tile .v { font-size: 26px; font-weight: 650; margin-top: 2px; }
+.tile .l { color: var(--ink-2); font-size: 13px; }
+.tile .h { color: var(--ink-2); font-size: 12px; margin-top: 4px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.filters #cAmt, .filters input[type=date] { font: inherit; padding: 7px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.filters #cAmt { width: 120px; font-variant-numeric: tabular-nums; }
+.guide ol { margin: 6px 0 4px 18px; padding: 0; max-width: 900px; } .guide li { margin: 5px 0; }
+.calc-row td { cursor: pointer; }
+.filters input[type=search], .filters select { font: inherit; padding: 7px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.filters input[type=search] { min-width: 260px; }
+.filters label { display: flex; gap: 6px; align-items: center; color: var(--ink-2); }
+.count { margin-left: auto; color: var(--ink-2); }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 7px 8px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--grid); }
+#tbl th, #bTbl th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
+#tbl th, #tbl td, #bTbl th, #bTbl td { padding: 7px 6px; }
+#tbl .name, #bTbl .name { max-width: 175px; }
+#tbl .seg, #bTbl .seg { white-space: normal; display: inline-block; max-width: 118px; line-height: 1.3; }
+th { position: sticky; top: 0; background: var(--surface); font-weight: 600; font-size: 12.5px; color: var(--ink-2);
+  cursor: pointer; user-select: none; }
+th:hover { color: var(--ink); }
+th .arrow { font-size: 10px; margin-left: 3px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface-2); }
+tbody tr:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.code { font-weight: 650; }
+.name { max-width: 220px; overflow: hidden; text-overflow: ellipsis; display: block; color: var(--ink-2); font-size: 12.5px; }
+.up { color: var(--up); } .down { color: var(--down); }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
+.badge i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.badge .ic { font-size: 10px; width: 10px; text-align: center; }
+.score { display: inline-flex; align-items: center; gap: 6px; }
+.score .bar { width: 44px; height: 6px; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.score .bar span { display: block; height: 100%; background: var(--s1); border-radius: 0 3px 3px 0; }
+.seg { font-size: 12px; color: var(--ink-2); }
+.tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; z-index: 50;
+  white-space: nowrap; display: none; }
+.tip b { font-weight: 650; }
+/* модальное окно */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; z-index: 20; overflow-y: auto; padding: 32px 16px; }
+.overlay.open { display: block; }
+.modal { background: var(--surface); max-width: 1000px; margin: 0 auto; border-radius: 12px; padding: 22px 24px 28px;
+  position: relative; border: 1px solid var(--border); }
+.close { position: absolute; top: 14px; right: 14px; background: none; border: 1px solid var(--border); color: var(--ink);
+  border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+.kv { display: grid; grid-template-columns: auto auto; gap: 4px 16px; }
+.kv div:nth-child(odd) { color: var(--ink-2); }
+.kv div:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; }
+.chartbox { position: relative; }
+.chartbox svg { display: block; width: 100%; overflow: visible; }
+.chartbox text { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chartbox .lbl { fill: var(--ink); font-size: 12px; }
+.ranges { display: flex; gap: 4px; margin: 0 0 6px; }
+.ranges button { font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.ranges button.on { background: var(--surface-2); color: var(--ink); font-weight: 600; }
+.small { font-size: 12.5px; }
+.notes li { margin: 3px 0; }
+.method p, .method li { max-width: 860px; }
+details summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin: 6px 0; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.legend i { width: 12px; height: 3px; display: inline-block; border-radius: 2px; }
+.mini text { font-size: 10px; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; }
+.nav a { color: var(--s1); }
+.pform { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-end; }
+.pform label { display: grid; gap: 4px; font-size: 12.5px; color: var(--ink-2); }
+.pform input { font: inherit; font-size: 14px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.pform input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+[hidden] { display: none !important; }
+.preset:disabled { opacity: .5; cursor: default; }
+.preset { font: inherit; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--ink); cursor: pointer; }
+.preset[aria-pressed=true] { border-color: var(--s1); background: var(--s1-soft); font-weight: 600; }
+.preset:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.linkbtn { font: inherit; background: none; border: 0; padding: 0; color: var(--s1); cursor: pointer; text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Акции, паи, ETF и облигации на биржах Казахстана (KASE и AIX)</h1>
+  <p class="sub" id="subtitle"></p>
+
+  <div class="warning">
+    <b>Это аналитический инструмент, а не инвестиционная рекомендация.</b>
+    Точно предсказать цену акции невозможно. Прогноз здесь — диапазон вероятных исходов,
+    рассчитанный по прошлому поведению цены. Реальность может выйти за его пределы. Решения о покупке
+    принимайте сами, при необходимости — с лицензированным консультантом.
+  </div>
+
+  <details class="card guide" id="guide">
+    <summary>Как пользоваться этой страницей</summary>
+    <ol>
+      <li><b>«Мой портфель»</b>: запишите свои покупки, и страница посчитает прибыль, сравнит её с депозитом и покажет ближайшие выплаты.
+        Если продали бумагу, удалите её или уменьшите количество и сумму.</li>
+      <li><b>Калькулятор «Что было бы, если бы я вложил»</b> (ниже). Введите сумму и выберите, когда вы бы купили.
+        Он покажет, сколько денег было бы сейчас по каждой бумаге, и сравнит с депозитом, долларами и индексом.</li>
+      <li><b>Таблица «Все бумаги»</b>: текущие показатели и прогноз на год. Нажатие на заголовок столбца сортирует,
+        фильтры над таблицей помогают выбрать сегмент или только акции / только фонды.</li>
+      <li><b>Нажмите на любую строку</b>, чтобы открыть карточку: график цены (можно выбрать период),
+        сценарии на год, дивиденды, показатели.</li>
+      <li><b>Как читать прогноз.</b> «Медиана» — средний сценарий. Синяя линия — от плохого до хорошего
+        (в 80% сценариев результат внутри неё). «P(&gt; ставки)» — шанс заработать больше, чем на депозите.
+        Наведите мышь на заголовок столбца, чтобы увидеть пояснение.</li>
+      <li><b>Облигации</b> — отдельная таблица с бумагами KASE и AIX: купон, дата погашения, доходность к погашению
+        и оценка риска эмитента. В калькуляторе выберите тип «Облигации», чтобы посчитать, сколько принесли бы
+        купоны плюс изменение цены.</li>
+      <li><b>Дорого или дёшево.</b> В таблице акций столбцы P/E, P/B и ROE посчитаны по отчётности компаний:
+        за сколько лет прибыль окупит цену, во сколько раз компания дороже своего капитала и сколько она на нём зарабатывает.
+        Подробнее — в карточке акции, раздел «Отчётность компании».</li>
+      <li><b>Кнопка «★ Лучшие» над облигациями</b> оставляет часто торгуемые выпуски с невысоким риском.
+        Нажмите её ещё раз, чтобы увидеть все. Столбец «Если ставки +1» показывает, насколько подешевеет облигация, если ставки вырастут.</li>
+      <li><b>«Дневник прогнозов»</b> показывает, что модель обещала и что вышло. Чтобы он накапливался, обновляйте отчёт хотя бы раз в месяц.</li>
+      <li><b>«Проверка модели на истории»</b> внизу показывает, насколько модель угадывала раньше.
+        Это лучший ответ на вопрос «можно ли ей доверять».</li>
+      <li><b>Обновить данные:</b> двойной щелчок по файлу <code>Обновить отчёт.bat</code> в папке программы.
+        Он скачает свежие цены и откроет обновлённую страницу.</li>
+    </ol>
+  </details>
+
+  <nav class="nav" aria-label="Разделы страницы"><a href="#pfH">Мой портфель</a><a href="#calcH">Если бы я вложил</a><a href="#stocksH">Акции и фонды</a>
+    <a href="#bondsH">Облигации</a><a href="#diaryH">Дневник прогнозов</a><a href="#btH">Проверка на истории</a><a href="#methodH">Как это считается</a></nav>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2 id="pfH">Мой портфель</h2>
+  <p class="sub">Запишите, что и когда купили: страница покажет, сколько это стоит сейчас, сколько вы заработали и когда придут купоны.</p>
+  <div class="card">
+    <form class="pform" id="pFormEl" autocomplete="off" novalidate>
+      <label>Бумага<input id="pSec" list="pList" placeholder="Код, например HSBK" style="width:220px"></label><datalist id="pList"></datalist>
+      <label>Количество, штук<input id="pQty" type="text" inputmode="decimal" style="width:120px"></label>
+      <label>Дата покупки<input id="pDate" type="date"></label>
+      <label><span>Заплатили всего<span id="pCostCur"></span></span><input id="pCost" type="text" inputmode="decimal" style="width:150px"></label>
+      <button class="preset" id="pAdd" type="submit">Добавить</button><button class="preset" id="pCancel" type="button" hidden>Отмена</button>
+    </form>
+    <p class="small muted" id="pHint" style="margin:8px 0 0;min-height:1.4em"></p>
+    <p class="small down" id="pErr" role="alert" style="margin:4px 0 0"></p>
+  </div>
+  <p class="muted" id="pEmpty" style="margin:12px 0">Пока пусто. Добавьте первую покупку здесь или кнопкой «+ В мой портфель» в карточке любой бумаги.</p>
+  <div id="pBody" hidden>
+    <div class="tiles" id="pTiles"></div>
+    <div id="pWarn"></div>
+    <div class="tablewrap"><table id="pTbl"></table></div>
+    <h3>Ближайшие выплаты</h3>
+    <div id="pNext"></div>
+  </div>
+  <div class="filters"><label for="pCur" style="color:var(--ink)">Показывать в</label>
+    <select id="pCur"><option value="KZT">₸ тенге</option><option value="USD">$ доллары</option></select>
+    <button class="preset" type="button" id="pExport">Сохранить копию</button><button class="preset" type="button" id="pImport">Загрузить из копии</button>
+    <input type="file" id="pFile" accept=".json,application/json" hidden></div>
+  <p class="small" id="pMsg" role="status" style="margin:0 0 8px"></p>
+  <p class="small muted" id="pStore"></p>
+
+  <h2 id="calcH">Что было бы, если бы я вложил</h2>
+  <p class="sub">Покупка по цене на выбранную дату, продажа по последней цене. Дивиденды учтены, деньги конвертируются
+    по официальному курсу Нацбанка РК на дату покупки и на сегодня. Комиссии брокера и налоги не учтены.</p>
+  <div class="card">
+    <div class="filters" style="margin:0 0 10px">
+      <label for="cAmt" style="color:var(--ink)">Сумма</label>
+      <input type="text" inputmode="decimal" id="cAmt" value="1000" aria-label="Сумма">
+      <select id="cCur" aria-label="Валюта"><option value="USD">$ доллары</option><option value="KZT">₸ тенге</option></select>
+      <span style="margin-left:12px;color:var(--ink)">вложил</span>
+      <div class="ranges" id="cPer" style="margin:0"></div>
+      <input type="date" id="cDate" aria-label="Дата покупки">
+    </div>
+    <div class="filters" style="margin:0">
+      <select id="cCls" aria-label="Тип бумаг"><option value="">Акции и фонды</option><option>Акции</option><option>Фонды</option><option>Облигации</option></select>
+      <label title="Иначе цена может быть устаревшей: по бумаге могли не торговаться месяцами"><input type="checkbox" id="cLiq" checked> только бумаги со сделками и в дату покупки, и в последний месяц</label>
+      <label title="Резкий скачок цены часто означает нераспознанный сплит или ошибку в данных"><input type="checkbox" id="cRel" checked> скрыть бумаги с подозрительными скачками цены</label>
+      <label><input type="checkbox" id="cDiv" checked> учитывать дивиденды</label>
+    </div>
+  </div>
+  <div class="tiles" id="cTiles"></div>
+  <div class="tablewrap"><table id="cTbl"><thead></thead><tbody></tbody></table></div>
+  <p class="small muted" id="cFoot"></p>
+
+  <h2 id="stocksH">Все бумаги</h2>
+  <p class="sub">Нажмите на строку, чтобы открыть карточку бумаги. Нажатие на заголовок столбца меняет сортировку.</p>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Поиск по коду, компании или фонду" aria-label="Поиск">
+    <select id="cls" aria-label="Тип бумаг">
+      <option value="">Акции и фонды</option><option>Акции</option><option>Фонды</option>
+    </select>
+    <select id="seg" aria-label="Сегмент"><option value="">Все сегменты</option></select>
+    <select id="sig" aria-label="Сигнал">
+      <option value="">Любой сигнал</option>
+      <option>благоприятный</option><option>нейтральный</option><option>неблагоприятный</option><option>нет оценки</option>
+    </select>
+    <label><input type="checkbox" id="onlyEl" checked> только с прогнозом</label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="legend">
+    <span><svg width="64" height="12" aria-hidden="true"><line x1="4" x2="60" y1="6" y2="6" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="6" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></svg>
+      Прогноз на год: линия — диапазон 10–90% сценариев, точка — медиана</span>
+    <span><svg width="14" height="12" aria-hidden="true"><line x1="7" x2="7" y1="0" y2="12" stroke="var(--ink-2)" stroke-dasharray="2 2"/></svg> безрисковая ставка</span>
+  </div>
+  <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+
+  <h2 id="bondsH">Облигации (KASE и AIX)</h2>
+  <p class="sub">Облигация — это долг: вы даёте деньги компании или государству, вам платят купоны (проценты)
+    и в дату погашения возвращают номинал. Главная цифра — <b>доходность к погашению</b>: сколько процентов в год
+    вы получите, если купите сейчас по текущей цене и продержите до конца, при условии что эмитент заплатит всё вовремя.
+    Чем выше доходность по сравнению с гособлигациями, тем больше рынок сомневается в эмитенте.</p>
+  <div class="tiles" id="bTiles"></div>
+  <div class="filters">
+    <button type="button" class="preset" id="bBest" aria-pressed="true">★ Лучшие</button>
+    <input type="search" id="bq" placeholder="Поиск по коду, эмитенту или ISIN" aria-label="Поиск облигаций">
+    <select id="bEx" aria-label="Биржа"><option value="">KASE и AIX</option><option>KASE</option><option>AIX</option></select>
+    <select id="bCur" aria-label="Валюта"><option value="">Любая валюта</option></select>
+    <select id="bCat" aria-label="Эмитент"><option value="">Все эмитенты</option></select>
+    <select id="bRisk" aria-label="Риск"><option value="">Любой риск</option></select>
+    <label title="Были сделки хотя бы в 5 дней за год и последняя — не позже 3 месяцев назад. Иначе цена может быть устаревшей, а купить или продать — трудно"><input type="checkbox" id="bLiq" checked> только торгуемые</label>
+    <label title="На AIX часть выпусков доступна только профессиональным (квалифицированным) инвесторам"><input type="checkbox" id="bRetail"> только доступные обычным инвесторам</label>
+    <span class="count" id="bCount"></span>
+  </div>
+  <p class="small muted" id="bBestNote" style="margin:0 0 10px"></p>
+  <div class="tablewrap"><table id="bTbl"><thead></thead><tbody></tbody></table></div>
+  <p class="small muted" id="bFoot"></p>
+
+  <h2 id="diaryH">Дневник прогнозов</h2>
+  <p class="sub">При каждом обновлении программа записывает свои прогнозы, а позже сверяет их с тем, что вышло на самом деле. Прошлые записи она не меняет.
+    Это честнее проверки на истории: модель не знает будущего, а бумаги, ушедшие с биржи, остаются на виду.</p>
+  <div id="diary"></div>
+
+  <h2 id="btH">Проверка модели на истории</h2>
+  <p class="sub" id="btSub"></p>
+  <div id="bt"></div>
+
+  <h2 id="methodH">Как это считается</h2>
+  <div class="method card" id="method"></div>
+</div>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal" id="modal"></div>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+// ------------------------------------------------------------------ форматирование
+const nf = (d) => new Intl.NumberFormat('ru-RU', {minimumFractionDigits: d, maximumFractionDigits: d});
+const fmtNum = (x, d = 2) => x == null || isNaN(x) ? '—' : nf(d).format(x);
+const fmtPct = (x, d = 1, sign = false) => {
+  if (x == null || isNaN(x)) return '—';
+  const v = Number((x * 100).toFixed(d));
+  return (sign && v > 0 ? '+' : '') + nf(d).format(v === 0 ? 0 : v) + '%';
+};
+const fmtPrice = (x) => x == null ? '—' : nf(x >= 1000 ? 0 : 2).format(x);
+const fmtBig = (x) => x == null ? '—' : x >= 1e12 ? nf(2).format(x / 1e12) + ' трлн' : x >= 1e9 ? nf(1).format(x / 1e9) + ' млрд'
+  : x >= 1e6 ? nf(1).format(x / 1e6) + ' млн' : nf(0).format(x);
+const fmtDate = (s) => s ? s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4) : '—';
+const parseNum = (s) => { // «1 234,56», «1234.56», «1,234.56» → 1234.56; не число → NaN
+  let t = String(s ?? '').replace(/[\s\u00a0\u202f]/g, ''); if (!t) return NaN;
+  const c = t.lastIndexOf(','), p = t.lastIndexOf('.');
+  if (c >= 0 && p >= 0) t = c > p ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '');
+  else if (c >= 0) t = t.indexOf(',') === c ? t.replace(',', '.') : t.replace(/,/g, '');
+  else if (t.indexOf('.') !== p) t = t.replace(/\./g, '');
+  return /^\d*\.?\d+$|^\d+\.$/.test(t) ? +t : NaN;
+};
+const cls = (x) => x == null ? '' : x > 0 ? 'up' : x < 0 ? 'down' : '';
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const cur = (s) => s.currency === 'USD' ? '$' : '₸';
+const rfOf = (s) => (s.currency === 'USD' ? DATA.rf_usd : DATA.rf_kzt) / 100;
+
+const SIG = {
+  'благоприятный':   {c: 'var(--good)', ic: '▲', o: 0},
+  'нейтральный':     {c: 'var(--warn)', ic: '●', o: 1},
+  'неблагоприятный': {c: 'var(--crit)', ic: '▼', o: 2},
+  'нет оценки':      {c: 'var(--none)', ic: '–', o: 3},
+};
+const badge = (s) => { const m = SIG[s] || SIG['нет оценки'];
+  return `<span class="badge"><i style="background:${m.c}"></i>${esc(s)}</span>`; };
+
+// ------------------------------------------------------------------ подсказка
+const tip = document.getElementById('tip');
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.display = 'block';
+  const r = tip.getBoundingClientRect();
+  let x = ev.pageX + 14, y = ev.pageY + 14;
+  if (x + r.width > window.scrollX + innerWidth - 8) x = ev.pageX - r.width - 14;
+  if (y + r.height > window.scrollY + innerHeight - 8) y = ev.pageY - r.height - 14;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+const hideTip = () => { tip.style.display = 'none'; };
+
+// ------------------------------------------------------------------ шапка
+const S = DATA.stocks;
+const elig = S.filter(s => s.eligible);
+document.getElementById('subtitle').textContent =
+  `Данные kase.kz на ${fmtDate(DATA.asof)} (загружены ${DATA.fetched_at.replace('T', ' ')}). ` +
+  `Бумаг в списке: ${S.length}; с достаточной историей и ликвидностью для прогноза: ${elig.length}. ` +
+  `Облигаций KASE и AIX: ${(DATA.bonds && DATA.bonds.rows || []).length}.`;
+
+const bt = DATA.backtest;
+const nFunds = S.filter(s => s.asset_class === 'Фонды').length;
+const tiles = [
+  {l: 'Бумаг в списке KASE', v: S.length, h: `акций и расписок: ${S.length - nFunds} (в т.ч. KASE Global: ${S.filter(s => s.segment === 'KASE Global').length}); паёв и ETF: ${nFunds}`},
+  {l: 'С прогнозом', v: elig.length, h: 'остальные торгуются слишком редко или имеют ненадёжные цены'},
+  {l: 'Безрисковая ставка в тенге (TONIA)', v: nf(2).format(DATA.rf_kzt) + '%', h: `для долларовых бумаг: ${nf(1).format(DATA.rf_usd)}%`},
+  {l: 'Благоприятный сигнал', v: S.filter(s => s.signal === 'благоприятный').length, h: 'вероятность обогнать ставку ≥ 58%'},
+];
+if (bt.ok) tiles.push({l: 'Верхняя треть рейтинга в прошлом', v: fmtPct(bt.top_avg, 0, true),
+  h: `средняя доходность за год против ${fmtPct(bt.low_avg, 0, true)} у нижней трети (${bt.period})`});
+document.getElementById('tiles').innerHTML = tiles.map(t =>
+  `<div class="card tile"><div class="l">${t.l}</div><div class="v">${t.v}</div><div class="h">${t.h}</div></div>`).join('');
+
+// ------------------------------------------------------------------ мини-диапазон в таблице
+const MINI = {lo: -0.6, hi: 1.0, w: 96, h: 18};
+function miniRange(s) {
+  const f = s.forecast; if (!f || !s.eligible) return '<span class="muted">—</span>';
+  const x = v => 4 + (Math.max(MINI.lo, Math.min(MINI.hi, v)) - MINI.lo) / (MINI.hi - MINI.lo) * (MINI.w - 8);
+  const rf = rfOf(s);
+  return `<svg class="mini" width="${MINI.w}" height="${MINI.h}" role="img" aria-label="Диапазон ${fmtPct(f.p10, 0)} … ${fmtPct(f.p90, 0)}, медиана ${fmtPct(f.p50, 0)}">
+    <line x1="${x(0)}" x2="${x(0)}" y1="2" y2="${MINI.h - 2}" stroke="var(--axis)"/>
+    <line x1="${x(rf)}" x2="${x(rf)}" y1="2" y2="${MINI.h - 2}" stroke="var(--ink-2)" stroke-dasharray="2 2"/>
+    <line x1="${x(f.p10)}" x2="${x(f.p90)}" y1="9" y2="9" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="${x(f.p50)}" cy="9" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></svg>`;
+}
+
+// ------------------------------------------------------------------ отчётность
+const FUND = s => s.fund || {};
+const fmtX = x => x == null ? '—' : x >= 100 ? '>100' : nf(1).format(x);
+const fundDash = (s, why) => s.fund ? `<span class="muted" title="${esc(why || s.fund.note || 'нет данных')}">—</span>` : '—';
+const raz = n => { const a = n % 100, b = n % 10; return b >= 2 && b <= 4 && !(a >= 12 && a <= 14) ? 'раза' : 'раз'; };
+const fmtTimes = g => { if (g == null) return '—';
+  const up = Math.round(1 + g), dn = Math.round(1 / (1 + g));
+  return g >= 4 ? `в ${nf(0).format(up)} ${raz(up)} больше` : g <= -0.8 ? `в ${nf(0).format(dn)} ${raz(dn)} меньше` : fmtPct(g, 0, true); };
+const signBig = x => x == null ? '—' : (x < 0 ? '−' : '') + fmtBig(Math.abs(x)) + ' ₸';
+function fundBlock(s) { // раздел карточки «Отчётность компании»
+  const f = s.fund; if (!f) return '';
+  const head = '<h3>Отчётность компании</h3>';
+  if (!f.report_date) return head + `<p class="muted">${esc(f.note || 'Нет данных.')}</p>`;
+  const peers = [...new Map(S.filter(x => FUND(x).pe != null).reverse().map(x => [x.org_code, FUND(x).pe])).values()].sort((a, b) => a - b);
+  const med = peers.length ? (peers[(peers.length - 1) >> 1] + peers[peers.length >> 1]) / 2 : null;
+  const rf = DATA.rf_kzt / 100;
+  const say = f.pe == null ? '' : `<p>На каждые <b>100 ₸</b> цены ${f.via ? 'обыкновенной акции ' + esc(f.via) : 'этой акции'} компания ${esc(f.basis)} заработала <b>${nf(1).format(f.earn_yield * 100)} ₸</b> прибыли.
+    Для сравнения, 100 ₸ на депозите под TONIA дают ${nf(1).format(rf * 100)} ₸ в год. Прибыль компании — это не выплата вам:
+    часть идёт на дивиденды, остальное остаётся в бизнесе.</p>`;
+  const lossNow = f.profit_ttm != null && f.profit_ttm <= 0;
+  const kv = f.profit_ttm == null && f.equity == null ? [] : [
+    [`Чистая прибыль ${esc(f.basis || '')}`, `<span class="${lossNow ? 'down' : ''}">${signBig(f.profit_ttm)}</span>`],
+    [/^за \d{4} год/.test(f.basis || '') ? 'Годом раньше' : 'Год назад', signBig(f.profit_prev)],
+    [/^за \d{4} год/.test(f.basis || '') ? `Изменение прибыли (${f.basis.slice(3, 7)} к ${f.basis.slice(3, 7) - 1})` : 'Изменение прибыли', f.profit_growth != null ? `<span class="${cls(f.profit_growth)}">${fmtTimes(f.profit_growth)}</span>`
+      : lossNow && f.profit_prev > 0 ? '<span class="down">была прибыль, стал убыток</span>' : f.profit_ttm > 0 && f.profit_prev <= 0 && f.profit_prev != null ? '<span class="up">был убыток, стала прибыль</span>' : '—'],
+    ['P/E (цена к прибыли)', fmtX(f.pe) + (f.pe != null && med != null ? ` <span class="muted">(медиана по KASE ${nf(1).format(med)})</span>` : '')],
+    ['P/B (цена к капиталу)', f.pb != null ? fmtNum(f.pb, 2) : '—'],
+    ['Рентабельность капитала (ROE)', fmtPct(f.roe, 1)],
+    ['Обязательства к капиталу', f.leverage != null ? nf(1).format(f.leverage) + ' <span class="muted" title="У банков и финансовых компаний это отношение всегда высокое: вклады клиентов — тоже обязательства">ⓘ</span>' : '—'],
+  ];
+  const yrs = (f.years || []).slice().reverse();
+  return head + `<p class="small muted">Последний отчёт: ${esc(f.period)}${f.audited ? ', аудированный' : ''}. Источник — сводная отчётность на kase.kz.</p>
+    ${[f.note, f.pe == null && f.pe_note, f.pb == null && f.pb_note !== f.pe_note && f.pb_note].filter(Boolean).map(n => `<div class="warning small">${esc(n[0].toUpperCase() + n.slice(1))}.</div>`).join('')}
+    ${f.via ? `<p class="small muted">Это расписка. P/E и P/B посчитаны по обыкновенной акции ${esc(f.via)}.</p>` : ''}${say}
+    <div class="kv">${kv.map(([a, b]) => `<div>${a}</div><div>${b}</div>`).join('')}</div>
+    ${yrs.length ? `<div class="tablewrap" style="margin-top:10px"><table class="small"><thead><tr style="cursor:default"><th>Год</th><th class="num">Чистая прибыль</th><th class="num">Капитал на конец года</th></tr></thead><tbody>
+      ${yrs.map(y => `<tr style="cursor:default"><td>${y.year}</td><td class="num ${y.profit < 0 ? 'down' : ''}">${signBig(y.profit)}</td><td class="num">${signBig(y.equity)}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+}
+
+// ------------------------------------------------------------------ таблица
+const COLS = [
+  {k: 'code', l: 'Бумага', v: s => s.code, r: s => `<span class="code">${esc(s.code)}</span><span class="name" title="${esc(s.full_name)}">${esc(s.name)}</span>`},
+  {k: 'segment', l: 'Сегмент', v: s => s.segment, r: s => `<span class="seg" title="${esc(s.kind || '')}">${esc(s.segment.replace(' площадка', ''))}${/привилег/.test(s.kind || '') ? '<br>привилег.' : ''}</span>`},
+  {k: 'price', l: 'Цена', n: 1, v: s => s.price, r: s => s.price == null ? '—' : fmtPrice(s.price) + ' ' + cur(s)},
+  {k: 'ret_1y', l: 'За год', n: 1, t: 'Изменение цены за 12 месяцев (без дивидендов)', v: s => s.ret_1y, r: s => `<span class="${cls(s.ret_1y)}">${fmtPct(s.ret_1y, 1, true)}</span>`},
+  {k: 'cagr_3y', l: '3 года, в год', n: 1, t: 'Среднегодовой рост цены за 3 года', v: s => s.cagr_3y, r: s => `<span class="${cls(s.cagr_3y)}">${fmtPct(s.cagr_3y, 1, true)}</span>`},
+  {k: 'div_yield', l: 'Дивиденды', n: 1, t: 'Дивиденды с датой фиксации за последние 12 месяцев, % от текущей цены', v: s => s.div_yield, r: s => s.div_yield ? fmtPct(s.div_yield, 1) : '—'},
+  {k: 'pe', l: 'P/E', n: 1, t: 'Цена акции, делённая на прибыль компании за 12 месяцев в расчёте на одну акцию: за сколько лет прибыль окупит цену. Меньше — дешевле, но низкий P/E часто значит, что рынок ждёт падения прибыли', v: s => FUND(s).pe,
+    r: s => FUND(s).pe != null ? fmtX(FUND(s).pe) : fundDash(s, FUND(s).pe_note)},
+  {k: 'pb', l: 'P/B', n: 1, t: 'Цена акции, делённая на собственный капитал компании в расчёте на одну акцию. Меньше 1 — биржа ценит компанию дешевле, чем её капитал по отчётности', v: s => FUND(s).pb,
+    r: s => FUND(s).pb != null ? fmtNum(FUND(s).pb, 2) : fundDash(s, FUND(s).pb_note)},
+  {k: 'roe', l: 'ROE', n: 1, t: 'Рентабельность капитала: прибыль за 12 месяцев к среднему собственному капиталу. Выше — компания эффективнее зарабатывает', v: s => FUND(s).roe,
+    r: s => FUND(s).roe != null ? `<span class="${cls(FUND(s).roe)}">${fmtPct(FUND(s).roe, 0)}</span>` : fundDash(s)},
+  {k: 'vol', l: 'Риск (волат.)', n: 1, t: 'Годовой разброс доходности (стандартное отклонение). Чем выше — тем рискованнее', v: s => s.vol, r: s => fmtPct(s.vol, 0)},
+  {k: 'max_drawdown', l: 'Просадка', n: 1, t: 'Самое глубокое падение от пика за 3 года', v: s => s.max_drawdown, r: s => fmtPct(s.max_drawdown, 0)},
+  {k: 'trade_days_1y', l: 'Дней торгов', n: 1, t: 'Сколько торговых дней из ~250 за последний год были сделки. Мало — трудно купить/продать по справедливой цене', v: s => s.trade_days_1y, r: s => s.trade_days_1y ?? '—'},
+  {k: 'p50', l: 'Прогноз на год', t: 'Медиана сценариев полной доходности (цена + дивиденды) через год и диапазон 10–90%', n: 1, v: s => s.eligible && s.forecast ? s.forecast.p50 : null,
+    r: s => `<span style="display:inline-flex;align-items:center;gap:8px">${miniRange(s)}<span style="min-width:48px;display:inline-block">${s.eligible && s.forecast ? fmtPct(s.forecast.p50, 0, true) : ''}</span></span>`},
+  {k: 'prob', l: 'P(> ставки)', n: 1, t: 'Доля сценариев, где акция за год заработает больше безрисковой ставки', v: s => s.eligible && s.forecast ? s.forecast.prob_beat_rf : null, r: s => s.eligible && s.forecast ? fmtPct(s.forecast.prob_beat_rf, 0) : '—'},
+  {k: 'score', l: 'Рейтинг', n: 1, t: 'Сводная оценка 0–100 относительно других акций (см. «Как это считается»)', v: s => s.score,
+    r: s => s.score == null ? '—' : `<span class="score">${nf(0).format(s.score)}<span class="bar"><span style="width:${s.score}%"></span></span></span>`},
+  {k: 'signal', l: 'Сигнал модели', v: s => (SIG[s.signal] || SIG['нет оценки']).o, r: s => badge(s.signal)},
+];
+let sortKey = 'score', sortDir = -1;
+const segSel = document.getElementById('seg');
+[...new Set(S.map(s => s.segment))].sort().forEach(x => segSel.insertAdjacentHTML('beforeend', `<option>${esc(x)}</option>`));
+
+function renderHead() {
+  document.querySelector('#tbl thead').innerHTML = '<tr>' + COLS.map(c =>
+    `<th class="${c.n ? 'num' : ''}" data-k="${c.k}" title="${esc(c.t || '')}" aria-sort="${c.k === sortKey ? (sortDir > 0 ? 'ascending' : 'descending') : 'none'}">${c.l}<span class="arrow">${c.k === sortKey ? (sortDir > 0 ? '▲' : '▼') : ''}</span></th>`).join('') + '</tr>';
+  document.querySelectorAll('#tbl th').forEach(th => th.onclick = () => {
+    const k = th.dataset.k;
+    if (k === sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = ['code', 'segment', 'signal'].includes(k) ? 1 : -1; }
+    renderTable();
+  });
+}
+function renderTable() {
+  renderHead();
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const seg = segSel.value, sig = document.getElementById('sig').value, only = document.getElementById('onlyEl').checked;
+  const ac = document.getElementById('cls').value;
+  const col = COLS.find(c => c.k === sortKey);
+  let rows = S.filter(s => (!q || [s.code, s.name, s.full_name, s.name_en, s.fund_manager].join(' ').toLowerCase().includes(q))
+    && (!ac || s.asset_class === ac) && (!seg || s.segment === seg) && (!sig || s.signal === sig) && (!only || s.eligible));
+  rows.sort((a, b) => {
+    const va = col.v(a), vb = col.v(b);
+    if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1;
+    return (typeof va === 'string' ? va.localeCompare(vb, 'ru') : va - vb) * sortDir;
+  });
+  document.querySelector('#tbl tbody').innerHTML = rows.map(s => `<tr tabindex="0" data-code="${esc(s.code)}">` +
+    COLS.map(c => `<td class="${c.n ? 'num' : ''}">${c.r(s)}</td>`).join('') + '</tr>').join('');
+  document.getElementById('count').textContent = `показано: ${rows.length} из ${S.length}`;
+  document.querySelectorAll('#tbl tbody tr').forEach(tr => {
+    tr.onclick = () => openStock(tr.dataset.code);
+    tr.onkeydown = e => { if (e.key === 'Enter') openStock(tr.dataset.code); };
+  });
+}
+['q', 'cls', 'seg', 'sig', 'onlyEl'].forEach(id => document.getElementById(id).addEventListener('input', renderTable));
+
+// ------------------------------------------------------------------ графики (SVG)
+const NS = 'http://www.w3.org/2000/svg';
+function niceTicks(min, max, n = 5) {
+  const span = max - min || Math.abs(max) || 1;
+  const step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
+  const out = []; for (let v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+
+function priceChart(box, s, years) {
+  const t0 = s.chart.t, c0 = s.chart.c;
+  let i0 = 0;
+  if (years) { const cut = new Date(t0[t0.length - 1]); cut.setFullYear(cut.getFullYear() - years);
+    const cs = cut.toISOString().slice(0, 10); i0 = Math.max(0, t0.findIndex(d => d >= cs)); }
+  const t = t0.slice(i0).map(d => new Date(d).getTime()), c = c0.slice(i0);
+  const unit = s.unit || cur(s), tipPre = s.unit ? 'сделка ' : 'неделя до ';
+  if (t.length < 2) { box.innerHTML = '<p class="muted">Слишком мало сделок за этот период.</p>'; return; }
+  const W = box.clientWidth || 600, H = 260, m = {l: 64, r: 12, t: 10, b: 26};
+  let lo = Math.min(...c), hi = Math.max(...c); const pad = (hi - lo) * 0.06 || hi * 0.05; lo -= pad; hi += pad;
+  const ticks = niceTicks(lo, hi, 5); lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
+  const tstep = ticks.length > 1 ? ticks[1] - ticks[0] : 1, tdec = tstep >= 1 ? 0 : tstep >= 0.1 ? 1 : 2;
+  const X = v => m.l + (v - t[0]) / ((t[t.length - 1] - t[0]) || 1) * (W - m.l - m.r);
+  const Y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+  const span = (t[t.length - 1] - t[0]) / 864e5;
+  const xt = []; const d0 = new Date(t[0]), d1 = new Date(t[t.length - 1]);
+  if (span > 900) { for (let y = d0.getFullYear() + 1; y <= d1.getFullYear(); y++) xt.push([new Date(y, 0, 1).getTime(), String(y)]); }
+  else { const d = new Date(d0.getFullYear(), d0.getMonth() + 1, 1); const stepM = span > 400 ? 3 : 2;
+    while (d <= d1) { xt.push([d.getTime(), d.toLocaleDateString('ru-RU', {month: 'short', year: '2-digit'})]); d.setMonth(d.getMonth() + stepM); } }
+  let path = ''; c.forEach((v, i) => path += (i ? 'L' : 'M') + X(t[i]).toFixed(1) + ',' + Y(v).toFixed(1));
+  box.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="График цены ${esc(s.code)}">
+    ${ticks.map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/>
+      <text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${nf(tdec).format(v)}</text>`).join('')}
+    ${xt.map(([v, l]) => `<text x="${X(v)}" y="${H - 6}" text-anchor="middle">${l}</text>`).join('')}
+    <line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="var(--axis)"/>
+    <path d="${path}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+    <g class="hover" style="display:none"><line class="vl" y1="${m.t}" y2="${H - m.b}" stroke="var(--axis)"/>
+      <circle class="dot" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+    <rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg>`;
+  const svg = box.querySelector('svg'), g = svg.querySelector('.hover');
+  svg.querySelector('rect').addEventListener('mousemove', ev => {
+    const bx = svg.getBoundingClientRect(); const px = ev.clientX - bx.left;
+    const tv = t[0] + (px - m.l) / (W - m.l - m.r) * (t[t.length - 1] - t[0]);
+    let a = 0, b = t.length - 1; while (b - a > 1) { const h = (a + b) >> 1; if (t[h] < tv) a = h; else b = h; }
+    const i = Math.abs(t[a] - tv) < Math.abs(t[b] - tv) ? a : b;
+    g.style.display = ''; g.querySelector('.vl').setAttribute('x1', X(t[i])); g.querySelector('.vl').setAttribute('x2', X(t[i]));
+    g.querySelector('.dot').setAttribute('cx', X(t[i])); g.querySelector('.dot').setAttribute('cy', Y(c[i]));
+    showTip(`<div class="muted">${tipPre}${new Date(t[i]).toLocaleDateString('ru-RU')}</div><b>${fmtPrice(c[i])} ${unit}</b>`, ev);
+  });
+  svg.querySelector('rect').addEventListener('mouseleave', () => { g.style.display = 'none'; hideTip(); });
+}
+
+function scenarioChart(box, s) {
+  const f = s.forecast, counts = f.hist, total = counts.reduce((a, b) => a + b, 0) || 1;
+  const lo = -0.8, step = 0.05, n = counts.length, hiV = lo + n * step;
+  const W = box.clientWidth || 440, H = 236, m = {l: 40, r: 12, t: 40, b: 26};
+  const X = v => m.l + (v - lo) / (hiV - lo) * (W - m.l - m.r);
+  const ymax = Math.max(...counts) / total; const yt = niceTicks(0, ymax, 3);
+  const top = Math.max(ymax, yt[yt.length - 1]);
+  const Y = v => m.t + (1 - v / top) * (H - m.t - m.b);
+  const bw = (W - m.l - m.r) / n;
+  const rf = rfOf(s);
+  let bars = '';
+  counts.forEach((k, i) => { if (!k) return; const v = k / total, x = X(lo + i * step) + 1, y = Y(v), h = H - m.b - y;
+    const r = Math.min(3, bw / 2 - 1, h);
+    bars += `<path data-i="${i}" d="M${x},${H - m.b} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - 2 - r} Q${x + bw - 2},${y} ${x + bw - 2},${y + r} V${H - m.b} Z" fill="var(--s1)"/>`; });
+  const xt = [-0.5, 0, 0.5, 1, 1.5].filter(v => v >= lo && v <= hiV);
+  box.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Распределение сценариев доходности ${esc(s.code)}">
+    ${yt.map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${fmtPct(v, 0)}</text>`).join('')}
+    ${bars}
+    <line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="var(--axis)"/>
+    ${xt.map(v => `<text x="${X(v)}" y="${H - 8}" text-anchor="middle">${fmtPct(v, 0, true)}</text>`).join('')}
+    <line x1="${X(rf)}" x2="${X(rf)}" y1="6" y2="${H - m.b}" stroke="var(--ink)" stroke-dasharray="3 3"/>
+    <text class="lbl" x="${X(rf) + (rf <= f.p50 ? -4 : 4)}" y="14" text-anchor="${rf <= f.p50 ? 'end' : 'start'}">ставка ${fmtPct(rf, 1)}</text>
+    <line x1="${X(f.p50)}" x2="${X(f.p50)}" y1="22" y2="${H - m.b}" stroke="var(--ink-2)" stroke-width="1"/>
+    <text x="${X(f.p50) + (rf <= f.p50 ? 4 : -4)}" y="31" text-anchor="${rf <= f.p50 ? 'start' : 'end'}">медиана ${fmtPct(f.p50, 0, true)}</text></svg>`;
+  box.querySelectorAll('path[data-i]').forEach(p => {
+    p.addEventListener('mousemove', ev => { const i = +p.dataset.i;
+      showTip(`доходность от <b>${fmtPct(lo + i * step, 0, true)}</b> до <b>${fmtPct(lo + (i + 1) * step, 0, true)}</b><br>${fmtPct(counts[i] / total, 1)} сценариев`, ev); });
+    p.addEventListener('mouseleave', hideTip);
+  });
+}
+
+// ------------------------------------------------------------------ карточка акции
+const ov = document.getElementById('ov'), modal = document.getElementById('modal');
+let lastFocus = null;
+function openStock(code) {
+  const s = S.find(x => x.code === code); if (!s) return;
+  lastFocus = document.activeElement;
+  const f = s.forecast, rf = rfOf(s);
+  const why = s.eligible ? '' : `<div class="warning">Прогноз не строится: ${esc(s.reason || 'недостаточно данных')}.</div>`;
+  const metrics = [
+    ['Цена последней сделки', s.price == null ? '—' : fmtPrice(s.price) + ' ' + cur(s)],
+    ['Последняя сделка', fmtDate(s.last_trade)],
+    ['Изменение за 1 мес / 3 мес', `${fmtPct(s.ret_1m, 1, true)} / ${fmtPct(s.ret_3m, 1, true)}`],
+    ['за 6 мес / 1 год', `${fmtPct(s.ret_6m, 1, true)} / ${fmtPct(s.ret_1y, 1, true)}`],
+    ['за 3 года (в среднем за год)', fmtPct(s.cagr_3y, 1, true)],
+    ['Дивиденды за 12 мес', s.div_ttm ? `${fmtNum(s.div_ttm)} ${cur(s)} (${fmtPct(s.div_yield, 1)})` : '—'],
+    ['Волатильность (год)', fmtPct(s.vol, 0)],
+    ['Макс. просадка за 3 года', fmtPct(s.max_drawdown, 0)],
+    ['Дней со сделками за год', s.trade_days_1y ?? '—'],
+    ['Оборот за год', s.turnover_1y ? fmtBig(s.turnover_1y) + ' ' + cur(s) : '—'],
+  ];
+  if (s.asset_class === 'Фонды') {
+    metrics.push(['Управляющая компания', esc(s.fund_manager || s.name || '—')]);
+    if (s.fund_type) metrics.push(['Тип фонда', esc(s.fund_type)]);
+  } else {
+    metrics.push(['Капитализация', s.market_cap ? fmtBig(s.market_cap) + ' ₸' : '—']);
+    metrics.push(['Входит в индекс KASE', s.in_kase_index ? 'да' : 'нет']);
+  }
+  const fc = f && s.eligible ? `
+    <h3>Сценарии на год вперёд</h3>
+    <div class="chartbox" id="scen"></div>
+    <div class="kv small" style="margin-top:10px">
+      <div>Пессимистичный (10% сценариев хуже)</div><div class="${cls(f.p10)}">${fmtPct(f.p10, 0, true)}</div>
+      <div>Медианный</div><div class="${cls(f.p50)}">${fmtPct(f.p50, 0, true)}</div>
+      <div>Оптимистичный (10% сценариев лучше)</div><div class="${cls(f.p90)}">${fmtPct(f.p90, 0, true)}</div>
+      <div>Вероятность убытка</div><div>${fmtPct(f.prob_loss, 0)}</div>
+      <div>Вероятность обогнать ставку ${fmtPct(rf, 1)}</div><div><b>${fmtPct(f.prob_beat_rf, 0)}</b></div>
+    </div>
+    <details class="small"><summary>Откуда взялась ожидаемая доходность</summary>
+      <p>Историческая полная доходность (цена + дивиденды) за ${nf(1).format(s.weeks / 52)} г.: <b>${fmtPct(s.hist_return, 1)}</b> в год.
+      «Нормальная» доходность акций: ставка ${fmtPct(rf, 1)} + премия ${nf(0).format(DATA.settings.equity_premium)}% = <b>${fmtPct(rf + DATA.settings.equity_premium / 100, 1)}</b>.
+      Вес истории <b>${fmtPct(s.weight_history, 0)}</b>: при волатильности ${fmtPct(s.vol, 0)} прошлый рост — слабое доказательство.
+      Итоговая ожидаемая доходность: <b>${fmtPct(s.exp_return, 1)}</b> в год. Средняя из-за разброса выше медианы.</p></details>` : '';
+  const divs = (s.dividends || []).slice(-12).reverse();
+  modal.innerHTML = `<button class="close" aria-label="Закрыть">✕</button>
+    <h2 id="mTitle" style="margin-top:0">${esc(s.code)} — ${esc(s.name)}</h2>
+    <p class="sub">${esc(s.full_name)} · ${esc(s.segment)} · ${esc(s.kind || '')} · ISIN ${esc(s.isin || '—')}
+      · <a href="https://kase.kz/ru/investors/${s.sec_type === 'dept' ? 'depts' : s.sec_type === 'mif' ? 'mifs' : 'shares'}/${encodeURIComponent(s.code)}" target="_blank" rel="noopener" style="color:var(--s1)">страница на kase.kz</a></p>
+    <p>${badge(s.signal)} ${s.score != null ? `<span class="muted" style="margin-left:12px">рейтинг ${nf(0).format(s.score)} из 100</span>` : ''}${s.price != null ? pfButton() : ''}</p>
+    ${why}
+    <div class="grid2">
+      <div>${s.chart ? `<h3>Цена, ${cur(s)} (по неделям)</h3><div class="ranges" id="rng">
+        ${[[1, '1 год'], [3, '3 года'], [5, '5 лет'], [0, 'вся история']].map(([y, l]) => `<button data-y="${y}" class="${y === 3 ? 'on' : ''}">${l}</button>`).join('')}</div>
+        <div class="chartbox" id="pc"></div>` : '<p class="muted">Нет истории торгов.</p>'}
+        <h3>Показатели</h3><div class="kv">${metrics.map(([a, b]) => `<div>${a}</div><div>${b}</div>`).join('')}</div>
+      </div>
+      <div>${fc}
+        ${fundBlock(s)}
+        ${divs.length ? `<h3>Дивиденды (последние)</h3><table class="small"><thead><tr><th>Фиксация реестра</th><th>За год</th><th class="num">На акцию</th><th>Статус</th></tr></thead><tbody>
+          ${divs.map(d => `<tr style="cursor:default"><td>${d.by_pay ? '<span title="Дата фиксации не указана, это дата выплаты">' + fmtDate(d.date) + ' *</span>' : fmtDate(d.date)}</td><td>${esc(d.period)}</td><td class="num">${fmtNum(d.per_share)}</td><td>${d.paid ? 'выплачен' : 'объявлен'}</td></tr>`).join('')}</tbody></table>` : ''}
+        ${(s.notes || []).length ? `<h3>Обработка данных</h3><ul class="notes small muted">${s.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      </div>
+    </div>`;
+  ov.classList.add('open'); document.body.style.overflow = 'hidden';
+  modal.querySelector('.close').onclick = closeStock;
+  modal.querySelector('.close').focus();
+  pfBind(s.code);
+  if (s.chart) {
+    const pc = document.getElementById('pc'); priceChart(pc, s, 3);
+    document.querySelectorAll('#rng button').forEach(b => b.onclick = () => {
+      document.querySelectorAll('#rng button').forEach(x => x.classList.toggle('on', x === b)); priceChart(pc, s, +b.dataset.y); });
+  }
+  if (f && s.eligible) scenarioChart(document.getElementById('scen'), s);
+}
+function closeStock() { ov.classList.remove('open'); document.body.style.overflow = ''; hideTip(); if (lastFocus) lastFocus.focus(); }
+ov.addEventListener('click', e => { if (e.target === ov) closeStock(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ov.classList.contains('open')) closeStock(); });
+
+// ------------------------------------------------------------------ проверка на истории
+function renderBacktest() {
+  const el = document.getElementById('bt');
+  if (!bt.ok) { el.innerHTML = '<p class="muted">Недостаточно данных для проверки.</p>'; return; }
+  document.getElementById('btSub').textContent =
+    `Каждый месяц ${bt.period} строился рейтинг тенговых акций только по данным, известным на тот момент, ` +
+    `и сравнивался с тем, что реально произошло через год (рост цены + дивиденды). ${bt.n_dates} дат, в среднем ${nf(0).format(bt.avg_universe)} акций на дату.`;
+  const items = [
+    ['Верхняя треть рейтинга', bt.top_avg, 'var(--ord-3)'],
+    ['Средняя треть', bt.mid_avg, 'var(--ord-2)'],
+    ['Нижняя треть', bt.low_avg, 'var(--ord-1)'],
+    ['Индекс KASE', bt.index_avg, 'var(--neutral-bar)'],
+    ['Ставка TONIA', bt.rf_avg, 'var(--neutral-bar)'],
+  ].filter(x => x[1] != null);
+  const W = Math.min(760, el.clientWidth || 700), rowH = 30, m = {l: 190, r: 70, t: 8, b: 24}, H = m.t + m.b + items.length * rowH;
+  const hi = Math.max(...items.map(x => x[1]), 0) * 1.05, lo = Math.min(0, ...items.map(x => x[1]));
+  const ticks = niceTicks(lo, hi, 5);
+  const X = v => m.l + (v - Math.min(lo, ticks[0])) / (Math.max(hi, ticks[ticks.length - 1]) - Math.min(lo, ticks[0])) * (W - m.l - m.r);
+  let svg = `<svg width="${W}" height="${H}" role="img" aria-label="Средняя доходность за следующий год по группам рейтинга">`;
+  ticks.forEach(v => svg += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--grid)"/><text x="${X(v)}" y="${H - 6}" text-anchor="middle">${fmtPct(v, 0)}</text>`);
+  items.forEach(([l, v, c], i) => {
+    const y = m.t + i * rowH + 7, h = 16, x0 = X(0), x1 = X(v), r = Math.min(4, Math.abs(x1 - x0));
+    const d = v >= 0 ? `M${x0},${y} H${x1 - r} Q${x1},${y} ${x1},${y + r} V${y + h - r} Q${x1},${y + h} ${x1 - r},${y + h} H${x0} Z`
+      : `M${x0},${y} H${x1 + r} Q${x1},${y} ${x1},${y + r} V${y + h - r} Q${x1},${y + h} ${x1 + r},${y + h} H${x0} Z`;
+    svg += `<text class="lbl" x="${m.l - 10}" y="${y + 12}" text-anchor="end">${l}</text>
+      <path d="${d}" fill="${c}" data-l="${l}" data-v="${v}"/><text class="lbl" x="${Math.max(x0, x1) + 6}" y="${y + 12}">${fmtPct(v, 1, true)}</text>`;
+  });
+  svg += `<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--axis)"/></svg>`;
+  const yr = bt.yearly.map(r => `<tr style="cursor:default"><td>${r.year}</td>${['top', 'mid', 'low', 'all', 'index', 'rf'].map(k =>
+    `<td class="num ${k === 'rf' ? '' : cls(r[k])}">${fmtPct(r[k], 0, true)}</td>`).join('')}</tr>`).join('');
+  const cal = bt.calibration.map(c => `<tr style="cursor:default"><td>${c.bin}</td><td class="num">${c.n}</td><td class="num">${fmtPct(c.predicted, 0)}</td><td class="num">${fmtPct(c.actual, 0)}</td></tr>`).join('');
+  el.innerHTML = `<div class="card"><h3 style="margin-top:0">Средняя доходность за следующие 12 месяцев</h3><div class="chartbox" id="btc">${svg}</div>
+    <p class="small muted">Синие полосы — три группы акций по рейтингу на дату построения; серые — ориентиры для сравнения.</p></div>
+    <div class="tiles">
+      <div class="card tile"><div class="l">Верхняя треть обогнала нижнюю</div><div class="v">${fmtPct(bt.top_beats_low_share, 0)}</div><div class="h">месяцев из ${bt.n_dates}</div></div>
+      <div class="card tile"><div class="l">Ранговая корреляция рейтинга с будущей доходностью</div><div class="v">${nf(2).format(bt.ic_mean)}</div><div class="h">0 — нет связи, 1 — идеальный порядок. У «просто прошлой доходности»: ${nf(2).format(bt.ic_hist_mean)}</div></div>
+      <div class="card tile"><div class="l">Факт попал в диапазон 10–90%</div><div class="v">${fmtPct(bt.interval_hit, 0)}</div><div class="h">в идеале — 80%. Вышло хуже диапазона: ${fmtPct(bt.interval_below, 0)}, лучше: ${fmtPct(bt.interval_above, 0)} (в идеале по 10%)</div></div>
+      <div class="card tile"><div class="l">Типичная ошибка прогноза доходности</div><div class="v">±${fmtPct(bt.mae_model, 0)}</div><div class="h">у наивного «будет как в прошлом»: ±${fmtPct(bt.mae_hist, 0)}</div></div>
+    </div>
+    <div class="grid2">
+      <div><h3>По годам (дата построения рейтинга)</h3><div class="tablewrap"><table class="small"><thead><tr style="cursor:default"><th>Год</th><th class="num">Верх</th><th class="num">Середина</th><th class="num">Низ</th><th class="num">Все</th><th class="num">Индекс</th><th class="num">TONIA</th></tr></thead><tbody>${yr}</tbody></table></div></div>
+      <div><h3>Калибровка вероятностей</h3><p class="small muted">Когда модель оценивала шанс обогнать ставку в X%, как часто это сбывалось.</p>
+        <div class="tablewrap"><table class="small"><thead><tr style="cursor:default"><th>Оценка модели</th><th class="num">Случаев</th><th class="num">В среднем</th><th class="num">Сбылось</th></tr></thead><tbody>${cal}</tbody></table></div></div>
+    </div>
+    <div class="warning small" style="margin-top:16px"><b>Ограничения проверки.</b> В выборке только акции, которые торгуются на KASE сегодня.
+      Компании, ушедшие с биржи, в неё не попали, поэтому результаты в прошлом выглядят лучше, чем были бы в реальности.
+      На каждую дату в сравнении было около ${nf(0).format(bt.avg_universe)} ликвидных акций, а 12-месячные периоды перекрываются.
+      Независимых наблюдений на деле мало (около ${bt.yearly.length} лет), и результат может оказаться случайностью. Комиссии брокера и налоги не учтены.</div>`;
+  el.querySelectorAll('path[data-l]').forEach(p => {
+    p.addEventListener('mousemove', ev => showTip(`${p.dataset.l}<br><b>${fmtPct(+p.dataset.v, 1, true)}</b> в среднем за год`, ev));
+    p.addEventListener('mouseleave', hideTip);
+  });
+}
+
+// ------------------------------------------------------------------ методика
+function renderMethod() {
+  const st = DATA.settings, w = st.weights;
+  document.getElementById('method').innerHTML = `
+  <p><b>Данные.</b> Список бумаг, дневные цены и обороты, дивиденды и капитализация загружаются с kase.kz,
+  из тех же источников, что использует сайт биржи. В список входят акции основной и альтернативной площадок,
+  нелистинговые акции, депозитарные расписки, иностранные акции сектора KASE Global (цены в долларах),
+  а также паи инвестфондов казахстанских управляющих компаний и иностранные ETF.</p>
+  <p><b>Фонды.</b> Паи и ETF считаются той же моделью, что и акции. KASE не публикует выплаты по фондам, поэтому
+  доходность фондов показана только по изменению цены. Для фондов, которые реинвестируют доход (большинство
+  казахстанских интервальных ПИФов), это полная доходность. Для распределяющих ETF она немного занижена.
+  Облигационным ETF (BIL, TLT, LQD, HYG и др.) прогноз не строится: их основной доход — выплаты,
+  и без них прогноз был бы заметно занижен. Рейтинг сравнивает акции и фонды в одном списке.
+  Проверка на истории сделана только по акциям.</p>
+  <p><b>Очистка.</b> Убираются разовые сделки по аномальной цене, после которых цена возвращалась на прежний уровень.
+  Скачки цены в 3 раза и больше, а также ровно в 2–3 раза, если новый уровень держится, считаются сплитом
+  или сменой единицы котировки, и более ранние цены пересчитываются.
+  После перерыва в торгах больше года используется только новая история. Все такие поправки показаны в карточке акции.</p>
+  <p><b>Когда прогноз не строится.</b> Меньше ${st.min_trade_days} дней со сделками за год, история короче года, нет сделок 2 месяца или хаотичные скачки цены.
+  У таких бумаг цена ненадёжна, и продать их по справедливой цене может быть трудно.</p>
+  <p><b>Ожидаемая доходность.</b> Берётся среднее между историей самой акции (рост цены + дивиденды за ${st.lookback_years} года)
+  и «нормальной» доходностью акций: безрисковая ставка + ${st.equity_premium}% премии за риск. Вес истории тем меньше,
+  чем выше волатильность и короче история. Так модель не верит слепо, что «акция росла на 80% в год — и дальше будет».</p>
+  <p><b>Сценарии.</b> ${nf(0).format(st.simulations)} вариантов будущего года собираются из реальных недельных колебаний этой акции
+  (блоками по 4 недели), сдвинутых на ожидаемую доходность. У казахстанских акций к каждому сценарию добавлено ещё одно случайное отклонение
+  с разбросом ${st.model_uncertainty}% в год: недельные колебания не показывают всего риска. У спокойных акций диапазон из-за этого заметно шире, у бурных почти не меняется. Отсюда диапазон 10–90%, медиана, вероятность убытка
+  и вероятность обогнать ставку. Для тенговых бумаг ставка — TONIA, для долларовых — ${DATA.rf_usd}% (задаётся в config.py).</p>
+  <p><b>Сигнал модели</b> зависит от вероятности обогнать ставку: ≥ 58% — благоприятный, 48–58% — нейтральный, ниже — неблагоприятный.</p>
+  <p><b>Рейтинг 0–100</b> сравнивает акции между собой по процентилям:
+  ожидаемая доходность сверх ставки на единицу риска — ${w.exp_excess_per_risk * 100}%,
+  рост за 12 месяцев без последнего (моментум) — ${w.momentum * 100}%, дивидендная доходность — ${w.div_yield * 100}%,
+  глубина просадки — ${w.drawdown * 100}%, ликвидность — ${w.liquidity * 100}%.</p>
+  <p><b>Отчётность.</b> P/E, P/B и ROE считаются по сводной отчётности, которую KASE публикует по каждой компании.
+  Прибыль берётся за последние 12 месяцев: с начала года + весь прошлый год − тот же период прошлого года.
+  P/E и P/B считаются по цене самой акции и числу всех акций компании, обыкновенных и привилегированных вместе; для расписок — по обыкновенной акции.
+  Если последний отчёт старше 15 месяцев или по акции почти нет сделок, они не показываются. В отчётности на сайте биржи встречаются ошибки:
+  явные программа отсеивает и пишет об этом в карточке, но перед покупкой сверьтесь с отчётом самой компании.
+  Прибыль и капитал взяты по группе целиком, вместе с долями других совладельцев дочерних компаний, поэтому цифры могут немного отличаться от P/E на других сайтах.
+  На прогноз, рейтинг и сигнал отчётность не влияет: проверить её пользу на истории пока нельзя, KASE не указывает даты публикации отчётов.</p>
+  <p><b>Влияние ставок на облигации.</b> Для каждой облигации с известными выплатами цена пересчитывается заново при доходности на 1 и 2 п.п. выше и ниже текущей.
+  Если купон привязан к ставке или инфляции либо номинал гасится частями, такой расчёт не делается.
+  Премия плавающих выпусков считается к плавающим гособлигациям, а не к обычным.</p>
+  <p><b>Облигации.</b> Собираются со всех торгуемых выпусков KASE (корпоративные, банковские, МФО, гособлигации МЕУКАМ/МЕОКАМ/МЕККАМ,
+  еврооблигации, бумаги международных организаций) и AIX (Astana International Exchange). Для каждой загружаются параметры выпуска,
+  график купонов и история сделок. Прогноз по сценариям для облигаций не строится: их доход в основном известен заранее
+  (доходность к погашению), а главный риск — не колебания цены, а то, что эмитент не заплатит. Поэтому риск оценивается по
+  «премии к гособлигациям»: насколько доходность выпуска выше доходности государства в той же валюте и на похожий срок.
+  Чем больше премия, тем выше риск, который закладывает рынок. МФО всегда относятся к высокому риску, доходность выше 40% — к очень высокому.
+  Доход за прошлый период = изменение цены с накопленным купоном + выплаченные купоны.</p>
+  <p class="muted"><b>Чего модель не знает:</b> новостей, планов компании, решений регулятора,
+  курса тенге (для долларовых бумаг доходность показана в долларах) и налогов. Это статистика цен, а не фундаментальный анализ.</p>`;
+}
+
+// ------------------------------------------------------------------ калькулятор «если бы вложил»
+const B = DATA.bench;
+function lastIdx(ts, date) { // индекс последней недели с датой ≤ date
+  let a = 0, b = ts.length - 1, r = -1;
+  while (a <= b) { const m = (a + b) >> 1; if (ts[m] <= date) { r = m; a = m + 1; } else b = m - 1; }
+  return r;
+}
+function seriesAt(ser, date) { const i = lastIdx(ser.t, date); return i < 0 ? null : ser.v[i]; }
+function toniaGrowth(d0) { // рост 1 тенге на депозите под TONIA с даты d0 до сегодня
+  let g = 1; const t = B.tonia.t, v = B.tonia.v, N = x => new Date(x).getTime() / 864e5, a = N(d0), z = N(DATA.asof);
+  for (let i = 0; i < t.length; i++) { const end = i === t.length - 1 ? z : Math.min(N(t[i]), z), n = end - Math.max(a, N(t[i]) - 7); if (n > 0) g *= 1 + v[i] / 100 * n / 365; }
+  return g;
+}
+const PER = [[1, '1 мес'], [3, '3 мес'], [6, '6 мес'], [12, '1 год'], [36, '3 года'], [60, '5 лет']];
+const cDate = document.getElementById('cDate');
+function monthsAgo(n) { const d = new Date(DATA.asof); d.setMonth(d.getMonth() - n); return d.toISOString().slice(0, 10); }
+document.getElementById('cPer').innerHTML = PER.map(([m, l]) => `<button data-m="${m}" class="${m === 12 ? 'on' : ''}">${l}</button>`).join('');
+cDate.value = monthsAgo(12); cDate.max = DATA.asof; cDate.min = B.usdkzt.t[0] || '2012-01-01';
+document.querySelectorAll('#cPer button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#cPer button').forEach(x => x.classList.toggle('on', x === b));
+  cDate.value = monthsAgo(+b.dataset.m); renderCalc();
+});
+cDate.addEventListener('input', () => { document.querySelectorAll('#cPer button').forEach(x => x.classList.remove('on')); renderCalc(); });
+['cAmt', 'cCur', 'cCls', 'cLiq', 'cRel', 'cDiv'].forEach(id => document.getElementById(id).addEventListener('input', renderCalc));
+
+function money(x, c) { return x == null ? '—' : (c === 'USD' ? '$' + nf(x >= 100000 ? 0 : 2).format(x) : nf(0).format(x) + ' ₸'); }
+function signed(x, c) { return x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + money(Math.abs(x), c); }
+
+function divBar(r) { // расходящаяся полоса: вправо — прибыль, влево — убыток (шкала ±100%)
+  const W = 110, mid = W / 2, k = Math.max(-1, Math.min(1, r)) * (mid - 3);
+  const x = k >= 0 ? mid : mid + k, w = Math.max(1, Math.abs(k));
+  return `<svg width="${W}" height="14" aria-hidden="true"><rect x="${x}" y="3" width="${w}" height="8" rx="2" fill="${r >= 0 ? 'var(--s1)' : 'var(--neg)'}"/>
+    <line x1="${mid}" x2="${mid}" y1="0" y2="14" stroke="var(--axis)"/></svg>`;
+}
+
+const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+function priceOn(s, d0) { // цена последней сделки на дату d0 и сколько дней назад она была
+  const D = s.daily;
+  if (D && D.t.length && d0 >= D.t[0]) { const i = lastIdx(D.t, d0); return {p: D.c[i], date: D.t[i], gap: daysBetween(D.t[i], d0)}; }
+  const C = s.chart, i = lastIdx(C.t, d0);
+  if (i < 0) return null;
+  let j = i; while (j > 0 && !(C.k[j] > 0)) j--;       // неделя, в которой реально была сделка
+  return {p: C.c[i], date: C.t[j], gap: Math.max(0, daysBetween(C.t[j], d0) - 6)};
+}
+function maxJump(s, d0) { // самое резкое недельное изменение цены за период (признак нераспознанного сплита)
+  const C = s.chart; let m = 0;
+  for (let j = Math.max(1, lastIdx(C.t, d0) + 1); j < C.c.length; j++) m = Math.max(m, Math.abs(Math.log(C.c[j] / C.c[j - 1])));
+  return m;
+}
+
+function calcOne(s, d0, amt, ic, fx0, fxN, withDiv) {
+  if (!s.chart || s.price == null) return null;
+  const po = priceOn(s, d0);
+  if (!po) return {s, skip: 'young'};
+  const p0 = po.p;
+  const sc = s.currency;
+  if (sc !== ic && (fx0 == null || fxN == null)) return {s, skip: 'young'};
+  const to0 = sc === ic ? 1 : (ic === 'USD' ? fx0 : 1 / fx0);   // валюта инвестора → валюта бумаги
+  const toN = sc === ic ? 1 : (ic === 'USD' ? 1 / fxN : fxN);   // валюта бумаги → валюта инвестора
+  const units = amt * to0 / p0;
+  let dps = 0;
+  if (withDiv) for (const d of s.dividends || []) if (d.ex && d.ex > d0 && d.ex <= DATA.asof) dps += d.per_share;
+  const valueNow = units * (s.price + dps) * toN;
+  const fxEffect = sc === ic ? 0 : (toN * to0 - 1);  // как изменился курс сам по себе
+  const stale = (s.days_since_trade || 0) > 30;
+  return {s, p0, d0trade: po.date, pN: s.price, dps, units, value: valueNow, profit: valueNow - amt, ret: valueNow / amt - 1,
+    priceRet: s.price / p0 - 1, fxEffect, liquid: po.gap <= 14 && !stale, stale,
+    suspicious: maxJump(s, d0) > Math.log(1.6) || /хаотично/.test(s.reason || '')};
+}
+
+function renderCalc() {
+  const amt = Math.max(1, parseNum(document.getElementById('cAmt').value) || 1000);
+  const ic = document.getElementById('cCur').value, d0 = cDate.value || monthsAgo(12);
+  const aclass = document.getElementById('cCls').value, onlyLiq = document.getElementById('cLiq').checked;
+  const withDiv = document.getElementById('cDiv').checked;
+  const fx0 = seriesAt(B.usdkzt, d0), fxN = B.usdkzt_now;
+  const onlyRel = document.getElementById('cRel').checked;
+  const rows = [];
+  const sk = {young: 0, illiquid: 0, susp: 0, cur: 0, nohist: 0, nosince: 0};
+  const isB = aclass === 'Облигации';
+  for (const s of (isB ? BD : S)) {
+    if (!isB && aclass && s.asset_class !== aclass) continue;
+    const r = isB ? calcBond(s, d0, amt, ic, fx0, fxN) : calcOne(s, d0, amt, ic, fx0, fxN, withDiv);
+    if (!r) continue;
+    if (r.skip === 'cur' || r.skip === 'nohist' || r.skip === 'nosince') { sk[r.skip]++; continue; }
+    if (r.skip) { sk.young++; continue; }
+    if (onlyLiq && !r.liquid) { sk.illiquid++; continue; }
+    if (onlyRel && r.suspicious) { sk.susp++; continue; }
+    rows.push(r);
+  }
+  rows.sort((a, b) => b.value - a.value);
+
+  // ориентиры
+  const inKZT = ic === 'KZT' ? amt : amt * fx0;
+  const backFromKZT = v => ic === 'KZT' ? v : v / fxN;
+  const bUSD = ic === 'USD' ? amt : amt / fx0 * fxN;
+  const bTonia = backFromKZT(inKZT * toniaGrowth(d0));
+  const i0 = seriesAt(B.index, d0);
+  const bIdx = i0 ? backFromKZT(inKZT * B.index_now / i0) : null;
+  const avg = rows.length ? rows.reduce((a, r) => a + r.value, 0) / rows.length : null;
+  const plus = rows.filter(r => r.profit > 0).length;
+  const tile = (l, v, h) => `<div class="card tile"><div class="l">${l}</div><div class="v ${cls_(v - amt)}">${money(v, ic)}</div><div class="h">${h}</div></div>`;
+  const cls_ = x => x > 0 ? 'up' : x < 0 ? 'down' : '';
+  const pct = v => `${signed(v - amt, ic)} (${fmtPct(v / amt - 1, 1, true)})`;
+  document.getElementById('cTiles').innerHTML = [
+    rows.length ? tile(`Лучшая бумага: ${esc(rows[0].s.code)}`, rows[0].value, pct(rows[0].value)) : '',
+    avg != null ? tile(`Поровну во все ${rows.length} бумаг`, avg, `${pct(avg)}; в плюсе ${plus} из ${rows.length}`) : '',
+    bIdx != null ? tile('Индекс KASE', bIdx, pct(bIdx) + ' (без дивидендов)') : '',
+    tile('Депозит в тенге под TONIA', bTonia, pct(bTonia)),
+    tile(ic === 'USD' ? 'Просто держать доллары' : 'Купить доллары и держать', bUSD, pct(bUSD)),
+  ].join('');
+
+  document.querySelector('#cTbl thead').innerHTML = `<tr style="cursor:default">
+    <th>Бумага</th><th class="num" title="${isB ? 'Для облигаций — «грязная» цена: % от номинала вместе с накопленным купоном' : ''}">Цена тогда</th><th class="num">Цена сейчас</th>
+    ${isB ? '<th class="num" title="Купоны, выплаченные за период, % от номинала">Купоны</th>' : '<th class="num" title="Дивиденды на одну бумагу с датой фиксации в выбранный период">Дивиденды</th>'}
+    <th class="num" title="Сколько денег было бы сейчас, в валюте вложения">Стало бы</th><th class="num">Прибыль</th><th>Результат</th><th class="num" title="Вклад изменения курса доллара к тенге, если валюта бумаги отличается от валюты вложения">из них курс</th></tr>`;
+  document.querySelector('#cTbl tbody').innerHTML = rows.map(r => `<tr class="calc-row" tabindex="0" data-code="${esc(r.s.code)}">
+    <td><span class="code">${esc(r.s.code)}</span>${r.suspicious ? ' <span title="Резкий скачок цены за период — возможно, нераспознанный сплит или ошибка в данных биржи">⚠</span>' : ''}<span class="name" title="${esc(r.s.full_name)}">${esc(r.s.name)}</span></td>
+    <td class="num" title="сделка ${fmtDate(r.d0trade)}">${isB ? fmtNum(r.p0) + '%' : fmtPrice(r.p0) + ' ' + cur(r.s)}</td>
+    <td class="num">${isB ? fmtNum(r.pN) + '%' : fmtPrice(r.pN) + ' ' + cur(r.s)}${r.stale ? ` <span class="muted" title="последняя сделка ${fmtDate(r.s.last_trade)}">*</span>` : ''}</td>
+    <td class="num">${r.dps ? (isB ? fmtNum(r.dps) + '%' : fmtNum(r.dps) + ' ' + cur(r.s)) : '—'}</td>
+    <td class="num"><b>${money(r.value, ic)}</b></td>
+    <td class="num ${cls(r.profit)}">${signed(r.profit, ic)}</td>
+    <td><span style="display:inline-flex;align-items:center;gap:8px">${divBar(r.ret)}<span class="${cls(r.ret)}" style="min-width:56px;text-align:right;display:inline-block">${fmtPct(r.ret, 1, true)}</span></span></td>
+    <td class="num muted">${r.fxEffect ? fmtPct(r.fxEffect, 1, true) : '—'}</td></tr>`).join('') ||
+    '<tr><td colspan="8" class="muted">Нет бумаг с ценой на эту дату.</td></tr>';
+  document.querySelectorAll('#cTbl tbody tr[data-code]').forEach(tr => {
+    const open = isB ? () => openBond(tr.dataset.code) : () => openStock(tr.dataset.code);
+    tr.onclick = open;
+    tr.onkeydown = e => { if (e.key === 'Enter') open(); };
+  });
+  document.getElementById('cDiv').disabled = isB;
+  document.getElementById('cFoot').innerHTML =
+    `Дата покупки: ${fmtDate(d0)}. Курс Нацбанка: ${fx0 ? nf(2).format(fx0) : '—'} ₸ за $ тогда, ${fxN ? nf(2).format(fxN) : '—'} ₸ сейчас. ` +
+    `Бумаг в расчёте: ${rows.length}. Не вошли: ещё не торговались на эту дату — ${sk.young}` +
+    (onlyLiq ? `, не было сделок в пределах 2 недель до даты покупки или в последний месяц — ${sk.illiquid}` : '') +
+    (onlyRel ? `, скрыты из-за резких скачков цены (⚠) — ${sk.susp}` : '') +
+    (isB ? `, не было сделок после даты покупки — ${sk.nosince}, нет истории сделок — ${sk.nohist}` +
+      `, облигации в других валютах (евро, юани, рубли и т.п.) — ${sk.cur}` : '') + '. ' +
+    (isB ? 'Для облигаций результат = изменение цены вместе с накопленным купоном + купоны, отсечённые между покупкой и последней сделкой (без реинвестирования). ' +
+      'Облигации с частичным погашением номинала помечены ⚠: их цена падает при выплатах номинала, и расчёт занижен. ' : '') +
+    (isB ? '' : 'Дивиденды известны только по казахстанским акциям: по распискам, иностранным акциям и фондам биржа их не публикует, их результат занижен. ') +
+    `Цена «тогда» — последняя сделка на дату покупки или раньше (точная дата во всплывающей подсказке). * — последняя сделка была больше месяца назад. ` +
+    `Прошлый результат не означает, что так будет и дальше. В списке только бумаги, которые торгуются сегодня; компании, ушедшие с биржи, сюда не попали.`;
+}
+
+// ------------------------------------------------------------------ облигации
+const BD = ((DATA.bonds && DATA.bonds.rows) || []).map(b => ({...b, name: b.issuer, full_name: b.issuer_full, unit: '%'}));
+const CURSYM = {USD: '$', KZT: '₸', EUR: '€', RUB: '₽', CNY: '¥', AED: 'AED', GBP: '£'};
+const RISK = {
+  'низкий':        {c: 'var(--good)', o: 0},
+  'умеренный':     {c: 'var(--s1)',   o: 1},
+  'повышенный':    {c: 'var(--warn)', o: 2},
+  'высокий':       {c: 'var(--crit)', o: 3},
+  'очень высокий': {c: 'var(--crit)', o: 4},
+  'нет оценки':    {c: 'var(--none)', o: 5},
+};
+const riskBadge = (b) => { const m = RISK[b.risk] || RISK['нет оценки'];
+  return `<span class="badge" title="${esc(b.risk_note || '')}"><i style="background:${m.c}"></i>${esc(b.risk)}</span>`; };
+const FLOAT = b => !!b.link;
+const LINK = { // к чему привязан купон: подсказка в таблице, текст в карточке
+  rate: ['Купон плавающий: он сам подстраивается под ставку, поэтому цена от неё почти не зависит', 'Купон плавающий: он сам подстраивается под ставку, поэтому цена от неё почти не зависит. Зато при снижении ставок уменьшится и сам купон.'],
+  inflation: ['Купон привязан к инфляции: цена зависит от того, растут ли ставки быстрее инфляции, поэтому простой расчёт не годится', 'Купон привязан к инфляции. Если ставки вырастут вместе с инфляцией, цена почти не изменится, а если без неё — облигация подешевеет. Точную цифру посчитать нельзя.'],
+  fx: ['Купон растёт при девальвации тенге. Расчёт сделан по текущему купону', 'Купон растёт при девальвации тенге, а от ставок не зависит. Расчёт сделан по текущему купону.'],
+  other: ['Купон может меняться. Расчёт сделан по текущему купону', 'Купон этого выпуска может меняться, но биржа не указывает, к чему он привязан. Расчёт сделан по текущему купону.'],
+};
+const pp = (x, d = 1) => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + nf(d).format(Math.abs(x)) + ' п.п.';
+const pct2 = (x, d = 2) => x == null ? '—' : nf(d).format(x) + '%';
+
+function bondRet(b, d0) { // полная доходность с даты d0: изменение грязной цены + выплаченные купоны (в валюте облигации)
+  const H = b.hist; if (!H || !H.t.length) return null;
+  const i = lastIdx(H.t, d0); if (i < 0) return null;
+  const n = H.t.length - 1; if (H.t[n] <= d0) return {nosince: true};
+  const p0 = H.p[i], pN = b.last_ref ?? H.p[n];  // случайную последнюю цену заменяем обычной
+  // купон достаётся покупателю, если сделка покупки была до даты отсечения (c.date), а последняя цена — уже после неё
+  let cpn = 0; for (const c of b.coupons || []) if (c.date > H.t[i] && c.date <= H.t[n]) cpn += c.amount;
+  let jump = 0; for (let j = Math.max(1, i + 1); j <= n; j++) jump = Math.max(jump, Math.abs(Math.log(H.p[j] / H.p[j - 1])));
+  // цена покупки сильно отличается от сделок рядом (±30 дней) — вероятно, нерыночная сделка
+  const near = []; for (let j = 0; j <= n; j++) if (j !== i && Math.abs(daysBetween(H.t[j], H.t[i])) <= 30) near.push(H.p[j]);
+  near.sort((a, b) => a - b);
+  const offP0 = near.length >= 2 && Math.abs(p0 / near[near.length >> 1] - 1) > 0.1;
+  if (offP0) jump = Math.max(jump, 1);
+  return {p0, pN, d0trade: H.t[i], gap: daysBetween(H.t[i], d0), tN: H.t[n], cpn, ret: (pN + cpn) / p0 - 1, jump};
+}
+function calcBond(b, d0, amt, ic, fx0, fxN) {
+  if (b.currency !== 'USD' && b.currency !== 'KZT') return {s: b, skip: 'cur'};
+  if (!b.hist || !b.hist.t.length) return {s: b, skip: 'nohist'};
+  const r = bondRet(b, d0); if (!r) return {s: b, skip: 'young'};
+  if (r.nosince) return {s: b, skip: 'nosince'};
+  const sc = b.currency;
+  if (sc !== ic && (fx0 == null || fxN == null)) return {s: b, skip: 'young'};
+  const to0 = sc === ic ? 1 : (ic === 'USD' ? fx0 : 1 / fx0);
+  const toN = sc === ic ? 1 : (ic === 'USD' ? 1 / fxN : fxN);
+  const value = amt * to0 * (1 + r.ret) * toN;
+  const stale = daysBetween(r.tN, DATA.asof) > 30;
+  return {s: b, bond: true, p0: r.p0, d0trade: r.d0trade, pN: r.pN, dps: r.cpn, value, profit: value - amt, ret: value / amt - 1,
+    fxEffect: sc === ic ? 0 : toN * to0 - 1, liquid: r.gap <= 14 && !stale, stale,
+    suspicious: b.amortizing || r.jump > Math.log(1.25)};
+}
+BD.forEach(b => { const r = bondRet(b, monthsAgo(12));
+  b.ret_1y = r && !r.nosince && r.gap <= 30 && daysBetween(r.tN, DATA.asof) <= 30 && !(r.jump > Math.log(1.25)) ? r.ret : null; });
+
+function bondTiles() {
+  const cv = (DATA.bonds && DATA.bonds.curve) || {};
+  const at = (c, y) => { const p = cv[c]; if (!p || !p.length) return null; let best = p[0]; for (const q of p) if (Math.abs(q[0] - y) < Math.abs(best[0] - y)) best = q; return best[1]; };
+  const tr = BD.filter(b => b.tradable && !b.short);
+  const med = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); return s.length ? s[s.length >> 1] : null; };
+  const mfo = tr.filter(b => b.category.startsWith('МФО') && b.currency === 'KZT');
+  const corp = tr.filter(b => ['Банки', 'Корпоративные', 'Квазигосударственные'].includes(b.category) && b.currency === 'KZT');
+  const t = [
+    {l: 'Облигаций в списке', v: BD.length, h: `KASE: ${BD.filter(b => b.exchange === 'KASE').length}, AIX: ${BD.filter(b => b.exchange === 'AIX').length}; торгуемых: ${BD.filter(b => b.tradable).length}`},
+    {l: 'Гособлигации в тенге, доходность', v: at('KZT', 1) != null ? pct2(at('KZT', 1), 1) : '—', h: `около 1 года; на 5–10 лет: ${pct2(at('KZT', 7.5), 1)}. TONIA: ${pct2(DATA.rf_kzt)}`},
+    {l: 'Гособлигации в долларах', v: at('USD', 3) != null ? pct2(at('USD', 3), 1) : '—', h: 'типичная доходность еврооблигаций Минфина РК'},
+    {l: 'Корпоративные в тенге, медиана', v: pct2(med(corp.map(b => b.ytm)), 1), h: `банки, компании, квазигоссектор: ${corp.length} торгуемых выпусков`},
+  ];
+  if (mfo.length) t.push({l: 'МФО в тенге, медиана', v: pct2(med(mfo.map(b => b.ytm)), 1), h: `${mfo.length} торгуемых выпусков; доходность выше — риск выше`});
+  document.getElementById('bTiles').innerHTML = t.map(x =>
+    `<div class="card tile"><div class="l">${x.l}</div><div class="v">${x.v}</div><div class="h">${x.h}</div></div>`).join('');
+}
+
+const BCOLS = [
+  {k: 'code', l: 'Облигация', v: b => b.code, r: b => `<span class="code">${esc(b.code)}</span><span class="name" title="${esc(b.issuer_full)}">${esc(b.issuer)}</span>`},
+  {k: 'exchange', l: 'Биржа', v: b => b.exchange, r: b => `<span class="seg">${b.exchange}${b.retail ? '' : '<br><span title="Только для профессиональных (квалифицированных) инвесторов">проф.</span>'}</span>`},
+  {k: 'category', l: 'Эмитент', v: b => b.category, r: b => `<span class="seg">${esc(b.category)}</span>`},
+  {k: 'currency', l: 'Вал.', v: b => b.currency, r: b => esc(b.currency)},
+  {k: 'coupon_rate', l: 'Купон', n: 1, t: 'Текущая купонная ставка, % годовых от номинала', v: b => b.coupon_rate,
+    r: b => b.coupon_rate ? pct2(b.coupon_rate) + (FLOAT(b) ? ' <span class="muted" title="Ставка купона меняется: вместе с базовой ставкой, инфляцией или курсом">перем.</span>' : '')
+      : b.coupon_type === 'нет данных' ? '<span class="muted" title="Биржа не публикует график выплат">нет данных</span>'
+      : '<span class="muted" title="Купонов нет: доход — разница между ценой покупки и номиналом">дисконт</span>'},
+  {k: 'years_left', l: 'Погашение', n: 1, t: 'Дата погашения и сколько лет до неё', v: b => b.years_left,
+    r: b => `${fmtDate(b.maturity)}<br><span class="muted small">${b.years_left != null ? nf(1).format(b.years_left) + ' г.' : ''}</span>`},
+  {k: 'price', l: 'Цена', n: 1, t: 'Цена, % от номинала, без накопленного купона. Обычно это последняя сделка; если она прошла по случайной цене — медиана последних дней торгов (значок ⓘ)', v: b => b.amortizing ? null : b.price,
+    r: b => b.amortizing ? '<span class="muted" title="Номинал гасится частями: цена в % не сравнима с другими выпусками">—</span>'
+      : b.price == null ? '—' : pct2(b.price) + (b.price_note ? ` <span title="${esc(b.price_note)}">ⓘ</span>` : '')},
+  {k: 'ytm', l: 'Доходность к погаш.', n: 1, t: 'Сколько % годовых вы получите, если купите по последней цене и продержите до погашения (при условии, что эмитент заплатит всё). Выпуски, которые гасятся раньше чем через 3 месяца, при сортировке идут в конце', v: b => b.short ? null : b.ytm,
+    r: b => b.ytm == null ? '—' : b.short
+      ? `<span class="muted" title="До погашения меньше 3 месяцев: копеечная разница в цене превращается в огромную «годовую» доходность. Ориентируйтесь на купон">${pct2(b.ytm)} ⓘ</span>`
+      : `<b>${pct2(b.ytm)}</b>`},
+  {k: 'vs_deposit', l: 'vs депозит', n: 1, t: 'Доходность к погашению минус безрисковая ставка (TONIA для тенге, ' + DATA.rf_usd + '% для доллара)', v: b => b.short ? null : b.vs_deposit,
+    r: b => b.short ? `<span class="muted">${pp(b.vs_deposit)}</span>` : `<span class="${cls(b.vs_deposit)}">${pp(b.vs_deposit)}</span>`},
+  {k: 'spread', l: 'Премия к гос.', n: 1, t: 'На сколько доходность выше, чем у гособлигаций той же валюты и похожего срока. Это плата за риск эмитента', v: b => b.short ? null : b.spread, r: b => b.short ? `<span class="muted">${pp(b.spread)}</span>` : pp(b.spread)},
+  {k: 'up1', l: 'Если ставки +1', n: 1, t: 'На сколько подешевеет облигация, если доходности на рынке сразу вырастут на 1 процентный пункт. Важно, если продавать до погашения; если держать до конца, вы получите свои выплаты', v: b => b.sens ? b.sens.up1 : b.link === 'rate' ? 0 : null,
+    r: b => b.sens ? fmtPct(b.sens.up1, 1, true) : b.link ? `<span class="muted" title="${esc(LINK[b.link][0])}">${b.link === 'rate' ? 'слабо' : '—'}</span>` : '—'},
+  {k: 'ret_1y', l: 'За год', n: 1, t: 'Сколько принесла облигация за 12 месяцев: изменение цены + выплаченные купоны', v: b => b.ret_1y,
+    r: b => `<span class="${cls(b.ret_1y)}">${fmtPct(b.ret_1y, 1, true)}</span>`},
+  {k: 'trade_days_1y', l: 'Дней торгов', n: 1, t: 'Сколько дней за год по облигации были сделки. Мало — цена может быть случайной, а продать трудно', v: b => b.trade_days_1y, r: b => b.trade_days_1y},
+  {k: 'risk', l: 'Риск эмитента', v: b => (RISK[b.risk] || RISK['нет оценки']).o, r: riskBadge},
+];
+let bSortKey = 'ytm', bSortDir = -1, bestOnly = true;
+const BR = (DATA.bonds && DATA.bonds.best_rule) || {min_trade_days: 60, max_days_since_trade: 30}, bBest = document.getElementById('bBest');
+bBest.onclick = () => { bestOnly = !bestOnly; renderBonds(); };
+const bCurSel = document.getElementById('bCur'), bCatSel = document.getElementById('bCat'), bRiskSel = document.getElementById('bRisk');
+const byCount = (f) => { const m = {}; BD.forEach(b => m[f(b)] = (m[f(b)] || 0) + 1); return Object.keys(m).sort((a, b) => m[b] - m[a]); };
+byCount(b => b.currency).forEach(x => bCurSel.insertAdjacentHTML('beforeend', `<option>${esc(x)}</option>`));
+byCount(b => b.category).forEach(x => bCatSel.insertAdjacentHTML('beforeend', `<option>${esc(x)}</option>`));
+Object.keys(RISK).forEach(x => bRiskSel.insertAdjacentHTML('beforeend', `<option>${esc(x)}</option>`));
+
+function renderBonds() {
+  const q = document.getElementById('bq').value.trim().toLowerCase(), ex = document.getElementById('bEx').value;
+  const cu = bCurSel.value, ca = bCatSel.value, ri = bRiskSel.value;
+  const liq = document.getElementById('bLiq').checked, ret = document.getElementById('bRetail').checked;
+  document.querySelector('#bTbl thead').innerHTML = '<tr>' + BCOLS.map(c =>
+    `<th class="${c.n ? 'num' : ''}" data-k="${c.k}" title="${esc(c.t || '')}" aria-sort="${c.k === bSortKey ? (bSortDir > 0 ? 'ascending' : 'descending') : 'none'}">${c.l}<span class="arrow">${c.k === bSortKey ? (bSortDir > 0 ? '▲' : '▼') : ''}</span></th>`).join('') + '</tr>';
+  document.querySelectorAll('#bTbl th').forEach(th => th.onclick = () => {
+    const k = th.dataset.k;
+    if (k === bSortKey) bSortDir = -bSortDir; else { bSortKey = k; bSortDir = ['code', 'exchange', 'category', 'currency', 'risk', 'years_left', 'up1'].includes(k) ? 1 : -1; }
+    renderBonds();
+  });
+  const col = BCOLS.find(c => c.k === bSortKey);
+  const found = BD.filter(b => (!q || [b.code, b.issuer, b.issuer_full, b.isin].join(' ').toLowerCase().includes(q))
+    && (!ex || b.exchange === ex) && (!cu || b.currency === cu) && (!ca || b.category === ca) && (!ri || b.risk === ri)
+    && (!liq || b.tradable) && (!ret || b.retail));
+  const rows = bestOnly ? found.filter(b => b.best) : found;
+  const hiddenN = found.length - rows.length;
+  bBest.setAttribute('aria-pressed', bestOnly);
+  document.getElementById('bBestNote').innerHTML = bestOnly
+    ? `Показаны выпуски, которые торговались хотя бы ${BR.min_trade_days} дней за год (последняя — не позже ${BR.max_days_since_trade} дней назад), с низким или умеренным риском,
+       доступные обычным инвесторам и без особенностей, мешающих расчёту. Это отсев по формальным признакам, а не рекомендация.
+       ${hiddenN ? `Скрыто этим фильтром: ${hiddenN}. <button type="button" class="linkbtn" id="bAll">Показать все</button>` : ''}`
+    : 'Показаны все выпуски под выбранные условия.' + (bSortKey === 'ytm' && bSortDir < 0 ? ' Наверху самые доходные, а значит, и самые рискованные.' : '');
+  const all = document.getElementById('bAll'); if (all) all.onclick = () => { bestOnly = false; renderBonds(); bBest.focus(); };
+  rows.sort((a, b) => { const va = col.v(a), vb = col.v(b);
+    if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1;
+    return (typeof va === 'string' ? va.localeCompare(vb, 'ru') : va - vb) * bSortDir; });
+  const shown = rows.slice(0, 400);
+  document.querySelector('#bTbl tbody').innerHTML = shown.map(b => `<tr tabindex="0" data-code="${esc(b.code)}" data-ex="${b.exchange}">` +
+    BCOLS.map(c => `<td class="${c.n ? 'num' : ''}">${c.r(b)}</td>`).join('') + '</tr>').join('') ||
+    `<tr><td colspan="${BCOLS.length}" class="muted">${!BD.length ? 'Данные по облигациям не загружены.' : hiddenN ? 'Среди «Лучших» таких нет: подходящие выпуски скрыты этим фильтром (см. строку над таблицей).' : 'Нет облигаций под эти условия.'}</td></tr>`;
+  document.getElementById('bCount').textContent = `показано: ${shown.length}${rows.length > shown.length ? ` (первые ${shown.length} из ${rows.length})` : ''} из ${BD.length}`;
+  document.querySelectorAll('#bTbl tbody tr[data-code]').forEach(tr => {
+    tr.onclick = () => openBond(tr.dataset.code, tr.dataset.ex);
+    tr.onkeydown = e => { if (e.key === 'Enter') openBond(tr.dataset.code, tr.dataset.ex); };
+  });
+}
+['bq', 'bEx', 'bCur', 'bCat', 'bRisk', 'bLiq', 'bRetail'].forEach(id => document.getElementById(id).addEventListener('input', renderBonds));
+document.getElementById('bFoot').innerHTML =
+  `В списке выпуски, по которым были сделки за последний год (KASE и AIX — одинаковое правило). ` +
+  `Доходность к погашению для KASE — расчёт биржи по последней сделке, для AIX — наш по той же методике. ` +
+  `Если последняя сделка прошла по случайной цене (ⓘ у цены) или купон переменный, доходность тоже считаем сами: по обычной цене последних дней и текущему купону. ` +
+  `Для облигаций с переменным купоном будущие купоны неизвестны — взята последняя ставка. «Риск эмитента» — грубая оценка: ` +
+  `по типу эмитента и по тому, насколько доходность выше гособлигаций. Это не кредитный рейтинг: рейтинги агентств (S&P, Moody's, Fitch) ` +
+  `и отчётность эмитента смотрите отдельно. Налоги и комиссии не учтены.`;
+
+function sensBlock(b, cs) { // раздел карточки «Что будет, если ставки изменятся»
+  const head = '<h3>Что будет, если ставки изменятся</h3>';
+  const txt = b.link ? `<p>${LINK[b.link][1]}</p>` : '';
+  if (!b.sens) return txt ? head + txt : '';
+  const row = (l, v) => `<tr style="cursor:default"><td>${l}</td><td class="num ${cls(v)}">${fmtPct(v, 1, true)}</td><td class="num">${nf(0).format(1000 * (1 + v))} ${cs}</td></tr>`;
+  return head + txt + `<div class="tablewrap"><table class="small"><thead><tr style="cursor:default"><th>Доходности на рынке</th><th class="num">Цена облигации</th><th class="num">Из 1 000 ${cs} станет</th></tr></thead><tbody>
+    ${row('вырастут на 2 п.п.', b.sens.up2)}${row('вырастут на 1 п.п.', b.sens.up1)}${row('снизятся на 1 п.п.', b.sens.dn1)}${row('снизятся на 2 п.п.', b.sens.dn2)}</tbody></table></div>
+    <p class="small muted">Это мгновенное изменение цены, купоны сюда не входят. Оно важно, если продавать до погашения. Если держать до конца и эмитент платит,
+    вы получите обещанные выплаты при любых ставках. Дюрация: ${nf(1).format(b.sens.dur)} — чем она больше, тем сильнее цена зависит от ставок.</p>`;
+}
+
+function openBond(code, ex) {
+  const b = BD.find(x => x.code === code && (!ex || x.exchange === ex)); if (!b) return;
+  lastFocus = document.activeElement;
+  const cs = CURSYM[b.currency] || b.currency, today = DATA.asof;
+  const per1000 = b.hold_value != null ? 1000 * b.hold_value / 100 : null;
+  const metrics = [
+    [b.price_note ? 'Обычная цена последних дней (чистая)' : 'Цена последней сделки (чистая)', b.price != null ? pct2(b.price) + ' от номинала' : '—'],
+    ['Накопленный купон сейчас', pct2(b.accrued)],
+    ['Номинал одной облигации', `${nf(b.nominal >= 100 ? 0 : 2).format(b.nominal)} ${cs}`],
+    ['Купон', b.coupon_rate ? `${pct2(b.coupon_rate)} годовых${b.coupon_type ? ', ' + esc(b.coupon_type) : ''}`
+      : b.coupon_type === 'нет данных' ? 'биржа не публикует график выплат' : 'нет (дисконтная)'],
+    ['Дата начала обращения', fmtDate(b.issue_date)],
+    ['Погашение', `${fmtDate(b.maturity)} (через ${b.years_left != null ? nf(1).format(b.years_left) : '—'} г.)`],
+    ['Доходность к погашению', `<b>${pct2(b.ytm)}</b>${b.ytm_calc != null && b.exchange === 'KASE' ? ` <span class="muted">(наш расчёт: ${pct2(b.ytm_calc)})</span>` : ''}`],
+    ['Гособлигации того же срока', pct2(b.gov_yield)],
+    ['Премия за риск эмитента', pp(b.spread)],
+    [`Безрисковая ставка (${b.currency === 'KZT' ? 'TONIA' : 'доллар'})`, b.rf != null ? pct2(b.rf) : '—'],
+    ['За последний год (цена + купоны)', fmtPct(b.ret_1y, 1, true)],
+    ['Последняя сделка', fmtDate(b.last_trade)],
+    ['Дней со сделками за год', b.trade_days_1y],
+  ];
+  const past = (b.coupons || []).filter(c => c.date <= today).slice(-4), fut = (b.coupons || []).filter(c => c.date > today);
+  const cpnRow = c => `<tr style="cursor:default"><td title="${c.pay !== c.date ? 'фиксация реестра ' + fmtDate(c.date) + ': чтобы получить купон, облигацией нужно владеть на эту дату' : ''}">${fmtDate(c.pay || c.date)}</td><td class="num">${pct2(c.rate)}</td><td class="num">${pct2(c.amount, 3)}</td>
+    <td class="num">${nf(2).format(c.amount / 100 * b.nominal)} ${cs}</td><td>${(c.pay || c.date) <= today ? 'выплачен' : c.date <= today ? 'отсечён, ждёт выплаты' : 'предстоит'}</td></tr>`;
+  modal.innerHTML = `<button class="close" aria-label="Закрыть">✕</button>
+    <h2 id="mTitle" style="margin-top:0">${esc(b.code)} — ${esc(b.issuer)}</h2>
+    <p class="sub">${esc(b.issuer_full)} · ${b.exchange} · ${esc(b.kind)} · ${esc(b.board)} · ISIN ${esc(b.isin || '—')}
+      · <a href="${esc(b.url)}" target="_blank" rel="noopener" style="color:var(--s1)">страница на сайте биржи</a></p>
+    <p>${riskBadge(b)} <span class="muted" style="margin-left:8px">${esc(b.risk_note)}</span>${b.dirty != null ? pfButton() : ''}</p>
+    ${b.retail ? '' : '<div class="warning">Этот выпуск на AIX доступен только профессиональным (квалифицированным) инвесторам.</div>'}
+    ${b.tradable ? '' : '<div class="warning">По облигации мало сделок: цена и доходность могут быть устаревшими, продать её до погашения может быть трудно.</div>'}
+    ${b.price_note ? `<div class="warning">Внимание: ${esc(b.price_note)}.</div>` : ''}
+    ${b.special ? `<div class="warning"><b>Особенность выпуска.</b> По данным KASE: «${esc(b.special)}». Наш расчёт этого не учитывает.</div>` : ''}
+    ${b.short ? '<div class="warning">До погашения меньше 3 месяцев: годовая доходность здесь неустойчива (малая разница в цене даёт большие проценты). Ориентируйтесь на купон и цену.</div>' : ''}
+    ${b.amortizing ? '<div class="warning">Номинал гасится частями до даты погашения: график выплат сложнее, чем показан здесь.</div>' : ''}
+    ${per1000 != null ? `<div class="card" style="margin:8px 0 16px"><b>Если купить сейчас на 1 000 ${cs} и держать до погашения</b>, эмитент выплатит
+      около <b>${nf(0).format(per1000)} ${cs}</b> (купоны + номинал, без реинвестирования), то есть <b>${fmtPct(per1000 / 1000 - 1, 1, true)}</b>
+      за ${b.years_left < 0.25 ? daysBetween(DATA.asof, b.maturity) + ' дн.' : nf(1).format(b.years_left) + ' г.'} Это при условии, что эмитент заплатит всё вовремя${FLOAT(b) ? ', а ставка купона не изменится' : ''}.</div>` : ''}
+    <div class="grid2">
+      <div><h3>Цена с накопленным купоном, % от номинала (по сделкам)</h3><div class="ranges" id="rng">
+        ${[[1, '1 год'], [3, '3 года'], [0, 'вся история']].map(([y, l]) => `<button data-y="${y}" class="${y === 1 ? 'on' : ''}">${l}</button>`).join('')}</div>
+        <div class="chartbox" id="pc"></div>
+        <p class="small muted">Пила на графике — нормально: цена растёт по мере накопления купона и падает в день его выплаты.</p>
+        <h3>Показатели</h3><div class="kv">${metrics.map(([a, v]) => `<div>${a}</div><div>${v}</div>`).join('')}</div>
+      </div>
+      <div>${sensBlock(b, cs)}<h3>Купоны</h3>
+        ${(past.length || fut.length) ? `<div class="tablewrap" style="max-height:440px;overflow-y:auto"><table class="small"><thead><tr style="cursor:default"><th>Дата выплаты</th><th class="num">Ставка, год.</th><th class="num">% номинала</th><th class="num">На 1 облиг.</th><th></th></tr></thead>
+          <tbody>${past.map(cpnRow).join('')}${fut.map(cpnRow).join('')}</tbody></table></div>
+          <p class="small muted">Показаны 4 последних выплаченных и все предстоящие купоны. Наведите на дату, чтобы увидеть дату фиксации реестра.${FLOAT(b) ? ' Ставка будущих купонов неизвестна, здесь стоит последняя объявленная.' : ''}
+          Если биржа не публикует полный график, он достроен по частоте выплат.</p>` : '<p class="muted">Купонов нет: доход — разница между ценой покупки и номиналом при погашении.</p>'}
+      </div>
+    </div>`;
+  ov.classList.add('open'); document.body.style.overflow = 'hidden';
+  modal.querySelector('.close').onclick = closeStock;
+  modal.querySelector('.close').focus();
+  pfBind(bondKey(b));
+  const pc = document.getElementById('pc');
+  const s = {code: b.code, unit: '%', chart: {t: b.hist.t, c: b.hist.p}};
+  if (b.hist.t.length > 1) {
+    priceChart(pc, s, 1);
+    document.querySelectorAll('#rng button').forEach(x => x.onclick = () => {
+      document.querySelectorAll('#rng button').forEach(y => y.classList.toggle('on', y === x)); priceChart(pc, s, +x.dataset.y); });
+  } else pc.innerHTML = '<p class="muted">Слишком мало сделок для графика.</p>';
+}
+
+// ------------------------------------------------------------------ мой портфель (хранится только в этом браузере)
+const PKEY = 'kase_portfolio_v1';
+const $id = id => document.getElementById(id);
+const bondKey = b => b.code + ' · ' + b.exchange;
+let PF = [], pfEdit = null, pfDel = null, pfStoreOk = true, pfCostTouched = false;
+
+function pfClean(a) { // проверка данных из хранилища или файла: лишнее и битое отбрасываем
+  if (!Array.isArray(a)) return [];
+  return a.filter(p => p && typeof p.code === 'string' && (p.kind === 's' || p.kind === 'b') && +p.qty > 0 && isFinite(+p.qty) && +p.cost >= 0 && isFinite(+p.cost)
+      && /^\d{4}-\d{2}-\d{2}$/.test(p.date) && !isNaN(new Date(p.date)))
+    .map(p => ({id: String(p.id || Math.random().toString(36).slice(2)), kind: p.kind, code: p.code, ex: p.ex === 'AIX' ? 'AIX' : p.ex === 'KASE' ? 'KASE' : '',
+      qty: +p.qty, date: p.date, cost: +p.cost, snap: p.snap && typeof p.snap === 'object' ? {
+        name: String(p.snap.name || ''), currency: String(p.snap.currency || ''), nominal: +p.snap.nominal || 0, maturity: String(p.snap.maturity || ''),
+        coupons: Array.isArray(p.snap.coupons) ? p.snap.coupons.filter(c => c && c.date && isFinite(+c.amount)).map(c => ({date: String(c.date), pay: String(c.pay || c.date), amount: +c.amount})) : []} : null}));
+}
+function pfLoad() { try { PF = pfClean(JSON.parse(localStorage.getItem(PKEY) || '[]')); } catch (e) { PF = []; pfStoreOk = false; } }
+function pfSave() { try { localStorage.setItem(PKEY, JSON.stringify(PF)); pfStoreOk = true; } catch (e) { pfStoreOk = false; } }
+
+function pfFind(text) { // строка из поля «Бумага» → бумага
+  const q = String(text || '').trim().toLowerCase(); if (!q) return null;
+  const s = S.find(x => x.code.toLowerCase() === q); if (s) return {kind: 's', o: s};
+  const b = BD.find(x => bondKey(x).toLowerCase() === q) || BD.find(x => x.code.toLowerCase() === q);
+  return b ? {kind: 'b', o: b} : null;
+}
+const pfObj = p => p.kind === 's' ? S.find(x => x.code === p.code) : BD.find(x => x.code === p.code && (!p.ex || x.exchange === p.ex));
+const pfUnits = (o, from, to) => (o.splits || []).reduce((a, x) => x.date > from && x.date <= to ? a / x.k : a, 1); // во сколько раз выросло число бумаг из-за сплитов
+function bondAcc(b, d) { // накопленный купон на дату, % номинала (та же формула, что в bonds.py)
+  const i = (b.coupons || []).findIndex(c => c.date > d); if (i < 0) return 0;
+  const c = b.coupons[i]; return !c.prev || d <= c.prev ? 0 : c.amount * Math.min(1, daysBetween(c.prev, d) / (daysBetween(c.prev, c.pay) || 1)); }
+function pfPriceAt(f, d) { // цена одной бумаги на дату в её валюте; у облигаций — вместе с накопленным купоном
+  if (f.kind === 's') { if (d >= DATA.asof) return f.o.price == null ? null : {p: f.o.price, date: f.o.last_trade};
+    const r = f.o.chart ? priceOn(f.o, d) : null; return r ? {p: r.p * pfUnits(f.o, d, DATA.asof), date: r.date} : null; } // цена в «тогдашних» бумагах
+  const b = f.o; if (d >= DATA.asof) return b.dirty == null ? null : {p: b.dirty * b.nominal / 100, date: b.last_trade};
+  const i = b.hist ? lastIdx(b.hist.t, d) : -1; if (i < 0 || (b.issue_date && d < b.issue_date)) return null;
+  return {p: (b.hist.p[i] - bondAcc(b, b.hist.t[i]) + bondAcc(b, d)) * b.nominal / 100, date: b.hist.t[i]};
+}
+const pfFx = (cur, to, d) => { // сколько единиц to за 1 cur на дату; null — курса нет
+  if (cur === to) return 1; if (!['USD', 'KZT'].includes(cur)) return null;
+  const r = d >= DATA.asof ? B.usdkzt_now : seriesAt(B.usdkzt, d); return r ? (cur === 'USD' ? r : 1 / r) : null; };
+
+function pfValue(p) { // во что превратилась покупка, в валюте бумаги
+  const o = pfObj(p), as = DATA.asof, pays = [], next = [];
+  const bondFlows = (cps, nominal) => { for (const c of cps || []) { if (!(c.date > p.date)) continue;
+    const sum = c.amount / 100 * nominal * p.qty; (c.date <= as ? pays : next).push({date: c.pay || c.date, sum, what: 'купон'});
+    if (c.date <= as && (c.pay || c.date) > as) next.push({date: c.pay, sum, what: 'купон', counted: true}); } };
+  if (!o) {
+    const n = p.snap; if (!n || !n.maturity || n.maturity > as) return {p, missing: true, name: n ? n.name : '', cur: n ? n.currency : ''};
+    bondFlows(n.coupons, n.nominal); pays.push({date: n.maturity, sum: n.nominal * p.qty, what: 'погашение'});
+    return {p, name: n.name, cur: n.currency, now: 0, pays, next: [], redeemed: true, issuer: n.name};
+  }
+  if (p.kind === 's') {
+    if (o.price == null) return {p, o, missing: true, why: 'по бумаге нет сделок, поэтому нет и цены', name: o.name, cur: o.currency};
+    for (const d of o.dividends || []) if (d.ex && d.ex > p.date) (d.ex <= as ? pays : next).push({date: d.date, sum: d.per_share * p.qty * pfUnits(o, p.date, d.ex), what: 'дивиденды'});
+    const mult = pfUnits(o, p.date, as);
+    return {p, o, name: o.name, cur: o.currency, now: o.price * p.qty * mult, mult, pays, next, stale: (o.days_since_trade || 0) > 30,
+      issuer: o.asset_class === 'Фонды' ? null : o.full_name || o.name};
+  }
+  if (o.dirty == null) return {p, missing: true, name: o.issuer, cur: o.currency};
+  bondFlows(o.coupons, o.nominal);
+  if (o.maturity && !o.amortizing) next.push({date: o.maturity, sum: o.nominal * p.qty, what: 'погашение'});
+  return {p, o, name: o.issuer, cur: o.currency, now: o.dirty / 100 * o.nominal * p.qty, pays, next, stale: (o.days_since_trade || 0) > 30,
+    issuer: o.category === 'Государственные РК' ? null : o.issuer_full || o.issuer, floating: FLOAT(o), amort: o.amortizing};
+}
+
+function pfRender() {
+  const to = $id('pCur').value, as = DATA.asof, rows = PF.map(pfValue);
+  let cost = 0, now = 0, inc = 0, red = 0, dep = 0; const out = [], paidSum = (r, k, f1) => r.pays.filter(x => (x.what === 'погашение') === k).reduce((a, x) => a + x.sum * (pfFx(r.cur, to, x.date > as ? as : x.date) ?? f1), 0);
+  for (const r of rows) {
+    const f0 = r.missing ? null : pfFx(r.cur, to, r.p.date), f1 = r.missing ? null : pfFx(r.cur, to, as), k0 = r.missing ? null : pfFx(r.cur, 'KZT', r.p.date);
+    if (f0 == null || f1 == null) { r.skip = r.missing ? r.why || 'бумага пропала из данных биржи' : ['USD', 'KZT'].includes(r.cur) ? `курс доллара есть только с ${fmtDate(B.usdkzt.t[0])}, а покупка раньше` : `программа не знает курса ${r.cur}`; out.push(r); continue; }
+    r.c = r.p.cost * f0; r.v = r.now * f1;
+    r.i = paidSum(r, false, f1); r.red = paidSum(r, true, f1);
+    r.profit = r.v + r.i + r.red - r.c; cost += r.c; now += r.v; inc += r.i; red += r.red;
+    dep = k0 == null ? NaN : dep + r.p.cost * k0 * toniaGrowth(r.p.date) * pfFx('KZT', to, as); out.push(r);
+  }
+  const used = out.filter(r => !r.skip), profit = now + inc + red - cost, pc = x => cost > 0 ? ` (${fmtPct(x / cost, 1, true)})` : '';
+  const next = used.flatMap(r => r.next.map(x => ({...x, r, val: x.sum * (pfFx(r.cur, to, as) || 0)}))).filter(x => x.date > as)
+    .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  const yr = new Date(as); yr.setFullYear(yr.getFullYear() + 1); const lim = yr.toISOString().slice(0, 10);
+  const soon = next.filter(x => x.date <= lim), income = soon.filter(x => x.what !== 'погашение').reduce((a, x) => a + x.val, 0);
+  const empty = !PF.length;
+  $id('pEmpty').hidden = !empty; $id('pBody').hidden = empty;
+  $id('pExport').disabled = empty;
+  $id('pStore').innerHTML = pfStoreOk ? 'Портфель хранится только в этом браузере на этом компьютере и никуда не отправляется. Он сохраняется при обновлении отчёта, но пропадёт, если очистить данные браузера: иногда сохраняйте копию.'
+    : '<b class="down">Браузер не разрешил сохранить портфель. Нажмите «Сохранить копию», иначе после закрытия страницы он пропадёт.</b>';
+  if (empty) return;
+  const T = (l, v, h, c) => `<div class="card tile"><div class="l">${l}</div><div class="v ${c || ''}">${v}</div><div class="h">${h}</div></div>`;
+  $id('pTiles').innerHTML = !used.length ? '' : T('Стоит сейчас', money(now, to), `вложено ${money(cost, to)}${red ? `; уже погашено и возвращено: ${money(red, to)}` : ''}`)
+    + T('Прибыль', signed(profit, to), `${fmtPct(cost > 0 ? profit / cost : null, 1, true)}; из неё купоны и дивиденды: ${money(inc, to)}`, cls(profit))
+    + (isNaN(dep) ? '' : T('Если бы деньги лежали на депозите', signed(dep - cost, to), `в тенге под TONIA с тех же дат${pc(dep - cost)}. Портфель ${profit >= dep - cost ? 'выгоднее' : 'хуже'} на ${money(Math.abs(profit - dep + cost), to)}`, cls(dep - cost)))
+    + T('Выплаты за 12 месяцев', money(income, to), 'известные купоны и объявленные дивиденды; сколько ещё объявят, неизвестно');
+
+  // замечания
+  const warn = [], by = {};
+  used.forEach(r => { if (r.issuer && r.v > 0) { const k = r.issuer.toUpperCase().replace(/["«»“”]/g, ''); (by[k] = by[k] || {n: r.issuer, v: 0}).v += r.v; } });
+  if (now > 0) {
+    Object.values(by).filter(x => x.v / now > 0.25).sort((a, b) => b.v - a.v).forEach(x => warn.push(`<b>${esc(x.n)}</b>: ${fmtPct(x.v / now, 0)} портфеля. Если у этой компании начнутся проблемы, пострадает большая часть денег.`));
+    const hi = used.filter(r => r.o && r.p.kind === 'b' && /высокий/.test(r.o.risk)).reduce((a, r) => a + r.v, 0);
+    if (hi / now > 0.2) warn.push(`Облигации с высоким риском: ${fmtPct(hi / now, 0)} портфеля.`);
+  }
+  used.filter(r => r.mult && Math.abs(r.mult - 1) > 1e-9).forEach(r => warn.push(`<b>${esc(r.p.code)}</b>: после покупки был сплит или изменилась единица цены. Программа считает, что у вас теперь ${nf(2).format(r.p.qty * r.mult).replace(/,00$/, '')} шт. Сверьтесь с брокером.`));
+  const nodiv = [...new Set(used.filter(r => r.o && r.o.no_div_source).map(r => r.p.code))];
+  if (nodiv.length) warn.push(`<b>${nodiv.map(esc).join(', ')}</b>: биржа не публикует выплаты по этим бумагам. Если они были, настоящая прибыль выше.`);
+  used.filter(r => r.stale).forEach(r => warn.push(`<b>${esc(r.p.code)}</b>: последняя сделка ${fmtDate(r.o.last_trade)}, цена могла устареть.`));
+  used.filter(r => r.amort).forEach(r => warn.push(`<b>${esc(r.p.code)}</b>: номинал гасится частями, расчёт по ней приблизительный.`));
+  out.filter(r => r.skip).forEach(r => warn.push(`<b>${esc(r.p.code)}</b> не входит в итоги: ${esc(r.skip)}.`));
+  $id('pWarn').innerHTML = warn.length ? `<div class="warning"><b>Обратите внимание</b><ul class="notes" style="margin:4px 0 0;padding-left:18px">${warn.map(w => `<li>${w}</li>`).join('')}</ul></div>` : '';
+
+  $id('pTbl').innerHTML = `<thead><tr style="cursor:default"><th>Бумага</th><th class="num">Количество</th><th class="num">Куплено</th><th class="num">Стоит сейчас</th>
+    <th class="num" title="Купоны и дивиденды, право на которые получено после покупки, и возвращённый номинал погашенных облигаций">Выплаты</th><th class="num">Прибыль</th><th class="num">Доля</th><th></th></tr></thead><tbody>` +
+    out.map(r => `<tr style="cursor:default"><td>${r.o ? `<button type="button" class="linkbtn code" data-open="${esc(r.p.id)}">${esc(r.p.code)}</button>` : `<span class="code">${esc(r.p.code)}</span>`}<span class="name" title="${esc(r.name)}">${esc(r.name)}</span></td>
+      <td class="num">${nf(Number.isInteger(r.p.qty) ? 0 : 2).format(r.p.qty)}</td>
+      <td class="num">${r.skip ? nf(2).format(r.p.cost) + ' ' + esc(CURSYM[r.cur] || r.cur) : money(r.c, to)}<br><span class="muted small">${fmtDate(r.p.date)}</span></td>
+      <td class="num">${r.skip ? '—' : r.redeemed ? '<span class="muted">погашена</span>' : money(r.v, to)}</td><td class="num">${r.skip || !(r.i + r.red) ? '—' : money(r.i + r.red, to)}</td>
+      <td class="num ${r.skip ? '' : cls(r.profit)}">${r.skip ? '—' : `${signed(r.profit, to)}<br><span class="small">${fmtPct(r.c > 0 ? r.profit / r.c : null, 1, true)}</span>`}</td>
+      <td class="num">${r.skip || !(now > 0) ? '—' : fmtPct(r.v / now, 0)}</td>
+      <td><button type="button" class="linkbtn" data-edit="${esc(r.p.id)}">изменить</button> · <button type="button" class="linkbtn" data-del="${esc(r.p.id)}">${pfDel === r.p.id ? '<b class="down">точно удалить?</b>' : 'удалить'}</button></td></tr>`).join('') + '</tbody>';
+
+  $id('pNext').innerHTML = !soon.length ? '<p class="muted">Известных выплат на ближайший год нет.</p>' :
+    `<div class="tablewrap" style="max-height:360px;overflow-y:auto"><table class="small"><thead><tr style="cursor:default"><th>Дата</th><th>Бумага</th><th>Что придёт</th><th class="num">Сумма</th></tr></thead><tbody>${soon.map(x =>
+      `<tr style="cursor:default"><td>${fmtDate(x.date)}</td><td>${esc(x.r.p.code)}</td><td>${x.what}${x.counted ? ' <span class="muted" title="Право на купон уже получено, поэтому он входит в столбец «Выплаты»">(уже учтён)</span>' : ''}</td>
+       <td class="num">${x.r.floating && x.what === 'купон' ? '≈ ' : ''}${nf(2).format(x.sum)} ${esc(CURSYM[x.r.cur] || x.r.cur)}</td></tr>`).join('')}</tbody></table></div>`;
+
+  $id('pTbl').querySelectorAll('[data-open]').forEach(b => b.onclick = () => { const p = PF.find(x => x.id === b.dataset.open); p.kind === 's' ? openStock(p.code) : openBond(p.code, p.ex); });
+  $id('pTbl').querySelectorAll('[data-edit]').forEach(b => b.onclick = () => pfForm(PF.find(x => x.id === b.dataset.edit)));
+  $id('pTbl').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del;
+    if (pfDel === id) { PF = PF.filter(x => x.id !== id); pfDel = null; if (pfEdit === id) pfForm(null); pfSave(); } else pfDel = id; pfRender(); });
+}
+
+function pfHint() { // подсказка и оценка суммы покупки
+  const f = pfFind($id('pSec').value), d = $id('pDate').value, q = parseNum($id('pQty').value), h = $id('pHint'), old = pfEdit && PF.find(x => x.id === pfEdit);
+  const cur0 = f ? f.o.currency : old && old.snap && old.code === $id('pSec').value.trim() ? old.snap.currency : '';
+  $id('pCostCur').textContent = cur0 ? ', ' + (CURSYM[cur0] || cur0) : '';
+  if (!f) { h.textContent = cur0 ? `${old.snap.name}. Бумаги уже нет в данных биржи, но количество, дату и сумму можно изменить.` : $id('pSec').value.trim() ? 'Такой бумаги в списке нет: выберите из подсказок.' : ''; return; }
+  const pr = d ? pfPriceAt(f, d) : null, cs = CURSYM[f.o.currency] || f.o.currency;
+  if (!pfCostTouched) $id('pCost').value = pr && q > 0 ? (pr.p * q).toFixed(2).replace('.', ',') : '';
+  h.textContent = `${f.o.name}. ` + (pr ? `Цена${f.kind === 'b' ? ' одной облигации с купоном' : ''}, последняя сделка ${fmtDate(pr.date)}: ${nf(2).format(pr.p)} ${cs}. ` : d ? 'Цены на эту дату нет. ' : '') +
+    ((f.o.splits || []).some(x => x.date > d) ? 'После этой даты был сплит: укажите, сколько бумаг купили тогда, остальное программа учтёт сама. ' : '') + 'Сумму лучше взять из отчёта брокера, вместе с комиссией.';
+}
+function pfForm(p, preset) { // p — изменить покупку, preset — подставить бумагу из карточки
+  pfEdit = p ? p.id : null; pfCostTouched = !!p; pfDel = null; $id('pErr').textContent = '';
+  const o = p && pfObj(p);
+  $id('pSec').value = p ? (p.kind === 'b' && o ? bondKey(o) : p.code) : preset || '';
+  $id('pQty').value = p ? String(p.qty).replace('.', ',') : ''; $id('pDate').value = p ? p.date : DATA.asof; $id('pCost').value = p ? String(p.cost).replace('.', ',') : '';
+  $id('pAdd').textContent = p ? 'Сохранить' : 'Добавить'; $id('pCancel').hidden = !p; pfHint();
+  if (p || preset) { $id('pfH').scrollIntoView({block: 'start'}); $id('pQty').focus({preventScroll: true}); }
+}
+function pfAdd(ev) {
+  ev.preventDefault();
+  const old = pfEdit && PF.find(x => x.id === pfEdit), f = pfFind($id('pSec').value);
+  const q = parseNum($id('pQty').value), d = $id('pDate').value, c = parseNum($id('pCost').value), keep = old && !f && old.code === $id('pSec').value.trim();
+  const err = !f && !keep ? 'Выберите бумагу из списка.' : !(q > 0) ? 'Укажите количество числом больше нуля, например 100 или 10,5.' : !d ? 'Укажите дату покупки.' : d > DATA.asof ? 'Дата покупки позже даты отчёта. Сначала обновите отчёт.'
+    : !(c > 0) ? 'Укажите числом, сколько заплатили, например 38 825,50.' : f && f.kind === 'b' && f.o.maturity && d >= f.o.maturity ? 'Облигация уже погашена на эту дату.' : '';
+  $id('pErr').textContent = err; if (err) return;
+  const base = keep ? old : f.kind === 's' ? {kind: 's', code: f.o.code, ex: '', snap: {name: f.o.name, currency: f.o.currency}} :
+    {kind: 'b', code: f.o.code, ex: f.o.exchange, snap: {name: f.o.issuer, currency: f.o.currency, nominal: f.o.nominal, maturity: f.o.maturity || '',
+      coupons: (f.o.coupons || []).filter(x => x.date > d).map(x => ({date: x.date, pay: x.pay, amount: x.amount}))}};
+  const rec = {...base, id: old ? old.id : Date.now().toString(36) + Math.random().toString(36).slice(2, 6), qty: q, date: d, cost: c};
+  PF = pfClean(old ? PF.map(x => x.id === old.id ? rec : x) : [...PF, rec]); pfSave(); pfForm(null); pfRender();
+}
+function pfRefreshSnaps() { // пока бумага есть в данных, держим свежую копию её графика выплат — пригодится после погашения
+  let ch = false; PF.forEach(p => { const o = p.kind === 'b' && pfObj(p); if (!o) return;
+    p.snap = {name: o.issuer, currency: o.currency, nominal: o.nominal, maturity: o.maturity || '', coupons: (o.coupons || []).filter(x => x.date > p.date).map(x => ({date: x.date, pay: x.pay, amount: x.amount}))}; ch = true; });
+  if (ch) pfSave();
+}
+const pfButton = v => `<button type="button" class="preset" id="toPf" style="margin-left:12px">+ В мой портфель</button>`;
+const pfBind = v => { const b = $id('toPf'); if (b) b.onclick = () => { closeStock(); pfForm(null, v); }; };
+
+$id('pList').innerHTML = S.map(s => `<option value="${esc(s.code)}">${esc(s.name)}</option>`).join('') + BD.map(b => `<option value="${esc(bondKey(b))}">${esc(b.issuer)}${b.maturity ? ', до ' + fmtDate(b.maturity) : ''}</option>`).join('');
+$id('pDate').max = DATA.asof;
+$id('pSec').addEventListener('input', () => { // другая бумага — прежняя сумма к ней не относится
+  const f = pfFind($id('pSec').value), old = pfEdit && PF.find(x => x.id === pfEdit);
+  if (!old || (f && f.o.code !== old.code)) pfCostTouched = false; pfHint(); });
+['pQty', 'pDate'].forEach(id => $id(id).addEventListener('input', pfHint));
+$id('pCost').addEventListener('input', () => { pfCostTouched = $id('pCost').value !== ''; });
+$id('pFormEl').addEventListener('submit', pfAdd);
+$id('pCancel').onclick = () => pfForm(null);
+$id('pCur').addEventListener('input', pfRender);
+$id('pExport').onclick = () => { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([JSON.stringify({kind: PKEY, saved: DATA.asof, positions: PF}, null, 1)], {type: 'application/json'}));
+  a.href = u; a.download = `мой-портфель-${DATA.asof}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); };
+$id('pImport').onclick = () => $id('pFile').click();
+let pfPending = null; const pMsg = $id('pMsg');
+$id('pFile').addEventListener('change', async ev => { const file = ev.target.files[0]; ev.target.value = ''; if (!file) return;
+  let list = []; try { const j = JSON.parse(await file.text()); list = pfClean(j && j.kind === PKEY ? j.positions : null); } catch (e) { /* не JSON */ }
+  if (!list.length) { pMsg.textContent = 'В этом файле нет сохранённого портфеля.'; return; }
+  if (PF.length) { pfPending = list; pMsg.innerHTML = `Заменить текущий портфель (покупок: ${PF.length}) на портфель из файла (${list.length})? <button type="button" class="linkbtn" id="pYes">Заменить</button> · <button type="button" class="linkbtn" id="pNo">Отмена</button>`;
+    $id('pYes').onclick = () => { PF = pfPending; pMsg.textContent = 'Портфель загружен.'; pfSave(); pfForm(null); pfRender(); }; $id('pNo').onclick = () => { pMsg.textContent = ''; }; return; }
+  PF = list; pMsg.textContent = 'Портфель загружен.'; pfSave(); pfForm(null); pfRender(); });
+addEventListener('storage', e => { if (e.key === PKEY) { pfLoad(); pfRender(); } });
+
+// ------------------------------------------------------------------ дневник прогнозов
+function renderDiary() {
+  const d = DATA.diary || {}, el = $id('diary');
+  if (!d.count) { el.innerHTML = `<p class="muted">Дневник пока пуст${d.error ? ': ' + esc(d.error) : ''}.</p>`; return; }
+  const F = d.final, T = (l, v, h) => `<div class="card tile"><div class="l">${l}</div><div class="v">${v}</div><div class="h">${h}</div></div>`;
+  const tiles = T('Записей в дневнике', d.count, `первая — ${fmtDate(d.first)}, последняя — ${fmtDate(d.last)}; прогнозов в последней: ${d.today_n}`)
+    + (F ? T('Факт попал в диапазон 10–90%', fmtPct(F.hit, 0), `должно быть около 80%. Ниже диапазона: ${fmtPct(F.below, 0)}, выше: ${fmtPct(F.above, 0)}; прогнозов проверено: ${F.n}${F.gone ? `, пропало бумаг: ${F.gone}` : ''}`)
+          + T('Обогнали ставку', fmtPct(F.beat_was, 0), `модель в среднем обещала ${fmtPct(F.beat_said, 0)}`)
+        : T('Первые полные итоги', fmtDate(d.first_final), 'прогноз сделан на год, поэтому раньше его не проверить'))
+    + (d.rows.length ? '' : T('Первые промежуточные итоги', fmtDate(d.first_interim), 'покажут, как идут дела, но выводы делать рано'));
+  const c = x => x && x.n ? `<span class="${cls(x.ret)}">${fmtPct(x.ret, 1, true)}</span><br><span class="muted small">бумаг: ${x.n}, обогнали ставку: ${fmtPct(x.won, 0)}</span>` : '—';
+  const p = x => `<span class="${cls(x)}">${fmtPct(x, 1, true)}</span>`;
+  el.innerHTML = `<div class="tiles">${tiles}</div>` + (d.rows.length ? `<div class="tablewrap"><table class="small"><thead><tr style="cursor:default"><th>Запись</th><th>Прошло</th>
+    <th class="num">Сигнал «благоприятный»</th><th class="num">«нейтральный»</th><th class="num">«неблагоприятный»</th><th class="num">Верх рейтинга</th><th class="num">Низ рейтинга</th><th class="num" title="Без дивидендов">Индекс KASE</th><th class="num" title="В тенге под TONIA">Депозит</th><th class="num" title="Ушли с биржи, перестали торговаться или сменили валюту цены: их результат неизвестен и в средние не входит">Пропали</th></tr></thead><tbody>
+    ${d.rows.slice().reverse().map(r => `<tr style="cursor:default"><td>${fmtDate(r.date)}</td><td>${r.done ? 'год, итог окончательный' : r.days + ' дн., промежуточно'}</td><td class="num">${c(r.signals['благоприятный'])}</td><td class="num">${c(r.signals['нейтральный'])}</td>
+      <td class="num">${c(r.signals['неблагоприятный'])}</td><td class="num">${p(r.top)}</td><td class="num">${p(r.low)}</td><td class="num">${p(r.index)}</td><td class="num">${p(r.deposit)}</td><td class="num" title="${esc(r.gone.join(', '))}">${r.gone.length || '—'}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small muted">Доходность — рост цены плюс дивиденды, в валюте бумаги. Дивиденды известны только по казахстанским акциям: у расписок, иностранных акций и фондов
+      учтена одна цена, поэтому их результат занижен. «Обогнали ставку» — ставку на день записи. Берётся первая запись каждого месяца. Верх и низ рейтинга — его лучшая и худшая треть.</p>` : '');
+}
+
+pfLoad(); pfRefreshSnaps(); pfForm(null); pfRender(); renderDiary();
+
+bondTiles(); renderBonds();
+renderTable(); renderBacktest(); renderMethod(); renderCalc();
+addEventListener('resize', () => { if (!ov.classList.contains('open')) renderBacktest(); });
+</script>
+</body>
+</html>

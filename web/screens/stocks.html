@@ -1,0 +1,386 @@
+<title>Акции и фонды</title>
+<style>
+.c3 svg{overflow:visible}
+.srch input{font-family:'Source Serif 4',Georgia,serif;font-size:29px;letter-spacing:-0.01em;width:100%}
+.lbl{display:block;font-size:14px;color:#4E525A}
+.sel{display:block;position:relative}.sel::after{content:'';position:absolute;right:3px;top:18px;width:7px;height:7px;border:solid #111214;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+select.field{width:100%;padding-right:24px;appearance:none;-webkit-appearance:none;word-spacing:inherit;font-weight:inherit;text-overflow:ellipsis;cursor:pointer}select.field:hover{color:#1A2BC4}
+.check{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}.check input{flex:none}
+.keys{display:flex;flex-wrap:wrap;gap:0 22px}
+.dot{cursor:pointer}
+table{width:100%;min-width:1100px;border-collapse:separate;border-spacing:0;font-size:17px;text-align:right}
+thead th{vertical-align:bottom;padding:0 0 6px 12px;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A}
+thead th.c1{padding-left:0}
+.l{text-align:left}
+.by{display:inline-flex;align-items:flex-end;min-height:40px;padding:0 0 6px;border:0;background:none;font:inherit;color:inherit;text-align:inherit;word-spacing:inherit;cursor:pointer}
+button.by span{text-decoration:underline;text-decoration-color:#C9CCD2;text-decoration-thickness:1px;text-underline-offset:5px}
+.by:hover{color:#1A2BC4}
+.by[data-on=true]{color:#111214;font-weight:500}.by[data-on=true] span{text-decoration:underline;text-decoration-color:#1A2BC4;text-decoration-thickness:2px;text-underline-offset:5px}
+tbody td{padding:0 0 0 12px;border-bottom:1px solid #DFE1E6}
+tbody th{text-align:left;padding:10px 12px 9px 0;border-bottom:1px solid #DFE1E6;font-weight:400}
+tbody tr{cursor:pointer}tbody tr:hover .name{color:#1A2BC4;text-decoration-color:#1A2BC4}
+.name{display:block;padding:10px 0 3px;margin-top:-10px;font-family:'Source Serif 4',Georgia,serif;font-size:23px;line-height:1.12;letter-spacing:-0.015em;text-wrap:balance}
+.sub{display:block;font-size:14px;line-height:1.3;color:#4E525A}
+.top1{font-family:'Source Serif 4',Georgia,serif;font-size:46px;font-weight:350;line-height:1;letter-spacing:-0.03em;padding-bottom:4px}
+.top2{font-family:'Source Serif 4',Georgia,serif;font-size:23px;line-height:1;color:#4E525A}
+.top3{font-family:'Source Serif 4',Georgia,serif;font-size:30px;font-weight:350;line-height:1.1;letter-spacing:-0.02em}
+.w{font-size:14px;line-height:1.35;color:#4E525A}
+.near{display:none}
+td.w{padding-top:9px;padding-bottom:9px;text-wrap:pretty}
+td.c3,th.c3{padding-left:32px}td.c4,th.c4{padding-left:20px}td.far,th.far{padding-left:32px}
+@media (max-width:1279.98px){
+.sent{font-size:2.2vw !important}.sent>div{column-gap:16px !important}.h2{grid-column:1 / span 8 !important;font-size:5.4vw !important}.lead{grid-column:9 / span 4 !important}
+.name{font-size:19px !important}.c1{width:25% !important}.fc .c2{width:10.5% !important}.fc .c7{width:7.5% !important}.fc .c3{width:31.5% !important;padding-left:14px !important}.fc .c4{width:8% !important;padding-left:10px !important}.fc .c5{width:6.5% !important}.fc .c6{width:11% !important}
+.c3 svg text{font-size:20px}.c3 .ax text{font-size:18.6px}.ax{margin-top:2px !important}table{font-size:16px}td.far,th.far{padding-left:20px}
+}
+@media (max-width:999.98px){
+.sent,.srch input{font-size:22px !important}.h3{grid-column:1 / span 8 !important}
+.ctl{grid-template-columns:minmax(0,1fr) !important}.ctl>*{grid-column:auto !important}.srch{order:1;margin-top:14px}.n{grid-column:span 6 !important}
+}
+@media (max-width:759.98px){.h2,.h3,.lead,.n{grid-column:auto !important}.h2{font-size:clamp(38px,9.6vw,68px) !important}.sent .pick,.keys .pick{min-height:44px}.name{padding:12px 0 8px;margin:-12px 0 -5px}.pair{gap:12px !important}.near{display:block;margin-top:4px}.wide{display:none}}
+</style>
+
+<section aria-labelledby="h-main" style="margin-top:44px">
+<div class="g" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px;align-items:end">
+<h1 id="h-main" class="h2" style="grid-column:1 / span 9;margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:350;font-size:74px;line-height:0.98;letter-spacing:-0.034em;text-wrap:balance">{{ headline }}</h1>
+<p class="lead" style="grid-column:10 / span 3;margin:0 0 8px;font-size:16px;line-height:1.45;text-wrap:pretty">{{ lead }}</p>
+</div>
+
+<sc-if value="{{ hasMap }}">
+<figure style="margin:44px 0 0">
+<sc-for list="{{ maps }}" as="m"><svg class="{{ m.cls }}" viewBox="{{ m.box }}" width="100%" role="img" aria-label="{{ mapAria }}">
+<path d="{{ m.grid }}" stroke="#DFE1E6" stroke-width="1" fill="none"></path>
+<path d="{{ m.half }}" stroke="#111214" stroke-width="1" fill="none"></path>
+<text x="{{ m.big.x }}" y="{{ m.big.y }}" font-size="{{ m.big.s }}" font-weight="300" letter-spacing="-0.05em" font-family="{{ m.big.f }}" fill="#1A2BC4">{{ m.big.t }}</text>
+<sc-for list="{{ m.off }}" as="d"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="#fff" stroke="#C9CCD2" stroke-width="1"></circle></sc-for>
+<path d="{{ m.lead }}" stroke="#8B9099" stroke-width="0.75" fill="none"></path>
+<sc-for list="{{ m.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+<sc-for list="{{ m.dots }}" as="d" key="{{ d.k }}"><circle class="dot" cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.f }}" stroke="{{ d.s }}" stroke-width="1.6" onClick="{{ d.open }}"><title lang="ru">{{ d.t }}</title></circle></sc-for>
+</svg></sc-for>
+<figcaption class="g" style="margin-top:14px;border-top:1px solid #C9CCD2;padding-top:12px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 24px;font-size:14px;color:#4E525A">
+<span style="grid-column:1 / span 5;text-wrap:balance">Закрашенная точка&nbsp;— бумага в&nbsp;тенге, пустая&nbsp;— в&nbsp;долларах. Каждую сравниваем с&nbsp;депозитом в&nbsp;её&nbsp;же валюте.</span>
+<span style="grid-column:6 / span 7;text-wrap:balance">{{ mapNote }}</span>
+</figcaption>
+</figure>
+</sc-if>
+</section>
+
+<section class="gap" aria-labelledby="h-list" style="margin-top:64px">
+<div class="g" style="border-top:1px solid #111214;padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px;align-items:end">
+<h2 id="h-list" class="h3" style="grid-column:1 / span 8;margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-0.026em;text-wrap:balance">{{ listTitle }}</h2>
+<p class="lead" style="grid-column:9 / span 4;margin:0 0 6px;font-size:16px;line-height:1.45;text-wrap:pretty">{{ listLead }}</p>
+</div>
+
+<div class="ctl" style="margin-top:28px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 24px;align-items:end">
+<div class="sent" role="group" aria-label="Какие бумаги показать" style="grid-column:1 / span 8;font-family:'Source Serif 4',Georgia,serif;font-size:29px;line-height:1.3;letter-spacing:-0.01em">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px">
+<span class="lab">Показать</span>
+<sc-for list="{{ groups }}" as="p"><button type="button" class="pick" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.name }}</button></sc-for>
+</div>
+</div>
+<div class="srch" style="grid-column:9 / span 4">
+<label for="q" class="lbl">Найти по названию, коду или ISIN</label>
+<input id="q" class="field" type="search" autocomplete="off" spellcheck="false" value="{{ q }}" onInput="{{ setQ }}" onKeyDown="{{ qKey }}" placeholder="{{ sample }}">
+</div>
+<div class="sent" role="group" aria-label="В каком порядке" style="grid-column:1 / -1;font-family:'Source Serif 4',Georgia,serif;font-size:29px;line-height:1.3;letter-spacing:-0.01em">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px">
+<span class="lab">сначала</span>
+<sc-for list="{{ quick }}" as="p"><button type="button" class="pick" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.name }}</button></sc-for>
+<button type="button" id="other" class="pick" aria-pressed="{{ otherOn }}" aria-expanded="{{ panel }}" onClick="{{ openOther }}">{{ otherName }}</button>
+</div>
+</div>
+</div>
+<sc-if value="{{ panel }}">
+<div class="g" onKeyDown="{{ panelKey }}" style="margin-top:10px;border-top:1px solid #DFE1E6;border-bottom:1px solid #DFE1E6;padding:12px 0 10px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 24px">
+<div role="group" aria-label="По какому показателю расставить" style="grid-column:1 / span 8"><span class="lbl">Расставить</span><div class="keys"><sc-for list="{{ orders }}" as="p"><button type="button" class="pick" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.name }}</button></sc-for></div></div>
+<div role="group" aria-label="В какую сторону" style="grid-column:9 / span 4"><span class="lbl">В какую сторону</span><div class="keys"><sc-for list="{{ dirs }}" as="p"><button type="button" class="pick" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.name }}</button></sc-for></div></div>
+</div>
+</sc-if>
+<div class="g pair" style="margin-top:18px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 24px;align-items:end">
+<div style="grid-column:1 / span 4"><label for="seg" class="lbl">Раздел биржи</label><span class="sel"><select id="seg" class="field" value="{{ seg }}" onChange="{{ setSeg }}"><sc-for list="{{ segs }}" as="o"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></span></div>
+<div style="grid-column:5 / span 4"><label for="sig" class="lbl">Сигнал: каковы шансы обогнать депозит</label><span class="sel"><select id="sig" class="field" value="{{ sig }}" onChange="{{ setSig }}"><sc-for list="{{ sigs }}" as="o"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></span></div>
+<div style="grid-column:9 / span 4"><label class="check"><input id="only" type="checkbox" checked="{{ only }}" onChange="{{ setOnly }}"><span>только с прогнозом</span></label></div>
+</div>
+
+<div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:0 40px;align-items:baseline;justify-content:space-between">
+<div aria-live="polite" style="font-size:16px;line-height:1.5;overflow-wrap:anywhere">{{ summary }}</div>
+<sc-if value="{{ canReset }}"><button type="button" class="link" onClick="{{ reset }}">Сбросить отбор</button></sc-if>
+</div>
+
+<sc-if value="{{ none }}">
+<div style="margin-top:14px;border-top:1px solid #111214;padding:44px 0 40px">
+<p role="status" style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:38px;line-height:1.1;letter-spacing:-0.022em;overflow-wrap:anywhere">{{ noneTitle }}</p>
+<p style="margin:14px 0 0;max-width:560px">{{ noneText }}</p>
+<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:0 32px"><sc-for list="{{ noneActs }}" as="p"><button type="button" class="pick" aria-pressed="true" onClick="{{ p.pick }}" style="font-family:'Source Serif 4',Georgia,serif;font-size:28px;letter-spacing:-0.012em">{{ p.name }}</button></sc-for></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ some }}">
+<div role="group" aria-label="Что показать в таблице" style="margin-top:2px;display:flex;flex-wrap:wrap;gap:0 24px;align-items:baseline"><span>В таблице</span><sc-for list="{{ views }}" as="p"><button type="button" class="pick" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}" style="text-underline-offset:7px">{{ p.name }}</button></sc-for></div>
+<sc-if value="{{ viewNote }}"><p style="margin:4px 0 0;font-size:14px;color:#4E525A">{{ viewNote }}</p></sc-if>
+<div class="hint" style="margin-top:8px;font-size:14px;color:#4E525A">Таблица шире экрана, её можно сдвинуть вбок.</div>
+<div class="tbl" id="tbl" tabindex="0" role="region" aria-label="{{ tableName }}" style="margin-top:14px;overflow-x:auto">
+<table class="{{ tableClass }}">
+<thead><tr>
+<sc-for list="{{ cols }}" as="c" key="{{ c.id }}"><th scope="col" class="{{ c.cls }}" aria-sort="{{ c.sorted }}" style="width:{{ c.w }}"><sc-if value="{{ c.key }}"><button type="button" class="by" data-on="{{ c.on }}" onClick="{{ c.pick }}" title="{{ c.tip }}"><span>{{ c.name }}</span></button></sc-if><sc-if value="{{ !c.key }}"><span class="by" style="cursor:default;color:inherit">{{ c.name }}</span></sc-if><sc-if value="{{ c.axis }}"><svg viewBox="0 0 400 30" class="ax" width="100%" style="display:block;margin:-4px 0 -7px" aria-hidden="true"><path d="{{ axis.zero }}" stroke="#C9CCD2" stroke-width="1" fill="none"></path><path d="{{ axis.dep }}" stroke="#111214" stroke-width="1" stroke-dasharray="2 3" fill="none"></path><sc-for list="{{ axis.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for></svg></sc-if></th></sc-for>
+</tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" key="{{ r.code }}"><tr onClick="{{ r.open }}">
+<th scope="row"><a href="{{ r.href }}" class="name">{{ r.name }}</a><span class="sub">{{ r.sub }}</span><sc-if value="{{ r.why }}"><span class="sub near"><b style="font-weight:500;color:#111214">{{ r.no }}</b> {{ r.why }}</span></sc-if></th>
+<sc-if value="{{ r.fc }}">
+<td class="top1" style="color:{{ r.fc.cc }}">{{ r.fc.chance }}</td>
+<td class="top2">{{ r.fc.loss }}</td>
+<td class="c3"><svg viewBox="0 0 400 64" width="100%" style="display:block" role="img" aria-label="{{ r.fc.aria }}"><path d="{{ r.fc.zero }}" stroke="#C9CCD2" stroke-width="1" fill="none"></path><path d="{{ r.fc.dep }}" stroke="#111214" stroke-width="1" stroke-dasharray="2 3" fill="none"></path><path d="{{ r.fc.lo }}" stroke="#7C818B" stroke-width="1.5" fill="none"></path><path d="{{ r.fc.hi }}" stroke="#1A2BC4" stroke-width="2" fill="none"></path><circle cx="{{ r.fc.mx }}" cy="41" r="5.5" fill="#fff" stroke="{{ r.fc.mc }}" stroke-width="2.2"></circle><sc-for list="{{ r.fc.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for></svg></td>
+</sc-if>
+<sc-if value="{{ r.why }}"><td colspan="{{ r.span }}" class="l" style="padding:10px 0 10px 32px;font-size:16px;line-height:1.4;color:#4E525A;text-wrap:pretty"><span class="wide"><span style="font-weight:500;color:#111214">{{ r.no }}</span> {{ r.why }}</span></td></sc-if>
+<sc-for list="{{ r.cells }}" as="c"><td class="{{ c.cls }}" style="color:{{ c.c }}"><sc-if value="{{ c.spark }}"><svg viewBox="0 0 128 52" width="100%" style="display:block;max-width:150px" role="img" aria-label="{{ c.spark.aria }}"><path d="{{ c.spark.base }}" stroke="#C9CCD2" stroke-width="1" fill="none"></path><path d="{{ c.spark.past }}" stroke="#111214" stroke-width="1.4" fill="none" stroke-linejoin="round"></path><circle cx="124" cy="{{ c.spark.y0 }}" r="2.8" fill="#111214"></circle></svg></sc-if>{{ c.t }}<sc-if value="{{ c.sub }}"><span class="sub">{{ c.sub }}</span></sc-if></td></sc-for>
+</tr></sc-for>
+</tbody></table>
+</div>
+
+<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:0 40px;align-items:baseline;justify-content:space-between"><span style="font-size:14px;color:#4E525A;line-height:44px">{{ shown }}</span><sc-if value="{{ hasMore }}"><span style="display:flex;flex-wrap:wrap;gap:0 32px"><button type="button" class="link" id="more" onClick="{{ more }}">{{ moreName }}</button><sc-if value="{{ allName }}"><button type="button" class="link" onClick="{{ all }}">{{ allName }}</button></sc-if></span></sc-if></div>
+
+<div class="g" style="margin-top:32px;border-top:1px solid #C9CCD2;padding-top:12px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 24px;font-size:14px;color:#4E525A">
+<sc-for list="{{ notes }}" as="t"><span class="n" style="grid-column:span 3;text-wrap:pretty"><b style="font-weight:500;color:#111214">{{ t.h }}</b> {{ t.t }}</span></sc-for>
+</div>
+</sc-if>
+</section>
+
+<script>
+const STEP = 20, F_ALL = STOCKS.filter(hasForecast), HAS_FUND = STOCKS.some((s) => s.fund), HAS_DIV = STOCKS.some((s) => s.div_yield > 0), GREYDOT = '#5E636D';
+const beat = (s) => s.forecast.prob_beat_rf, lossP = (s) => s.forecast.prob_loss, plain = (s) => stockName(s).replace(/[\u00AD\u2060]/g, ''), fundOf = (s) => s.fund || {}, fc = (k) => (s) => (hasForecast(s) ? s.forecast[k] : null);
+const oneOf = (v) => (v < 0.005 ? '<1' : v >= 0.995 ? '>99' : String(of100(v))); // «0 из 100» читалось бы как обещание
+// группа → что искать и как называть
+const KINDS = {
+  all: { name: 'всё', w: ['бумага', 'бумаги', 'бумаг'], f: {} }, share: { name: 'акции', w: ['акция', 'акции', 'акций'], f: { cls: 'Акции' } },
+  kz: { name: 'казахстанские', w: ['казахстанская бумага', 'казахстанские бумаги', 'казахстанских бумаг'], f: { group: 'kz' } }, us: { name: 'зарубежные', w: ['зарубежная акция', 'зарубежные акции', 'зарубежных акций'], f: { group: 'us' } }, fund: { name: 'фонды', w: ['фонд', 'фонда', 'фондов'], f: { group: 'fund' } },
+};
+// порядок: [ключ, название в списке, значение, сторона при первом выборе, слова «по убыванию», слова «по возрастанию», в каких таблицах виден]. Значения и стороны — как на прежней странице
+const HI = 'от большего к меньшему', LO = 'от меньшего к большему';
+const ORDERS = [
+  ['score', 'по рейтингу', (s) => s.score, -1, HI, LO, 'fc risk'], ['prob', 'по шансу обогнать депозит', fc('prob_beat_rf'), -1, HI, LO, 'fc'], ['loss', 'по шансу убытка', fc('prob_loss'), 1, HI, LO, 'fc risk'], ['p50', 'по среднему прогнозу', fc('p50'), -1, HI, LO, 'fc'],
+  ['signal', 'по сигналу', (s) => { const i = SIGNALS.indexOf(s.signal); return i < 0 ? 3 : i; }, 1, 'от неблагоприятного', 'от благоприятного', 'risk'], ['ret_1y', 'по росту за 12 месяцев', (s) => s.ret_1y, -1, HI, LO, 'fc price'], ['cagr_3y', 'по росту за 3 года', (s) => s.cagr_3y, -1, HI, LO, 'price'],
+  ['div_yield', 'по дивидендам', (s) => s.div_yield, -1, HI, LO, 'price'], ['price', 'по цене', (s) => s.price, -1, HI, LO, 'price fc'], ['pe', 'по P/E', (s) => fundOf(s).pe, -1, HI, LO, 'report'], ['pb', 'по P/B', (s) => fundOf(s).pb, -1, HI, LO, 'report'], ['roe', 'по ROE', (s) => fundOf(s).roe, -1, HI, LO, 'report'],
+  ['vol', 'по силе колебаний', (s) => s.vol, -1, HI, LO, 'risk'], ['max_drawdown', 'по глубине падения', (s) => s.max_drawdown, -1, 'от мелкого к глубокому', 'от глубокого к мелкому', 'risk'], ['trade_days_1y', 'по дням с торгами', (s) => s.trade_days_1y, -1, HI, LO, 'price risk'],
+  ['name', 'по названию', (s) => plain(s).replace(/[«»"]/g, ''), 1, 'от Я до А', 'от А до Я', 'fc price report risk'], ['code', 'по коду', (s) => s.code, 1, 'от Z до A', 'от A до Z', 'fc price report risk'], ['segment', 'по разделу биржи', (s) => s.segment, 1, 'от Я до А', 'от А до Я', 'risk'],
+].map(([key, name, get, dir, dn, up, view]) => ({ key, name, get, dir, dn, up, view: view.split(' ') })).filter((o) => HAS_FUND || o.view[0] !== 'report'); // без отчётности нет и её таблицы
+const order = (k) => ORDERS.find((o) => o.key === k) || ORDERS[0];
+const QUICKS = [['score', -1, 'с высоким рейтингом'], ['prob', -1, 'с лучшим шансом'], ['ret_1y', -1, 'выросшие за год'], ['loss', 1, 'спокойные']];
+// столбцы таблиц: [порядок или '', заголовок, ширина, класс, пояснение]
+const TABLES = {
+  fc: { name: 'прогноз', cols: [['prob', 'Шансов из' + NB + '100 обогнать депозит', 11, 'c2'], ['loss', 'Шансов на' + NB + 'убыток', 8, 'c7'], ['p50', 'Доход за год: плохой, средний и хороший исход', 34, 'c3 l'], ['', 'График цены за' + NB + '12' + NB + 'месяцев', 11.5, 'c4 l'], ['ret_1y', 'Цена за 12' + NB + 'месяцев', 5.5, 'c5'], ['price', 'Цена сегодня', 8.5, 'c6']], c1: 21.5 },
+  price: { name: 'цена и дивиденды', cols: [['ret_1y', 'Цена за' + NB + '12' + NB + 'месяцев', 13, ''], ['', 'График цены за' + NB + '12' + NB + 'месяцев', 16, 'far l'], ['cagr_3y', 'Цена за 3 года, в' + NB + 'среднем за год', 13, ''], ['div_yield', 'Дивиденды за' + NB + '12' + NB + 'месяцев, %' + NB + 'от' + NB + 'цены', 13, ''], ['trade_days_1y', 'Дней с' + NB + 'торгами за' + NB + '12' + NB + 'месяцев', 11, ''], ['price', 'Цена сегодня', 10, '']], c1: 24 },
+  report: { name: 'прибыль компаний', cols: [['pe', 'P/E: цена к' + NB + 'прибыли', 10, ''], ['pb', 'P/B: цена к' + NB + 'капиталу', 10, ''], ['roe', 'ROE: отдача капитала', 9, ''], ['', 'Прибыль за' + NB + '12' + NB + 'месяцев', 13, ''], ['', 'Как она изменилась', 11, ''], ['', 'Пояснение', 23, 'far l']], c1: 24 },
+  risk: { name: 'рейтинг и риск', cols: [['score', 'Рейтинг из' + NB + '100', 9, ''], ['signal', 'Сигнал', 14, ''], ['vol', 'Колебания за' + NB + 'год', 10, ''], ['max_drawdown', 'Худшее падение за' + NB + '3' + NB + 'года', 12, ''], ['loss', 'Шансов из' + NB + '100 на убыток', 10, ''], ['trade_days_1y', 'Дней с' + NB + 'торгами за' + NB + '12' + NB + 'месяцев', 10, ''], ['segment', 'Раздел биржи', 14, 'far l']], c1: 21 },
+};
+if (!HAS_FUND) delete TABLES.report;
+const SEGMENT = { 'KASE Global': 'KASE Global, зарубежные акции', 'ETF (KASE Global)': 'ETF, зарубежные фонды', 'Паи и ETF фондов РК': 'Паи и ETF фондов Казахстана' }, SIG_SAY = { 'благоприятный': 'благоприятный', 'нейтральный': 'нейтральный', 'неблагоприятный': 'неблагоприятный', 'нет оценки': 'нет, прогноз не посчитан' };
+const segName = (x) => SEGMENT[x] || x, tally = (key, v) => STOCKS.filter((s) => (s[key] || '') === v).length;
+// кого подписать на графике в каждой группе; первые важнее. Кого нет в данных, заменят самые торгуемые
+const LABEL = { all: ['HSBK', 'KMGZ', 'KSPI', 'AAPL_KZ'], share: ['HSBK', 'KMGZ', 'KSPI', 'AAPL_KZ', 'NVDA_KZ'], kz: ['HSBK', 'KZTO', 'KSPI', 'KZAP', 'AIRA'], us: ['AAPL_KZ', 'MSFT_KZ', 'NVDA_KZ', 'TSLA_KZ', 'JPM_KZ', 'NKE_KZ'], fund: ['SPY_KZ', 'QQQ_KZ', 'GLD_KZ', 'BCCIrb'] };
+const inKind = (s, k) => k === 'all' || (k === 'share' ? !isFund(s) : stockGroup(s) === k);
+
+const WHY = [ // причина из данных → простыми словами; незнакомая остаётся как есть
+  [/^нет истории торгов$/, () => 'на бирже не нашлось ни одной сделки'], [/^нет сделок с (\d\d)\.(\d\d)\.(\d{4})$/, (m) => 'последняя сделка была ' + dateLong(m[3] + '-' + m[2] + '-' + m[1])], [/^мало сделок за год \((\d+)\)$/, (m) => (+m[1] ? 'за 12' + NB + 'месяцев всего ' + count(+m[1], 'day') + ' со сделками' : 'за 12' + NB + 'месяцев не было ни одной сделки')],
+  [/^нет сделок более 2 месяцев$/, () => 'последние два месяца сделок нет'], [/^история короче года$/, () => 'история цен короче года'], [/^слишком короткая история торгов$/, () => 'бумага торгуется слишком недолго'], [/^цена хаотично скачет/, () => 'цена слишком резко скачет, таким данным нельзя верить'],
+];
+function why(s) {
+  const r = noForecast(s); if (/^облигационный ETF/.test(r)) return 'Это фонд облигаций: он зарабатывает на выплатах, а биржа о' + NB + 'них не сообщает.';
+  return cap(r.split('; ').map((p) => { for (const [re, f] of WHY) { const m = re.exec(p); if (m) return f(m); } return p; }).filter((p, i, a) => !(/последние два месяца/.test(p) && a.includes('за 12' + NB + 'месяцев не было ни одной сделки'))).join(', ')) + '.';
+}
+const noReport = (s) => (s.fund && s.fund.note && !/^KASE не публикует/.test(s.fund.note) ? fundFacts(s).empty : isFund(s) ? 'Это фонд, а' + NB + 'не' + NB + 'компания.' : 'Биржа её не' + NB + 'публикует.');
+const genOf = (s) => { // «у долларового фонда «…»», «у акции Народного Банка»
+  const n = stockName(s); if (isFund(s)) return (s.currency === 'USD' ? 'долларового ' : '') + (/^Фонд /.test(n) ? n.replace(/^Фонд /, 'фонда ') : 'фонда ' + inQuotes(n));
+  return (isReceipt(s) ? 'расписки ' : isPref(s) ? 'привилегированной акции ' : 'акции ') + (GEN[s.code] || inQuotes(n)); };
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { group: 'all', seg: '', sig: '', only: false, sort: 'score', dir: -1, view: 'fc', q: '', limit: STEP, panel: false }; }
+
+  // ---- карта: каждая точка — бумага. Границы осей, место крупных чисел и подписи подбираются по данным
+  domain() {
+    const b = F_ALL.map(beat), l = F_ALL.map(lossP), y0 = Math.max(0, Math.min(0.36, Math.min(...b) - 0.045)); let y1 = Math.max(Math.max(...b) + 0.03, (0.5 - 0.416 * y0) / 0.584), x0 = Math.min(...l), x1 = Math.max(...l);
+    x0 = x0 < 0.25 ? 0 : Math.floor(x0 * 10 - 0.2) / 10; x1 = Math.ceil(x1 * 10 + 0.1) / 10; if (x1 - x0 < 0.4) x1 = x0 + 0.4; if (x1 > 1) { x1 = 1; x0 = Math.min(x0, 0.6); } y1 = Math.min(1, y1);
+    return { x0, x1, y0, y1 };
+  }
+
+  map(W, H, group, hit, named) {
+    const small = W < 500, mid = W < 700, G = F_ALL.filter((r) => inKind(r, group)), D = this.domain(), X0 = small ? 30 : 46, X1 = W, Y0 = small ? 34 : 30, Y1 = H - (mid ? 50 : 34);
+    const x = (v) => X0 + (X1 - X0) * (v - D.x0) / (D.x1 - D.x0), y = (v) => Y1 - (Y1 - Y0) * (v - D.y0) / (D.y1 - D.y0), texts = [], dots = [], off = [], boxes = []; let grid = '', lead = '';
+    for (let v = 1; v <= 9; v++) { const p = y(v / 10); if (p > Y1 - 12 || p < Y0 - 2) continue; if (v !== 5) grid += seg(X0, p, X1, p); texts.push(T(0, p + 5, String(v * 10), { c: v === 5 ? INK : MUT, w: v === 5 ? 500 : 400 })); }
+    for (let v = 0; v <= 10; v++) { const p = x(v / 10); if (p < X0 - 1 || p > X1 + 1) continue; grid += seg(p, Y1, p, Y1 + 6); if (p < X1 - 12) texts.push(T(p, Y1 + 24, String(v * 10), { c: MUT, a: 'middle' })); }
+    const axY = 'Шансов из 100 обогнать депозит', axX = 'Шансов из 100 на убыток', half = y(0.5);
+    grid += seg(X0, Y1, X1, Y1); texts.push(T(0, 13, axY, { s: 14.5 }), T(X1, mid ? H - 6 : Y1 - 9, axX, { s: 14.5, a: 'end' })); boxes.push([0, 0, measure(axY, 14.5) + 4, 18]); if (!mid) boxes.push([X1 - measure(axX, 14.5) - 4, Y1 - 22, X1, Y1]);
+
+    const R = small ? 3.4 : mid ? 4 : 5, lit = new Set(hit), P = F_ALL.map((r) => ({ r, px: x(lossP(r)), py: y(beat(r)), on: lit.has(r) }));
+    P.forEach((p) => {
+      const r = p.r, c = beat(r) > 0.5 ? U : GREYDOT, o = { x: f1(p.px), y: f1(p.py) }; if (!p.on) { off.push({ ...o, r: small ? 2 : 2.6 }); return; }
+      const kzt1 = r.currency !== 'USD'; dots.push({ ...o, k: r.code, r: R, s: kzt1 ? '#fff' : c, f: kzt1 ? c : '#fff', open: () => go(stockHref(r)), t: stockTitle(r).replace(/\u00AD/g, '') + ': ' + oneOf(beat(r)) + ' из 100 обогнать депозит, ' + oneOf(lossP(r)) + ' на убыток' });
+    });
+
+    // крупное число сидит над чертой «50 из 100», остаток под ней: место ближе к задуманному, где нет точек
+    const spot = (w, h, px, py, lo, hi, x0 = X0 + 6) => {
+      let best = null; const test = (l, t) => { let c = Math.abs(l - px) * 0.04 + Math.abs(t - py) * 0.06; if (l + w > X1 + 1) c += (l + w - X1) * 2; for (const p of P) if (p.px > l - R - 5 && p.px < l + w + R + 3 && p.py > t - R - 2 && p.py < t + h + R + 2) c += p.on ? 30 : 12; for (const b of boxes) if (l < b[2] + 6 && l + w > b[0] - 6 && t < b[3] + 4 && t + h > b[1] - 4) c += 60; if (!best || c < best.c) best = { c, l, t }; };
+      test(px, Math.max(lo, Math.min(py, hi - h))); for (let l = x0; l <= X1 - w + 1; l += 10) for (let t = lo; t <= hi - h; t += 8) test(l, t); return best; };
+    const up = G.filter((r) => beat(r) > 0.5).length, dn = G.length - up, S0 = { 1232: 290, 1000: 236, 712: 168, 520: 126, 350: 84 }[W], want0 = Math.min(W > 900 ? (W + 24) * 2 / 3 : x(D.x0 + (D.x1 - D.x0) * (small ? 0.66 : 0.693)), X1 - 100), fs = small ? 14 : mid ? 14.5 : 17, low = small ? 60 : mid ? 68 : 62;
+    const word1 = group === 'fund' ? ['фонд', 'фонда', 'фондов'] : group === 'share' || group === 'us' ? ['акция', 'акции', 'акций'] : ['бумага', 'бумаги', 'бумаг'], beats = 'скорее ' + plural(up, 'обгонит', 'обгонят', 'обгонят');
+    const l1 = plural(up, ...word1) + (G.length === 1 && up ? '' : ' из ' + G.length) + (W < 900 ? '' : { kz: ' казахстанских', us: ' зарубежных' }[group] || ''), L1 = mid ? [l1, beats, 'депозит'] : [l1, beats + ' депозит'], w1 = Math.max(...L1.map((t, i) => measure(t, fs, false, i ? 400 : 500))) + 2;
+    let U1 = null; for (const k of [1, 0.86, 0.72, 0.58]) { const S = S0 * k, w = Math.max(w1, measure(String(up), S, true, 300) - S * 0.05 * String(up).length), b = spot(w, S * 0.72 + low, want0, half - low - 4 - S * 0.72, -16, half - 3); b.c += (1 - k) * 60; if (!U1 || b.c < U1.c) U1 = { ...b, S, w }; }
+    const base = U1.t + U1.S * 0.72, lx = U1.l, big = { x: f1(lx - U1.S * 0.03), y: f1(base), s: f1(U1.S), f: SERIF, t: String(up) };
+    L1.forEach((t, i) => texts.push(T(lx, base + (small ? 20 : fs + 13) + i * (small ? 17 : fs * 1.32), t, { s: fs, w: i ? 400 : 500, c: U }))); boxes.push([lx - 4, U1.t, lx + U1.w, base + low]);
+    if (dn) {
+      const s2 = W > 900 ? 60 : small ? 34 : 40, falls = 'скорее ' + plural(dn, 'проиграет', 'проиграют', 'проиграют'), L2 = mid ? falls.split(' ') : [falls + ' ему'], w = Math.max(measure(String(dn), s2, true), ...L2.map((t) => measure(t, fs))) + 2, h = s2 * 0.72 + 6 + L2.length * 17 + 4, b = spot(w, h, lx, y(D.y0 + (D.y1 - D.y0) * 0.145) - s2 * 0.72, half + 8, Y1 - 4), by = b.t + s2 * 0.72;
+      texts.push(T(b.l, by, String(dn), { s: s2, serif: true, c: MUT })); L2.forEach((t, i) => texts.push(T(b.l, by + (small ? 16 : 18) + i * 17, t, { s: fs, c: MUT }))); boxes.push([b.l - 4, b.t, b.l + w, b.t + h]);
+    }
+
+    // подписи: ближайшее место, где меньше всего точек и нет других подписей
+    let want = [];
+    if (named) { if (hit.length <= (small ? 4 : 10)) want = hit.map((r) => [r, [plain(r) + (isReceipt(r) ? ', расписка' : isPref(r) ? ', прив.' : '')]]); } else if (G.length) {
+      const top = (f, A = G) => A.reduce((a, b) => (f(b) > f(a) ? b : a)), best = top(beat), worst = top(lossP), under = G.filter((r) => beat(r) <= 0.5), say = (r, more) => { if (r && G.includes(r) && !want.some((w) => w[0] === r)) want.push([r, small ? [plain(r)] : [plain(r), ...more]]); };
+      say(best, [(G.length > 1 ? 'лучший шанс: ' : 'обогнать депозит: ') + oneOf(beat(best)) + ' из 100']); say(worst, W < 900 ? [] : ['чаще всех в убытке: ' + oneOf(lossP(worst)) + ' из 100']);
+      if (under.length) { const last = top((r) => -beat(r), under), calm = top((r) => 1 - lossP(r) - beat(r), under), odd = (r) => 100 - of100(lossP(r)) - of100(beat(r)) >= 20;
+        say(last, odd(last) ? [(lossP(last) < 0.005 ? '>99' : 100 - of100(lossP(last))) + ' из 100 остаться в плюсе,', 'но лишь ' + oneOf(beat(last)) + ' обогнать депозит'] : ['обогнать депозит: лишь ' + oneOf(beat(last)) + ' из 100']);
+        if (odd(calm)) say(calm, [lossP(calm) < 0.01 ? 'убыток почти не встречался,' : 'остаться в плюсе: ' + (100 - of100(lossP(calm))) + ' из 100,', 'обогнать депозит: ' + oneOf(beat(calm)) + ' из 100']); }
+      LABEL[group].map(findStock).concat(G.slice().sort((a, b) => (b.turnover_1y || 0) - (a.turnover_1y || 0))).filter((r) => r && G.includes(r)).slice(0, mid ? 1 : LABEL[group].length).forEach((r) => say(r, []));
+    }
+    const f = small ? 14 : 15, lh = 18;
+    want.forEach(([r, lines]) => {
+      const p = P.find((o) => o.r === r), w = Math.max(...lines.map((t, i) => measure(t, i ? 14 : f, false, i ? 400 : 500))) + 4, h = lines.length * lh; let bc = null;
+      for (let k = 0; k < 32; k++) for (const d of small ? [9, 16, 26, 38, 52] : [10, 16, 24, 34, 46, 60, 76, 94]) {
+        const cs = Math.cos(k * Math.PI / 16), sn = Math.sin(k * Math.PI / 16), ex = p.px + cs * d, ey = p.py + sn * d, side = cs > 0.25 ? 1 : cs < -0.25 ? -1 : 0;
+        const l = side > 0 ? ex : side < 0 ? ex - w : Math.max(X0 + 2, Math.min(X1 - w, ex - w / 2)), t = side ? ey - lh / 2 : sn < 0 ? ey - h : ey, b = [l, t, l + w, t + h];
+        if (l < X0 + 2 || l + w > X1 || t < Y0 - 14 || t + h > Y1 - 4) continue;
+        if (boxes.some((o) => b[0] < o[2] + 6 && b[2] > o[0] - 6 && b[1] < o[3] + 3 && b[3] > o[1] - 3)) continue;
+        let c = d * 0.9 + (side ? Math.abs(sn) * 7 : 5) + (t < half && t + h > half ? 25 : 0);
+        for (let v = 1; v <= 9; v++) for (let i = 0; i < lines.length; i++) if (y(v / 10) > t + i * lh + 5 && y(v / 10) < t + i * lh + 15) c += 14;
+        P.forEach((o) => {
+          if (o === p) return; const g = o.on ? R + 2 : 1, dx = o.px - p.px, dy = o.py - p.py, u = dx * cs + dy * sn;
+          if (o.px > b[0] - g && o.px < b[2] + g && o.py > b[1] - g + 3 && o.py < b[3] + g - 3) c += o.on ? 70 : 6; else if (o.on && o.px > b[0] - g - 5 && o.px < b[2] + g + 5 && o.py > b[1] - g - 4 && o.py < b[3] + g + 4) c += 12;
+          if (o.on && d > 16 && u > 0 && u < d && Math.abs(dy * cs - dx * sn) < R) c += 22;
+        });
+        if (!bc || c < bc.c) bc = { c, d, cs, sn, side, l, t, b };
+      }
+      if (!bc || (bc.c > 160 && !named)) return;
+      boxes.push(bc.b); const tx = bc.side > 0 ? bc.l + 2 : bc.side < 0 ? bc.l + w - 2 : bc.l + w / 2, a = bc.side > 0 ? 'start' : bc.side < 0 ? 'end' : 'middle';
+      if (bc.d > 12) lead += seg(p.px + bc.cs * (R + 1.5), p.py + bc.sn * (R + 1.5), p.px + bc.cs * (bc.d - 1), p.py + bc.sn * (bc.d - 1));
+      lines.forEach((t, i) => texts.push(T(tx, bc.t + 14 + i * lh, t, { s: i ? 14 : f, w: i ? 400 : 500, a, c: i ? MUT : INK })));
+    });
+    return { box: '0 0 ' + W + ' ' + H, grid, half: seg(X0, half, X1, half), big, texts, dots, off, lead: lead || 'M0 0' };
+  }
+
+  // ---- таблица
+  scale() { // общая шкала дохода: редкие очень длинные отрезки обрезаются косой чертой, средний исход виден всегда
+    if (this.x) return this.x; const f = F_ALL.map((s) => s.forecast), q = (k, p) => { const a = f.map((o) => o[k]).sort((u, v) => u - v); return a[Math.max(0, Math.min(a.length - 1, Math.round((a.length - 1) * p)))]; };
+    const lo = f.length ? Math.min(-0.1, q('p50', 0) - 0.04, q('p10', 0.03)) : -0.6, hi = f.length ? Math.max(0.3, q('p50', 1) + 0.04, q('p90', 0.92)) : 1, x = (v) => 70 + (Math.max(lo, Math.min(hi, v)) - lo) * 250 / (hi - lo);
+    x.lo = lo; x.hi = hi; return (this.x = x);
+  }
+
+  forecast(s) {
+    const x = this.scale(), F = s.forecast, dep = rfOf(s), Y = 41, left = F.p50 < dep, cb = F.p10 < x.lo, cg = F.p90 > x.hi, d = { lo: '', hi: '' }, end = (v) => (v < dep ? 'lo' : 'hi');
+    const tick = (v) => seg(x(v), Y - 5, x(v), Y + 5), cut = (v, k) => [3, 7].map((q) => seg(x(v) + k * q - 2, Y + 5, x(v) + k * q + 2, Y - 5)).join('');
+    if (F.p10 < dep) d.lo += seg(x(F.p10), Y, x(Math.min(dep, F.p90)), Y); if (F.p90 > dep) d.hi += seg(x(Math.max(dep, F.p10)), Y, x(F.p90), Y);
+    d[end(F.p10)] += cb ? cut(F.p10, -1) : tick(F.p10); d[end(F.p90)] += cg ? cut(F.p90, 1) : tick(F.p90);
+    const texts = [T(x(F.p10) - (cb ? 14 : 9), Y + 6, pct(F.p10), { s: 17, a: 'end' }), T(x(F.p90) + (cg ? 14 : 9), Y + 6, pct(F.p90), { s: 17 }), T(left ? Math.min(x(F.p50) + 1, x(dep) - 5) : Math.max(x(F.p50) - 4, x(dep) + 5), 25, pct(F.p50), { s: 17, w: 600, a: left ? 'end' : 'start' })];
+    return { chance: oneOf(F.prob_beat_rf), cc: F.prob_beat_rf > 0.5 ? U : INK, loss: this.lossText(s), lo: d.lo || 'M0 0', hi: d.hi || 'M0 0', texts, zero: seg(x(0), 0, x(0), 64), dep: seg(x(dep), 0, x(dep), 64), mx: f1(x(F.p50)), mc: left ? GREYDOT : U,
+      aria: plain(s) + ': доход за год от ' + pct(F.p10) + ' до ' + pct(F.p90) + ', средний ' + pct(F.p50) + ', депозит ' + pct(dep) };
+  }
+  lossText(s) { return !hasForecast(s) ? '—' : oneOf(lossP(s)); }
+
+  past(s) { // график цены за год; если сделок не было, об этом сказано словами
+    if (!s.chart || s.price == null) return { t: 'торгов не было' }; if (s.trade_days_1y === 0) return { t: 'за 12' + NB + 'месяцев сделок не было' };
+    const p = spark(s, 26), n = p.length; if (n < 4) return { t: 'мало данных' }; const mn = Math.min(...p), mx = Math.max(...p), py = (v) => (mx > mn ? 47 - 41 * (v - mn) / (mx - mn) : 26);
+    return { spark: { past: line(p.map((v, i) => [1 + 123 * i / (n - 1), py(v)])), base: seg(0, py(p[0]), 124, py(p[0])), y0: f1(py(p[n - 1])), aria: plain(s) + (s.ret_1y == null ? ': цена с начала торгов' : ': цена за 12 месяцев ' + pct(s.ret_1y)) } };
+  }
+
+  cells(s, view) { // ячейки после названия; у прогноза первые три рисует разметка
+    const c = (t, cls = '', o = {}) => ({ t, cls, c: INK, spark: null, sub: '', ...o }), old = s.price != null && s.days_since_trade > 30, cost = (cls) => c(price(s.price, s.currency), cls, { sub: old ? fmtDate(s.last_trade) : '' }), g = this.past(s), graph = (cls) => c(g.t || '', cls + ' l w', { spark: g.spark || null, c: MUT }), days = c(s.trade_days_1y == null ? '—' : num(s.trade_days_1y));
+    if (view === 'fc') return [graph('c4'), c(pct(s.ret_1y), 'c5'), cost('c6')];
+    if (view === 'price') return [c(pct(s.ret_1y, 1), 'top3'), graph('far'), c(pct(s.cagr_3y, 1)), c(s.div_yield ? share(s.div_yield, 1) : '—'), days, cost('')];
+    if (view === 'risk') return [c(s.score == null ? '—' : num(s.score), 'top3'), c(s.signal || 'нет оценки', '', { c: s.signal === 'благоприятный' ? U : s.signal === 'нет оценки' ? MUT : INK }), c(share(s.vol)), c(pct(s.max_drawdown)), c(this.lossText(s)), days, c(segName(s.segment), 'far l w', { c: MUT })];
+    const F = fundFacts(s); if (!F || F.empty) return []; const E = F, note = (F.notes[0] || (F.via ? 'Посчитано по обыкновенной акции' + NB + F.via + '.' : /^за \d{4}/.test(F.basis || '') ? 'Прибыль ' + F.basis + '.' : F.period ? 'Последний отчёт' + NB + '— ' + F.period + '.' : ''));
+    return [c(E ? mult(E.pe) : '—', 'top3'), c(E && E.pb != null ? num(E.pb, 2) : '—'), c(E && E.roe != null ? neg(E.roe) + share(E.roe) : '—'), c(E ? big(E.profit_ttm, 'KZT') : '—'), c(E ? E.growth : '—', E && E.growth.length > 8 ? 'w' : ''), c(note, 'far l w', { c: MUT })];
+  }
+
+  row(s, view) { // посчитанные строки запоминаем: их бывает две сотни
+    const M = this.memo || (this.memo = {}), k = s.code + '|' + view; if (M[k]) return M[k]; const F = view === 'fc' && hasForecast(s), pe = fundOf(s).pe;
+    return (M[k] = { code: s.code, href: stockHref(s), name: stockName(s), open: (e) => { if (!e.target.closest('a') && !String(getSelection())) go(stockHref(s)); },
+      sub: [s.code, stockNote(s), view !== 'risk' && s.score != null ? 'рейтинг' + NB + num(s.score) : '', view === 'fc' && pe != null ? 'P/E' + NB + mult(pe) : ''].filter(Boolean).join(', '), fc: F ? this.forecast(s) : null, ...(view === 'fc' && !F ? { why: why(s), no: 'Прогноза нет.', span: 3 } : view === 'report' && !(s.fund && s.fund.report_date) ? { why: noReport(s), no: /не в тенге/.test((s.fund && s.fund.note) || '') ? 'Показателей нет.' : 'Отчётности нет.', span: 6 } : { why: '', no: '', span: 1 }), cells: this.cells(s, view) });
+  }
+
+  axis(rows) {
+    const x = this.scale(), has = (c) => rows.some((s) => hasForecast(s) && (s.currency === 'USD') === (c === 'USD')), k = has('KZT'), d = has('USD'), a = DATA.rf_kzt / 100, b = DATA.rf_usd / 100, at = Math.min(...[k && a, d && b].filter((v) => v !== false));
+    if (!k && !d) return { zero: 'M0 0', dep: 'M0 0', texts: [] };
+    const t = k && d ? 'депозит: ' + share(b) + ' в $, ' + share(a) + ' в ₸' : 'депозит ' + pct(k ? a : b), w = measure(t, 18.6), fits = x(at) + w < 398, near = Math.abs(x(at) - x(0)) < 2;
+    return { zero: seg(x(0), 21, x(0), 30), dep: (k ? seg(x(a), 21, x(a), 30) : '') + (d ? seg(x(b), 21, x(b), 30) : ''), texts: (fits && !near ? [T(x(0) - 4, 16, 'ноль', { s: 15.5, a: 'end', c: MUT })] : []).concat(fits ? T(x(at) - 1, 16, t, { s: 15.5, c: MUT }) : T(398, 16, t, { s: 15.5, c: MUT, a: 'end' })) };
+  }
+
+  // ---- выводы, которые не зависят от отбора
+  fixed() {
+    if (this.said) return this.said; const N = F_ALL.length, up = F_ALL.filter((s) => beat(s) > 0.5).length, dn = N - up, rest = STOCKS.length - N, o = { hasMap: N > 0 };
+    const win = up > dn, k = Math.round((win ? up : dn) / (N || 1) * 10), does = win ? 'обгонят' : 'проиграют';
+    o.headline = !N ? 'Прогноза на' + NB + 'год пока нет ни' + NB + 'у' + NB + 'одной бумаги' : !up ? (N === 1 ? 'Единственная бумага с' + NB + 'прогнозом скорее проиграет депозиту' : 'Все бумаги скорее проиграют депозиту') : !dn ? (N === 1 ? 'Единственная бумага с' + NB + 'прогнозом скорее обгонит депозит' : 'Все бумаги скорее обгонят депозит, но' + NB + 'это не' + NB + 'обещание')
+      : N < 10 ? 'Скорее проиграют депозиту ' + num(dn) + NB + 'из' + NB + count(N, ['бумаги', 'бумаг', 'бумаг']) : Math.abs(dn / N - 0.5) < 0.03 ? 'Шансы пополам: половина бумаг скорее проиграет депозиту' : k === 10 ? 'Почти все бумаги скорее ' + does + ' ' + (win ? 'депозит' : 'депозиту') : cap(numWord(k)) + ' бумаг из' + NB + 'десяти скорее ' + does + ' ' + (win ? 'депозит' : 'депозиту');
+    const K = F_ALL.filter((s) => s.currency !== 'USD'), D = F_ALL.filter((s) => s.currency === 'USD'), ku = K.filter((s) => beat(s) > 0.5).length, du = D.filter((s) => beat(s) > 0.5).length, of = (a, n, w) => num(a) + (w ? NB + plural(a, 'бумага', 'бумаги', 'бумаг') : '') + NB + 'из' + NB + num(n);
+    const kz = !K.length ? '' : 'Депозит в' + NB + 'тенге даёт ' + rate(DATA.rf_kzt) + ', ' + (ku ? 'и' + NB + 'за' + NB + 'год его скорее ' + plural(ku, 'обгонит', 'обгонят', 'обгонят') + ' ' + (ku === K.length ? (ku === 1 ? 'единственная бумага' : 'все ' + count(ku, 'paper')) : (ku * 3 < K.length ? 'только ' : '') + of(ku, K.length, 1)) : 'и' + NB + 'половины шансов обогнать его нет' + (K.length === 1 ? '' : ' ни' + NB + 'у' + NB + 'одной из' + NB + count(K.length, ['бумаги', 'бумаг', 'бумаг']))) + '. ';
+    const us = !D.length ? '' : (K.length ? 'Долларовый даёт ' : 'Депозит в' + NB + 'долларах даёт ') + rate(DATA.rf_usd).replace(/,?0+%$/, '%') + ', ' + (du ? 'тут таких ' + of(du, D.length) : ku ? 'но' + NB + 'тут таких бумаг нет' : 'и' + NB + 'тут таких нет: 0' + NB + 'из' + NB + D.length) + '. ';
+    o.lead = !N ? 'Для расчёта не' + NB + 'хватило данных. Цены, дивиденды и' + NB + 'отчётность смотрите в' + NB + 'списке ниже.' : (up && dn && N >= 10 ? 'Точнее, ' + num(win ? up : dn) + NB + 'из' + NB + count(N, ['бумаги', 'бумаг', 'бумаг']) + ' с' + NB + 'прогнозом. ' : '') + kz + us + (N === 1 ? 'Точка внизу' + NB + '— эта бумага' : 'Каждая точка внизу' + NB + '— бумага') + ': чем' + NB + 'левее и' + NB + 'выше, тем лучше.';
+    o.mapNote = 'Шансы' + NB + '— наш расчёт на' + NB + 'год вперёд по' + NB + 'прошлым колебаниям цены, а' + NB + 'не' + NB + 'обещание.' + (rest ? ' Ещё у' + NB + count(rest, ['бумаги', 'бумаг', 'бумаг']) + ' прогноза нет, они есть только в' + NB + 'списке.' : '');
+    const B = N ? F_ALL.reduce((a, s) => (beat(s) > beat(a) ? s : a)) : null, b = B ? of100(beat(B)) : 0, bs = b === 0 ? 'меньше' + NB + '1' : b === 100 ? 'больше' + NB + '99' : b, out = NB + 'из' + NB + '100', find = N === 1 ? 'Остальные бумаги смотрите в' + NB + 'списке без прогноза, у' + NB + 'каждой написана причина.' : 'Найдите свою бумагу или отберите группу: лишние точки на' + NB + 'графике выше погаснут.';
+    o.listTitle = !N ? 'Все акции и' + NB + 'фонды биржи' : N === 1 ? 'У' + NB + 'неё ' + bs + NB + (b ? plural(b, 'шанс', 'шанса', 'шансов') : 'шанса') + ' из' + NB + '100 обогнать депозит' : b < 50 ? 'Ни' + NB + 'у' + NB + 'одной бумаги нет и' + NB + 'половины шансов обогнать депозит' : b < 90 ? 'Верных бумаг' + NB + 'нет: даже лучший шанс' + NB + '— ' + bs + out : 'Лучший шанс обогнать депозит' + NB + '— ' + bs + out;
+    o.listLead = !N ? 'Найдите свою бумагу или отберите группу.' : (N === 1 ? 'Прогноз есть только у' + NB : b < 50 ? 'Лучший шанс, ' + bs + out + ', у' + NB : 'Он у' + NB) + genOf(B) + '. ' + find;
+    o.segs = [{ v: '', t: 'любой' }].concat([...new Set(STOCKS.map((s) => s.segment))].sort().map((v) => ({ v, t: segName(v) + ' (' + tally('segment', v) + ')' })));
+    o.sigs = [{ v: '', t: 'любой' }].concat(SIGNALS.map((v) => ({ v, t: SIG_SAY[v] + ' (' + tally('signal', v) + ')' })));
+    o.sample = [findStock('KSPI') ? 'Kaspi' : MAINNAME(), findStock('AAPL_KZ') ? 'AAPL' : ''].filter(Boolean).join(' или ');
+    return (this.said = o);
+  }
+
+  // ---- пояснения под таблицей: только про то, что сейчас в столбцах
+  notes(view) {
+    const wt = (DATA.settings || {}).min_trade_days, dash = ' Прочерк' + NB + '— данных нет.';
+    const rating = ['Рейтинг.', 'От' + NB + '0 до' + NB + '100, сравнивает бумаги между собой: ожидаемый доход с' + NB + 'поправкой на' + NB + 'риск, рост за' + NB + '12' + NB + 'месяцев, дивиденды, глубину падений и' + NB + 'то, как часто идут сделки.'];
+    const none = ['Без прогноза.', 'Мы не' + NB + 'считаем его, если сделок было мало' + (wt ? ' (меньше ' + wt + ' дней за' + NB + '12' + NB + 'месяцев)' : '') + ', история короче года или цена скачет: такой прогноз обманул' + NB + 'бы.'];
+    const L = {
+      fc: [['Шанс.', 'Сколько раз из' + NB + '100, по' + NB + 'нашему расчёту, бумага обгонит депозит. Синим' + NB + '— больше половины. Числа округлены, поэтому 50' + NB + 'бывает и' + NB + 'синим, и' + NB + 'чёрным.'], ['Прогноз.', 'Доход вместе с' + NB + 'дивидендами, в' + NB + 'валюте бумаги. Между засечками 8' + NB + 'исходов из' + NB + '10. Две косые черты: отрезок не' + NB + 'поместился. За' + NB + 'последние 12' + NB + 'месяцев показана только цена, без' + NB + 'дивидендов.'], rating,
+        ['Слова.', 'P/E' + NB + '— за' + NB + 'сколько лет нынешняя прибыль окупила' + NB + 'бы цену компании. Расписка даёт права на' + NB + 'ту' + NB + 'же акцию, но' + NB + 'часто торгуется в' + NB + 'долларах. По' + NB + 'привилегированным дивиденды платят в' + NB + 'первую очередь.']],
+      price: [['Цена за 12' + NB + 'месяцев.', 'Насколько она изменилась, без дивидендов и' + NB + 'в' + NB + 'валюте бумаги. За' + NB + '3' + NB + 'года показан средний рост в' + NB + 'год.' + dash], ['Дивиденды.', HAS_DIV ? 'Сколько компания выплатила за' + NB + 'последние 12' + NB + 'месяцев, в' + NB + 'процентах от' + NB + 'нынешней цены. О' + NB + 'выплатах фондов биржа не' + NB + 'сообщает.' : 'Сведений о' + NB + 'дивидендах в' + NB + 'этот раз нет.'],
+        ['Дни с торгами.', 'В' + NB + 'сколько дней за' + NB + 'последние 12' + NB + 'месяцев были сделки, всего рабочих дней около 250. Чем реже сделки, тем труднее купить или продать бумагу по' + NB + 'честной цене.'], ['Дата под ценой.', 'Последняя сделка прошла больше месяца назад, поэтому цена могла устареть.']],
+      report: [['P/E.', 'За' + NB + 'сколько лет нынешняя прибыль окупила' + NB + 'бы цену компании. Меньше' + NB + '— дешевле, но' + NB + 'часто это значит, что рынок ждёт падения прибыли.'], ['P/B.', 'Во' + NB + 'сколько раз компания стоит дороже своего капитала по' + NB + 'отчётности. Меньше единицы' + NB + '— дешевле капитала.'],
+        ['ROE.', 'Сколько прибыли за' + NB + 'год приносит капитал компании. 20%' + NB + '— это 20' + NB + 'тенге на' + NB + 'каждые 100.'], ['Откуда цифры.', 'Из' + NB + 'сводной отчётности на' + NB + 'сайте KASE, прибыль за' + NB + 'последние 12' + NB + 'месяцев. На' + NB + 'прогноз и' + NB + 'рейтинг отчётность не' + NB + 'влияет.']],
+      risk: [rating, ['Сигнал.', 'Благоприятный' + NB + '— шанс обогнать депозит от' + NB + '58' + NB + 'из' + NB + '100, нейтральный' + NB + '— от' + NB + '48, ниже' + NB + '— неблагоприятный. Это вывод расчёта, а' + NB + 'не' + NB + 'совет покупать или продавать.'], ['Колебания.', 'Насколько доход за' + NB + 'год обычно отклоняется от' + NB + 'среднего. Чем больше, тем рискованнее.'], ['Худшее падение.', 'На' + NB + 'сколько цена опускалась от' + NB + 'своего пика за' + NB + '3' + NB + 'года. Столько потерял' + NB + 'бы тот, кто купил в' + NB + 'самый неудачный день.']],
+    }[view];
+    if (view === 'fc' && F_ALL.length < STOCKS.length) L[0][1] = 'Сколько раз из' + NB + '100, по' + NB + 'нашему расчёту, бумага обгонит депозит. Синим' + NB + '— больше половины. ' + none[1].replace('Мы не' + NB + 'считаем его', 'Не' + NB + 'считаем');
+    return L.map(([h, t]) => ({ h, t }));
+  }
+
+  renderVals() {
+    const S = this.state, kind = KINDS[S.group] || KINDS.all, ord = order(S.sort), said = !clean(S.q) ? '' : S.q.trim().replace(/^[«"']+|[»"']+$/g, ''), set = (o) => () => this.setState({ limit: STEP, ...o });
+    const find = { q: S.q, seg: S.seg, sig: S.sig, forecast: S.only, ...kind.f }, F = filterStocks(find), list = sortNull(F, ord.get, S.dir), n = list.length, vis = list.slice(0, S.limit), rest = n - vis.length;
+    const hit = F.filter(hasForecast), up = hit.filter((s) => beat(s) > 0.5).length, h = hit.length, dn = h - up, narrowed = !!(S.seg || S.sig || S.only), filtered = narrowed || S.group !== 'all' || !!clean(S.q), view = TABLES[S.view] ? S.view : 'fc', V = TABLES[view];
+    // карта зависит только от группы и подошедших бумаг
+    const mk = S.group + '|' + (narrowed || clean(S.q) ? 'отбор ' + hit.map((s) => s.code).join() : ''), M = this.memo || (this.memo = {}); if (F_ALL.length && M.mapKey !== mk) { M.mapKey = mk; M.maps = [[1232, 620], [1000, 560], [712, 500], [520, 460], [350, 440]].map(([w, ht], i) => ({ cls: 'v v' + (5 - i), ...this.map(w, ht, S.group, hit, narrowed || !!clean(S.q)) })); }
+
+    const pickOrder = (k, dir) => () => { const o = order(k); this.setState({ sort: k, dir, limit: STEP, view: o.view.includes(view) ? view : o.view[0] }); }, isQuick = QUICKS.some(([k, d]) => k === S.sort && d === S.dir), dirName = S.dir > 0 ? ord.up : ord.dn;
+    const all = h === 2 ? (S.group === 'fund' ? 'оба' : 'обе') : 'все', count1 = count(n, kind.w), start = said ? 'По запросу «' + said + '» ' + plural(n, S.group === 'fund' ? 'нашёлся' : 'нашлась', 'нашлись', 'нашлось') + ' ' : narrowed ? plural(n, 'Подходит ', 'Подходят ', 'Подходят ') : 'Всего ';
+    const verdict = !h ? '' : h === 1 ? (up ? 'скорее обгонит депозит, чем проиграет ему' : 'скорее проиграет депозиту, чем обгонит его') : !up ? (h === n || h === 2 ? all : 'все они') + ' скорее проиграют депозиту' : up === h ? (h === n || h === 2 ? all : 'все они') + ' скорее обгонят депозит' : num(up) + ' скорее ' + plural(up, 'обгонит', 'обгонят', 'обгонят') + ' депозит, ' + num(dn) + ' скорее ' + plural(dn, 'проиграет', 'проиграют', 'проиграют');
+    const summary = !n ? '' : start + count1 + (!h ? (n === 1 ? ', прогноза по' + NB + 'ней нет'.replace('ней', S.group === 'fund' ? 'нему' : 'ней') : ', прогноза нет ни' + NB + 'у' + NB + (S.group === 'fund' ? 'одного' : 'одной')) : h === n ? ': ' + verdict : ', прогноз есть ' + (h === 1 ? 'только у' + NB + (S.group === 'fund' ? 'одного' : 'одной') : 'у' + NB + num(h)) + ': ' + verdict) + '.';
+    const calmReset = { q: '', group: 'all', seg: '', sig: '', only: false, limit: STEP }, focusQ = () => { const i = this.$('#q'); if (i) i.focus({ preventScroll: true }); }, wide = !n && said && (narrowed || S.group !== 'all') ? filterStocks({ q: S.q }).length : 0;
+    const showMore = (limit) => () => { const first = vis.length; this.setState({ limit }, () => { const a = this.root.querySelectorAll('tbody .name')[first]; if (a) a.focus({ preventScroll: true }); }); };
+    const facts = view === 'report' ? F.filter((s) => { const f = fundOf(s); return f.pe != null || f.pb != null || f.roe != null; }).length : 0;
+    return {
+      ...this.fixed(), maps: M.maps || [], mapAria: 'Каждая точка — бумага: по горизонтали шансы на убыток, по вертикали шансы обогнать депозит. Выделено ' + count(h, 'paper') + ', из них депозит скорее обгонят ' + up + '. Те же числа есть в таблице ниже.',
+      q: S.q, setQ: (e) => this.setState({ q: e.target.value, limit: STEP }), qKey: (e) => { if (e.key === 'Escape' && S.q) { e.preventDefault(); this.setState({ q: '', limit: STEP }); } },
+      groups: Object.keys(KINDS).map((k) => ({ name: KINDS[k].name, on: k === S.group, pick: set({ group: k }) })), seg: S.seg, setSeg: (e) => this.setState({ seg: e.target.value, limit: STEP }), sig: S.sig, setSig: (e) => this.setState({ sig: e.target.value, limit: STEP }), only: S.only, setOnly: (e) => this.setState({ only: e.target.checked, limit: STEP }),
+      quick: QUICKS.map(([k, d, name]) => ({ name, on: k === S.sort && d === S.dir, pick: pickOrder(k, d) })), otherOn: !isQuick, otherName: isQuick ? 'другие' : ord.name + ', ' + dirName, panel: S.panel, openOther: () => this.setState({ panel: !S.panel }), panelKey: (e) => { if (e.key === 'Escape') this.setState({ panel: false }, () => this.$('#other').focus()); },
+      orders: ORDERS.map((o) => ({ name: o.name, on: o.key === S.sort, pick: pickOrder(o.key, o.key === S.sort ? S.dir : o.dir) })), dirs: [[-1, ord.dn], [1, ord.up]].sort((a, b) => (a[0] === ord.dir ? -1 : 1)).map(([d, name]) => ({ name, on: d === S.dir, pick: pickOrder(S.sort, d) })),
+      summary, canReset: filtered && n > 0, reset: () => this.setState(calmReset, focusQ), some: n > 0, none: n === 0,
+      noneTitle: said ? '«' + said + '»: ничего не' + NB + 'нашлось' : 'Таких бумаг сейчас нет', noneText: wide ? 'Среди отобранных такой бумаги нет, но' + NB + 'без отбора ' + plural(wide, 'нашлась', 'нашлись', 'нашлось') + ' ' + count(wide, 'paper') + '.' : said ? 'Проверьте написание или введите код бумаги' + (this.fixed().sample ? ', например ' + this.fixed().sample : '') + '. Облигации ищите в' + NB + 'разделе «Облигации».' : 'Условия не' + NB + 'сочетаются друг с' + NB + 'другом. Уберите одно из' + NB + 'них или сбросьте всё.',
+      noneActs: (wide ? [{ name: 'Искать среди всех', pick: () => this.setState({ ...calmReset, q: S.q }, focusQ) }] : []).concat({ name: 'Сбросить', pick: () => this.setState(calmReset, focusQ) }),
+      views: Object.keys(TABLES).map((k) => ({ name: TABLES[k].name, on: k === view, pick: () => this.setState({ view: k }) })), tableClass: view, tableName: 'Акции и фонды: ' + V.name,
+      viewNote: !HAS_FUND ? 'Отчётность компаний в' + NB + 'этот раз не' + NB + 'загрузилась, поэтому показателей P/E, P/B и' + NB + 'ROE нет.' : view === 'report' ? ('Биржа публикует отчётность только казахстанских компаний. Из' + NB + 'отобранных цифры есть у' + NB + num(facts) + ' из' + NB + num(n) + '.') : '',
+      cols: [{ key: 'name', name: 'Бумага', w: V.c1, cls: 'c1 l' }, ...V.cols.map(([key, name, w, cls]) => ({ key, name, w, cls }))].map((c, i) => { const on = !!c.key && c.key === S.sort, o = c.key ? order(c.key) : null; return { ...c, id: view + i, w: c.w + '%', name: c.name + (on ? NB + (S.dir < 0 ? '↓' : '↑') : ''), on, sorted: !c.key ? null : on ? (S.dir > 0 ? 'ascending' : 'descending') : 'none', axis: c.key === 'p50', tip: o ? 'Расставить ' + o.name : null, pick: c.key ? pickOrder(c.key, on ? -S.dir : o.dir) : null }; }),
+      axis: this.axis(vis), rows: vis.map((s) => this.row(s, view)), notes: this.notes(view),
+      shown: 'Показано ' + num(vis.length) + ' из' + NB + num(n) + (n < 2 ? '' : isQuick ? ', сначала ' + QUICKS.find(([k, d]) => k === S.sort && d === S.dir)[2] + (S.sort === 'loss' ? ', у' + NB + 'которых меньше шансов на' + NB + 'убыток' : '') : ', ' + ord.name + ', ' + dirName) + '.', hasMore: rest > 0, moreName: 'Показать ещё ' + Math.min(STEP, rest), more: showMore(S.limit + STEP), allName: rest > STEP ? 'Показать все ' + num(n) : '', all: showMore(9999),
+    };
+  }
+}
+function MAINNAME() { const s = mainStocks(1)[0] || STOCKS[0]; return s ? plain(s) : ''; }
+</script>

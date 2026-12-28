@@ -1,0 +1,652 @@
+<title>Мой портфель</title>
+<style>
+h1,h2,.serif,.name,.ask{font-family:'Source Serif 4',Georgia,serif}
+.big{--pad:64px;margin:36px 0 0 -0.02em;font-family:'Source Serif 4',Georgia,serif;font-weight:300;font-size:min(388px, calc(1232px / var(--em)), calc((100vw - 2 * var(--pad) - 16px) / var(--em)));line-height:0.8;letter-spacing:-0.055em;word-spacing:-0.06em;white-space:nowrap}
+.big span{letter-spacing:0}
+.nil{font-size:290px}
+.h1{margin:0;font-weight:400;font-size:50px;line-height:1.04;letter-spacing:-0.022em}
+.h2{margin:0;font-weight:350;font-size:74px;line-height:0.98;letter-spacing:-0.034em;text-wrap:balance;overflow-wrap:break-word}
+.h2.long{font-size:56px}
+.h3{margin:0;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-0.026em;text-wrap:balance;overflow-wrap:break-word}
+.h4{margin:0;font-weight:400;font-size:28px;line-height:1.12;letter-spacing:-0.018em;text-wrap:balance}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 24px;align-items:end}
+.rule{border-top:1px solid #111214;padding-top:22px}
+.small{font-size:14px;color:#4E525A}
+.under b{display:block;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:28px;line-height:1.12;letter-spacing:-0.018em;text-wrap:balance}
+.under span{display:block;margin-top:10px;font-size:16px;line-height:1.45;text-wrap:pretty}
+.under{margin-top:26px;border-top:1px solid #C9CCD2;padding-top:18px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 24px}
+@media (min-width:1280px){.side5{display:block;position:absolute;right:0;bottom:12px;width:36%;margin:0;border:0;padding:0}}
+@media (min-width:1000px) and (max-width:1279.98px){.side4{display:block;position:absolute;right:0;bottom:12px;width:36%;margin:0;border:0;padding:0}}
+.under b{grid-column:1 / span 5}.under span{grid-column:6 / span 7;margin-top:4px}
+.buys{width:100%;min-width:1100px;border-collapse:separate;border-spacing:0;font-size:17px;text-align:right}
+.buys th,.buys td{padding:0;border-bottom:1px solid #DFE1E6;font-weight:350}
+.buys td{white-space:nowrap}.buys td.cell,.buys td.gain{padding-left:12px}
+.buys thead th{vertical-align:bottom;padding:0 0 12px;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A}
+.buys tfoot th,.buys tfoot td{border-top:1px solid #111214;border-bottom:0;font-weight:500}
+.buys tbody tr:last-child>*{border-bottom:0}
+.buys th:first-child{text-align:left;padding-right:12px}
+.buys .dot{padding:0 0 0 20px;text-align:left}
+.d5,.d4{display:block}.d4{max-width:236px}
+@media (min-width:1280px){.d4{display:none}}@media (max-width:1279.98px){.d5{display:none}}
+.name{display:inline-block;font-size:23px;line-height:1.15;letter-spacing:-0.015em}
+.sub{display:block;margin-top:2px;font-size:14px;line-height:1.3;font-weight:350;color:#4E525A}
+.ph{display:none}
+@media (min-width:760px) and (max-width:1279.98px){.tight .dot,.tight .k6{display:none}.tight .ph{display:block}}
+.act{min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:14px;word-spacing:inherit;cursor:pointer;color:#4E525A;text-decoration:underline;text-decoration-color:#9A9EA6;text-decoration-thickness:1px;text-underline-offset:4px}
+.act:hover{color:#1A2BC4}.act+.act{margin-left:14px}
+.k1{width:20%}.k2,.k3,.k5{width:12%}.k4{width:11%}.k6{width:21%}.k7{width:12%}
+.notes{margin:0;padding:0;list-style:none}
+.notes li{padding:9px 0;border-bottom:1px solid #DFE1E6;font-size:16px;line-height:1.45;text-wrap:pretty}
+.notes li:last-child{border-bottom:0}
+.pays{width:100%;border-collapse:separate;border-spacing:0}
+.pays th,.pays td{padding:11px 0 12px;border-bottom:1px solid #DFE1E6;text-align:left;font-weight:350;vertical-align:baseline}
+.pays thead th{padding:0 0 10px;border-bottom:1px solid #111214;font-size:14px;color:#4E525A}
+.pays .r{text-align:right;white-space:nowrap;padding-left:16px}.pays .d{white-space:nowrap;padding-right:24px;width:24%}
+.ask{margin-top:28px;font-size:29px;line-height:1.3;letter-spacing:-0.01em}
+.ask .row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 14px}
+.ask .row~.row{margin-top:18px}
+.ask .w{line-height:48px}
+.ask label{display:block;font-family:Commissioner,'Segoe UI',sans-serif;font-size:14px;letter-spacing:0;color:#4E525A}
+.ask .field{color:#1A2BC4}
+.ask .btn{height:48px;margin-left:14px;padding:0 30px;font-family:Commissioner,'Segoe UI',sans-serif;font-size:17px;letter-spacing:0}
+.ask .link{font-family:Commissioner,'Segoe UI',sans-serif;font-size:17px;letter-spacing:0;min-height:48px;margin-left:10px}
+.opts{margin:14px 0 4px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;border-top:1px solid #C9CCD2;font-family:Commissioner,'Segoe UI',sans-serif;font-size:17px;letter-spacing:0}
+.opts li{min-height:48px;box-sizing:border-box;padding:7px 0;border-bottom:1px solid #DFE1E6;line-height:1.3;cursor:pointer}
+.opts li:hover,.opts li[aria-selected=true]{color:#1A2BC4}
+.opts li[aria-selected=true]{border-bottom:3px solid #1A2BC4;padding-bottom:5px}
+.opts b{font-weight:500}.opts span{display:block;font-size:14px;color:#4E525A}
+@media (max-width:1340px){.big{--pad:32px}}
+@media (max-width:1279.98px){
+.nil{font-size:22vw}.h2{font-size:5.7vw !important}.h2.long{font-size:4.5vw !important}.ask{font-size:2.5vw}
+.buys{font-size:16px}.k1{width:20%}.k2,.k3,.k5{width:11%}.k4{width:10%}.k6{width:23.5%}.k7{width:13.5%}
+.f1{width:140px !important}.ask .btn{margin-left:0;padding:0 24px}
+}
+@media (max-width:999.98px){
+.big{--pad:24px}.h1{font-size:4.4vw !important}.h2{font-size:6vw !important}.h2.long{font-size:4.8vw !important}
+.ask{font-size:27px}.hb{grid-column:1 / span 8 !important}
+}
+@media (max-width:759.98px){
+.big{--pad:20px;margin-top:28px}.nil{font-size:clamp(130px,42vw,290px)}
+.h1{font-size:clamp(35px,8.4vw,56px) !important}.h2{font-size:clamp(38px,9vw,62px) !important}.h2.long{font-size:clamp(33px,7.6vw,52px) !important}.h3{font-size:clamp(33px,8vw,46px) !important}
+.under{grid-template-columns:minmax(0,1fr)}.under>*{grid-column:auto !important}
+.ask{font-size:24px}.ask .w{display:none}.ask .f{flex:1 1 100%}.ask .f input{width:100% !important}.ask .btn{margin:6px 0 0}.ask .link{margin-top:6px}
+.opts{grid-template-columns:minmax(0,1fr)}
+.hint{display:none}
+.buys,.buys tbody,.buys tfoot{display:block;min-width:0 !important}
+.buys thead{display:none}
+.buys tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;padding:16px 0 12px;border-bottom:1px solid #DFE1E6}
+.buys tbody tr:first-child{border-top:1px solid #111214}.buys tbody tr:last-child{border-bottom:0}.buys tfoot tr{border-top:1px solid #111214;border-bottom:0}
+.hb{grid-column:auto !important}
+.buys th,.buys td{display:block;border:0 !important;padding:0 !important;text-align:left;white-space:normal}
+.buys th:first-child,.buys .gain{grid-column:1 / span 2}
+.buys .gain{order:1;font-family:'Source Serif 4',Georgia,serif;font-size:27px;line-height:1.15;letter-spacing:-0.02em}
+.buys .gain .ph{font-family:Commissioner,'Segoe UI',sans-serif;letter-spacing:0;font-size:14px;margin-top:3px}
+.buys .cell{order:2}.buys .act-cell{order:3;align-self:end}.buys .wide{grid-column:1 / span 2}
+.buys .dot,.buys .none{display:none}
+.buys .cell::before{content:attr(data-l);display:block;font-size:14px;line-height:1.3;color:#4E525A}
+.ph{display:block}
+.act{min-height:44px;font-size:16px}
+.pays,.pays tbody{display:block}.pays{border-top:1px solid #111214}.pays thead{display:none}
+.pays tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 0 11px;border-bottom:1px solid #DFE1E6}.pays td{display:block;padding:0;border:0}
+.pays .d{grid-column:1 / span 2;width:auto;padding:0;font-size:14px;color:#4E525A}.pays .d .sub{display:inline;margin:0 0 0 0.3em}
+}
+@media (max-width:389.98px){.big{--pad:14px}}
+</style>
+
+<sc-if value="{{ full }}">
+<section aria-labelledby="h-main">
+<div style="position:relative;z-index:1;margin-top:36px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 32px">
+<span class="serif" style="font-size:29px;line-height:1.3;letter-spacing:-0.01em;text-wrap:balance">{{ intro }}</span>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 26px">
+<sc-if value="{{ hasFx }}"><div role="group" aria-label="В чём считать" style="display:flex;gap:0 18px"><sc-for list="{{ curs }}" as="p"><button type="button" class="pick" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.name }}</button></sc-for></div></sc-if>
+<button type="button" class="link" onClick="{{ toForm }}">Записать покупку</button>
+</div>
+</div>
+<sc-if value="{{ counted }}">
+<div class="big" style="--em:{{ em }};color:{{ hot }}"><sc-if value="{{ sgn }}"><span style="font-size:0.5em;vertical-align:0.4em;margin-right:0.04em">{{ sgn }}</span></sc-if><sc-if value="{{ usd }}"><span style="font-size:0.5em;vertical-align:0.54em;margin-right:0.04em">$</span></sc-if>{{ profit }}<sc-if value="{{ !usd }}"><span style="font-size:0.5em;vertical-align:0.54em;margin-left:0.16em">₸</span></sc-if></div>
+<div class="g" aria-live="polite" style="margin-top:44px">
+<h1 id="h-main" class="h1" tabindex="-1" style="grid-column:1 / span 7;text-wrap:balance">{{ headline }}</h1>
+<p style="grid-column:8 / span 5;margin:0 0 4px;font-size:18px;text-wrap:pretty"><b style="font-weight:550;color:{{ hot }}">{{ rate }}</b> {{ deck }}</p>
+</div>
+</sc-if>
+<sc-if value="{{ !counted }}">
+<h1 id="h-main" class="h1" tabindex="-1" style="margin-top:44px;max-width:900px;text-wrap:balance">Записи на&nbsp;месте, но&nbsp;посчитать их пока нельзя</h1>
+<p style="margin:16px 0 0;max-width:640px;font-size:18px">Причина написана в&nbsp;таблице рядом с&nbsp;каждой записью. Сами записи не&nbsp;тронуты.</p>
+</sc-if>
+<sc-if value="{{ noStore }}"><p role="alert" style="margin:26px 0 0;border-top:1px solid #111214;border-bottom:1px solid #111214;padding:14px 0"><b style="font-weight:550">Браузер не&nbsp;разрешил сохранить записи.</b> После закрытия страницы они пропадут. <button type="button" class="link" onClick="{{ copy }}">Сохраните копию в&nbsp;файл</button></p></sc-if>
+<sc-if value="{{ hasGrowth }}">
+<figure style="margin:36px 0 0">
+<sc-for list="{{ growth }}" as="a"><svg class="{{ a.cls }}" viewBox="{{ a.box }}" width="100%" role="img" aria-label="{{ aria }}">
+<path d="{{ a.grid }}" stroke="#DFE1E6" stroke-width="1" fill="none"></path>
+<path d="{{ a.hatchDn }}" stroke="#B3B7C0" stroke-width="1" fill="none"></path>
+<path d="{{ a.hatchUp }}" stroke="#98A1EC" stroke-width="1" fill="none"></path>
+<path d="{{ a.cost }}" stroke="#111214" stroke-width="1" stroke-dasharray="2 3" fill="none"></path>
+<path d="{{ a.dep }}" stroke="#111214" stroke-width="{{ a.wd }}" fill="none" stroke-linejoin="round"></path>
+<path d="{{ a.own }}" stroke="#1A2BC4" stroke-width="{{ a.ws }}" fill="none" stroke-linejoin="round"></path>
+<path d="{{ a.lead }}" stroke="#8B9099" stroke-width="0.75" fill="none"></path>
+<sc-for list="{{ a.dots }}" as="d"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.f }}" stroke="{{ d.s }}" stroke-width="1.5"></circle></sc-for>
+<sc-for list="{{ a.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+</svg></sc-for>
+<figcaption class="g small" style="margin-top:14px;border-top:1px solid #C9CCD2;padding-top:12px;align-items:start;gap:8px 24px">
+<span style="grid-column:1 / span 5;text-wrap:pretty">{{ capA }}</span>
+<span style="grid-column:6 / span 7;text-wrap:pretty">{{ capB }}</span>
+</figcaption>
+</figure>
+</sc-if>
+<sc-if value="{{ soonChart }}"><p class="small" style="margin:28px 0 0;border-top:1px solid #C9CCD2;padding-top:12px">{{ soonChart }}</p></sc-if>
+</section>
+
+<sc-if value="{{ counted }}">
+<section class="gap" aria-labelledby="h-share" style="margin-top:64px">
+<div class="g rule" style="gap:20px 24px">
+<h2 id="h-share" class="{{ shareCls }}" style="grid-column:1 / span 9">{{ shareTitle }}</h2>
+<p class="lead" style="grid-column:10 / span 3;margin:0 0 8px;font-size:16px;line-height:1.45">{{ shareLead }}</p>
+</div>
+<figure style="margin:36px 0 0;position:relative">
+<sc-for list="{{ share }}" as="b"><svg class="{{ b.cls }}" viewBox="{{ b.box }}" width="100%" role="img" aria-label="{{ shareAria }}">
+<path d="{{ b.zero }}" stroke="#111214" stroke-width="1" fill="none"></path>
+<path d="{{ b.price }}" stroke="#1A2BC4" stroke-width="2.4" fill="none"></path>
+<path d="{{ b.pay }}" stroke="#1A2BC4" stroke-width="1.2" fill="none"></path>
+<path d="{{ b.loss }}" stroke="#5E636D" stroke-width="2.4" fill="none"></path>
+<sc-for list="{{ b.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+</svg></sc-for>
+<figcaption class="{{ sideCls }}"><b>{{ payTitle }}</b><span>{{ payText }}</span></figcaption>
+</figure>
+</section>
+</sc-if>
+
+<section class="gap" aria-labelledby="h-buys" style="margin-top:64px">
+<div class="g rule" style="gap:12px 24px">
+<h2 id="h-buys" class="h3 hb" tabindex="-1" style="grid-column:1 / span 9">{{ buysTitle }}</h2>
+<p class="lead" style="grid-column:10 / span 3;margin:0 0 4px;font-size:16px;line-height:1.45;text-wrap:pretty">{{ buysLead }}</p>
+</div>
+<div class="hint" style="margin-top:28px;font-size:14px;color:#4E525A">Таблица шире экрана, её можно сдвинуть вбок.</div>
+<div class="tbl" tabindex="0" role="region" aria-label="Мои покупки" style="margin-top:28px;overflow-x:auto">
+<table class="{{ buysCls }}" role="table">
+<thead role="rowgroup"><tr role="row">
+<th scope="col" role="columnheader" class="k1">Бумага и&nbsp;сколько</th>
+<th scope="col" role="columnheader" class="k2">Заплатили</th>
+<th scope="col" role="columnheader" class="k3">Стоит сейчас</th>
+<th scope="col" role="columnheader" class="k4">Пришло выплат</th>
+<th scope="col" role="columnheader" class="k5">Прибыль</th>
+<th scope="col" role="columnheader" class="k6" style="text-align:left;padding:0 0 0 20px">Прибыль в&nbsp;процентах<sc-for list="{{ axis }}" as="a"><svg class="{{ a.cls }}" viewBox="{{ a.top }}" width="100%" style="margin-top:2px" aria-hidden="true"><path d="{{ a.zero }}" stroke="#C9CCD2" stroke-width="1" fill="none"></path><path d="{{ a.dep }}" stroke="#111214" stroke-width="1" stroke-dasharray="2 3" fill="none"></path><sc-for list="{{ a.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for></svg></sc-for></th>
+<th scope="col" role="columnheader" class="k7">Запись</th>
+</tr></thead>
+<tbody role="rowgroup">
+<sc-for list="{{ rows }}" as="r" key="{{ r.id }}"><tr role="row">
+<th scope="row" role="rowheader" style="padding:10px 12px 11px 0"><sc-if value="{{ r.href }}"><a href="{{ r.href }}" class="name" style="position:relative;padding:10px 0 6px;margin:-10px 0 -6px">{{ r.name }}</a></sc-if><sc-if value="{{ !r.href }}"><span class="name">{{ r.name }}</span></sc-if><span class="sub">{{ r.qty }}</span></th>
+<td role="cell" class="cell" data-l="Заплатили">{{ r.paid }}<span class="sub">{{ r.date }}</span></td>
+<sc-if value="{{ r.ok }}">
+<td role="cell" class="cell" data-l="Стоит сейчас">{{ r.now }}<span class="sub">{{ r.part }}</span></td>
+<td role="cell" class="cell" data-l="Пришло выплат">{{ r.pay }}<span class="sub">{{ r.payNote }}</span></td>
+<td role="cell" class="gain"><span style="font-weight:500;color:{{ r.ink }}">{{ r.gain }}</span><span class="ph sub">{{ r.phone }}</span></td>
+<td role="cell" class="dot"><sc-for list="{{ r.dots }}" as="q"><svg class="{{ q.cls }}" viewBox="{{ q.box }}" width="100%" role="img" aria-label="{{ q.aria }}"><path d="{{ q.zero }}" stroke="#C9CCD2" stroke-width="1" fill="none"></path><path d="{{ q.dep }}" stroke="#111214" stroke-width="1" stroke-dasharray="2 3" fill="none"></path><path d="{{ q.bar }}" stroke="{{ q.mc }}" stroke-width="2" fill="none"></path><circle cx="{{ q.mx }}" cy="34" r="5.5" fill="{{ q.mc }}" stroke="#fff" stroke-width="1.5"></circle><sc-for list="{{ q.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for></svg></sc-for></td>
+</sc-if>
+<sc-if value="{{ !r.ok }}"><td role="cell" class="cell wide" colspan="3" style="white-space:normal;font-size:14px;line-height:1.35;color:#4E525A;text-align:left;padding:0 0 0 24px">Не&nbsp;входит в&nbsp;итоги: {{ r.skip }}.</td><td role="cell" class="dot"></td></sc-if>
+<td role="cell" class="act-cell"><button type="button" class="act" id="{{ r.editId }}" aria-label="{{ r.editSay }}" onClick="{{ r.edit }}">Изменить</button><button type="button" class="act" id="{{ r.delId }}" aria-label="{{ r.delSay }}" onClick="{{ r.del }}">Удалить</button></td>
+</tr></sc-for>
+</tbody>
+<sc-if value="{{ counted }}"><tfoot role="rowgroup"><tr role="row">
+<th scope="row" role="rowheader" style="padding:12px 12px 12px 0"><span class="name">Всего</span></th>
+<td role="cell" class="cell" data-l="Заплатили">{{ sum.paid }}</td>
+<td role="cell" class="cell" data-l="Стоит сейчас">{{ sum.now }}</td>
+<td role="cell" class="cell" data-l="Пришло выплат">{{ sum.pay }}</td>
+<td role="cell" class="gain"><span style="font-weight:600;color:{{ sum.ink }}">{{ sum.gain }}</span><span class="ph sub">{{ sum.phone }}</span></td>
+<td role="cell" class="dot"><sc-for list="{{ sum.dots }}" as="q"><svg class="{{ q.cls }}" viewBox="{{ q.box }}" width="100%" role="img" aria-label="{{ q.aria }}"><path d="{{ q.zero }}" stroke="#C9CCD2" stroke-width="1" fill="none"></path><path d="{{ q.dep }}" stroke="#111214" stroke-width="1" stroke-dasharray="2 3" fill="none"></path><path d="{{ q.bar }}" stroke="{{ q.mc }}" stroke-width="2" fill="none"></path><circle cx="{{ q.mx }}" cy="34" r="5.5" fill="{{ q.mc }}" stroke="#fff" stroke-width="1.5"></circle><sc-for list="{{ q.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for></svg></sc-for></td>
+<td role="cell" class="none"></td>
+</tr></tfoot></sc-if></table>
+</div>
+<sc-if value="{{ cut }}"><p role="status" style="margin:10px 0 0">{{ cutText }} <button type="button" id="undo" class="link" onClick="{{ undo }}" style="text-decoration-color:#1A2BC4;text-decoration-thickness:2px">Вернуть</button></p></sc-if>
+<p class="small" style="margin:14px 0 0;max-width:760px;text-wrap:pretty">{{ tableNote }}</p>
+<sc-if value="{{ hasWarn }}">
+<div class="g" style="margin-top:36px;border-top:1px solid #C9CCD2;padding-top:18px;align-items:start">
+<h3 class="h4 serif" style="grid-column:1 / span 4">Обратите внимание</h3>
+<ul class="notes" style="grid-column:5 / span 8;margin-top:-6px"><sc-for list="{{ warn }}" as="w"><li><b style="font-weight:550">{{ w.who }}</b>: {{ w.text }}</li></sc-for></ul>
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{ counted }}">
+<section class="gap" aria-labelledby="h-pay" style="margin-top:64px">
+<div class="g rule">
+<h2 id="h-pay" class="h3" style="grid-column:1 / span 7">{{ nextTitle }}</h2>
+<p style="grid-column:8 / span 5;margin:0 0 4px;font-size:16px;line-height:1.45;text-wrap:pretty">{{ nextText }}</p>
+</div>
+<sc-for list="{{ next }}" as="n"><svg class="{{ n.cls }}" viewBox="{{ n.box }}" width="100%" style="margin-top:12px" role="img" aria-label="{{ nextAria }}">
+<path d="{{ n.hatch }}" stroke="#98A1EC" stroke-width="1" fill="none"></path>
+<path d="{{ n.axis }}" stroke="#111214" stroke-width="1" fill="none"></path>
+<path d="{{ n.steps }}" stroke="#1A2BC4" stroke-width="2.4" stroke-dasharray="7 4" fill="none"></path>
+<sc-for list="{{ n.dots }}" as="d"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.f }}" stroke="{{ d.s }}" stroke-width="2.2"></circle></sc-for>
+<sc-for list="{{ n.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+</svg></sc-for>
+<sc-if value="{{ hasPays }}">
+<table class="pays" style="margin-top:28px"><thead><tr><th scope="col" class="d">Когда</th><th scope="col">Что придёт</th><th scope="col" class="r">Сумма</th></tr></thead>
+<tbody><sc-for list="{{ pays }}" as="p" key="{{ p.id }}"><tr><td class="d">{{ p.date }}<span class="sub">{{ p.year }}</span></td><td>{{ p.name }}<span class="sub">{{ p.what }}</span></td><td class="r">{{ p.sum }}</td></tr></sc-for></tbody></table>
+<sc-if value="{{ morePays }}"><button type="button" class="link" aria-expanded="{{ allPays }}" onClick="{{ togglePays }}" style="margin-top:6px">{{ morePays }}</button></sc-if>
+</sc-if>
+</section>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ empty }}">
+<section aria-labelledby="h-empty">
+<div class="g" style="margin-top:56px;gap:36px 24px">
+<div class="nil serif" aria-hidden="true" style="grid-column:1 / span 5;margin:0 0 -7px -0.03em;font-weight:300;line-height:0.8;letter-spacing:-0.055em;white-space:nowrap">0<span style="font-size:0.5em;vertical-align:0.54em;letter-spacing:0;margin-left:0.16em">₸</span></div>
+<div style="grid-column:6 / span 7">
+<h1 id="h-empty" class="h1" tabindex="-1" style="text-wrap:balance">Здесь будет видно, сколько вы&nbsp;заработали</h1>
+<p style="margin:16px 0 0;font-size:18px;max-width:600px;text-wrap:pretty">Пока записей нет. Начните с&nbsp;одной покупки: найдите в&nbsp;приложении брокера, что вы купили, когда и&nbsp;сколько заплатили, и&nbsp;впишите ниже. Ещё ничего не&nbsp;купили? Посмотрите <a href="#/stocks" style="padding:10px 0">акции и&nbsp;фонды</a> или&nbsp;<a href="#/bonds" style="padding:10px 0">облигации</a>.</p>
+<sc-if value="{{ cut }}"><p role="status" style="margin:10px 0 0">{{ cutText }} <button type="button" id="undo" class="link" onClick="{{ undo }}" style="text-decoration-color:#1A2BC4;text-decoration-thickness:2px">Вернуть</button></p></sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+
+<div class="two gap" style="margin-top:64px;border-top:1px solid #111214;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:64px 24px">
+<section aria-labelledby="h-add" style="grid-column:1 / span 8;padding-top:22px">
+<h2 id="h-add" class="h3" tabindex="-1">{{ addTitle }}</h2>
+<form class="ask" autocomplete="off" novalidate onSubmit="{{ save }}">
+<div class="row">
+<span class="w">Я купил</span>
+<span class="f"><label for="p-paper">Бумага</label><input id="p-paper" class="field" type="text" role="combobox" aria-autocomplete="list" aria-expanded="{{ open }}" aria-controls="p-list" aria-activedescendant="{{ active }}" aria-invalid="{{ bad.paper }}" aria-describedby="p-err p-note" autocomplete="off" spellcheck="false" placeholder="{{ sample.paper }}" value="{{ form.paper }}" onInput="{{ setPaper }}" onKeyDown="{{ paperKey }}" style="width:290px"></span>
+<span class="f"><label for="p-qty">Сколько штук</label><input id="p-qty" class="field" type="text" inputmode="decimal" autocomplete="off" placeholder="500" aria-invalid="{{ bad.qty }}" aria-describedby="p-err p-note" value="{{ form.qty }}" onInput="{{ setQty }}" onFocus="{{ shut }}" style="width:112px"></span>
+<span class="w">штук</span>
+</div>
+<ul id="p-list" class="opts" role="listbox" aria-label="Подходящие бумаги" hidden="{{ !open }}"><sc-for list="{{ opts }}" as="o" key="{{ o.key }}"><li role="option" id="{{ o.id }}" aria-selected="{{ o.on }}" onClick="{{ o.pick }}"><b>{{ o.name }}</b><span>{{ o.note }}</span></li></sc-for></ul>
+<div class="row">
+<span class="f"><label for="p-date">Дата покупки</label><input id="p-date" class="field f1" type="text" inputmode="numeric" autocomplete="off" placeholder="{{ sample.date }}" aria-invalid="{{ bad.date }}" aria-describedby="p-err p-note" value="{{ form.date }}" onInput="{{ setDate }}" onFocus="{{ shut }}" style="width:168px"></span>
+<span class="w">и заплатил</span>
+<span class="f"><label for="p-cost">{{ costLabel }}</label><input id="p-cost" class="field f1" type="text" inputmode="decimal" autocomplete="off" placeholder="{{ sample.cost }}" aria-invalid="{{ bad.cost }}" aria-describedby="p-err p-note" value="{{ form.cost }}" onInput="{{ setCost }}" onFocus="{{ shut }}" style="width:184px"></span>
+<button type="submit" id="p-save" class="btn">{{ saveName }}</button>
+<sc-if value="{{ editing }}"><button type="button" class="link" onClick="{{ cancel }}">Отмена</button></sc-if>
+</div>
+</form>
+<p id="p-err" role="alert" style="margin:18px 0 0;font-weight:550"><sc-if value="{{ err }}">{{ err }}</sc-if></p>
+<p id="p-note" role="status" style="margin:4px 0 0;min-height:52px;max-width:720px;font-size:16px;color:#4E525A;text-wrap:pretty">{{ note }} <sc-if value="{{ said }}"><button type="button" class="link" onClick="{{ toTop }}">Посмотреть итог</button></sc-if></p>
+</section>
+<section aria-labelledby="h-keep" style="grid-column:9 / span 4;border-left:1px solid #C9CCD2;padding:24px 0 0 32px">
+<h2 id="h-keep" class="h4">{{ keepTitle }}</h2>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.45;text-wrap:pretty">{{ keepText }}</p>
+<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:0 26px">
+<sc-if value="{{ full }}"><button type="button" class="link" onClick="{{ copy }}">Сохранить копию</button></sc-if>
+<button type="button" id="p-load" class="link" onClick="{{ load }}">Загрузить из&nbsp;копии</button>
+</div>
+<div role="status" style="font-size:16px;line-height:1.45">
+<sc-if value="{{ keepNote }}"><p style="margin:6px 0 0">{{ keepNote }}</p></sc-if>
+<sc-if value="{{ asking }}"><div style="display:flex;flex-wrap:wrap;gap:0 26px"><button type="button" id="p-yes" class="link" onClick="{{ yes }}">Заменить</button><button type="button" class="link" onClick="{{ no }}">Оставить мои</button></div></sc-if>
+<sc-if value="{{ canBack }}"><button type="button" class="link" onClick="{{ backOld }}">{{ backName }}</button></sc-if>
+</div>
+<sc-if value="{{ badText }}"><p style="margin:12px 0 0;border-top:1px solid #C9CCD2;padding-top:10px;font-size:16px;line-height:1.45">{{ badText }} <button type="button" class="link" onClick="{{ saveBad }}">Сохранить их в&nbsp;файл</button></p></sc-if>
+</section>
+</div>
+
+<sc-if value="{{ empty }}">
+<section class="gap" aria-labelledby="h-ghost" style="margin-top:64px">
+<div class="g rule">
+<h2 id="h-ghost" class="h3" style="grid-column:1 / span 7">{{ ghostTitle }}</h2>
+<p style="grid-column:8 / span 5;margin:0 0 4px;font-size:16px;line-height:1.45;text-wrap:pretty">После первой записи рядом с&nbsp;чёрной линией появится синяя, ваша. Станет видно, стоило&nbsp;ли покупать бумаги или хватило&nbsp;бы вклада в&nbsp;банке. {{ rateNote }}</p>
+</div>
+<sc-for list="{{ ghost }}" as="a"><svg class="{{ a.cls }}" viewBox="{{ a.box }}" width="100%" style="margin-top:24px" role="img" aria-label="{{ ghostAria }}">
+<path d="{{ a.grid }}" stroke="#DFE1E6" stroke-width="1" fill="none"></path>
+<path d="{{ a.zero }}" stroke="#111214" stroke-width="1" fill="none"></path>
+<path d="{{ a.dep }}" stroke="#111214" stroke-width="1.8" fill="none" stroke-linejoin="round"></path>
+<sc-for list="{{ a.dots }}" as="d"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.f }}" stroke="{{ d.s }}" stroke-width="1.5"></circle></sc-for>
+<sc-for list="{{ a.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+</svg></sc-for>
+</section>
+</sc-if>
+
+<script>
+const FX = BENCH.usdkzt.t.length > 0 && BENCH.usdkzt_now != null; // курс доллара мог не загрузиться
+const HAS_DIV = STOCKS.some((s) => (s.dividends || []).length > 0);
+const BLANK = { paper: '', qty: '', date: '', cost: '' }, SPARE = PKEY + '_damaged';
+const bare = (s) => String(s).replace(/[\u00AD\u2060]/g, '');
+const soft = (s) => s.replace(/^(Акции|Облигации|Расписки|Привилегированные|Фонд)/, (w) => w.toLowerCase()); // подлежащее в середине фразы
+
+// ---- записи, которые программа не смогла прочитать, не стираем
+const rawText = () => { try { return localStorage.getItem(PKEY); } catch (e) { return null; } };
+function unread(raw) { // {text} — не читается всё, {list} — отдельные записи, null — всё в порядке
+  if (!raw) return null; let a; try { a = JSON.parse(raw); } catch (e) { return { text: raw }; }
+  if (a === null) return null; if (!Array.isArray(a)) return { text: raw };
+  const list = a.filter((x) => !pfClean([x]).length); return list.length ? { list } : null;
+}
+const spare = () => { try { return localStorage.getItem(SPARE); } catch (e) { return null; } };
+function safely(change) { // любая правка портфеля идёт через эту функцию
+  const bad = unread(rawText()), out = [];
+  if (bad && bad.text) try { const was = spare(); if (!was) localStorage.setItem(SPARE, bad.text); else if (!was.includes(bad.text)) localStorage.setItem(SPARE, was + '\n' + bad.text); } catch (e) { /* хранилище недоступно */ }
+  out[0] = change();
+  if (bad && bad.list) try {
+    const now = JSON.parse(rawText() || '[]'), have = new Set(now.map((x) => JSON.stringify(x))), add = bad.list.filter((x) => !have.has(JSON.stringify(x)));
+    if (add.length) localStorage.setItem(PKEY, JSON.stringify([...now, ...add]));
+  } catch (e) { /* хранилище недоступно */ }
+  return out[0];
+}
+
+function fresh() { // вкладка могла проспать правку, сделанную в другой вкладке: перед своей правкой перечитываем записи, чтобы не стереть чужие
+  const raw = pfStored() ? rawText() : null; if (!raw) return; let a; try { a = JSON.parse(raw); } catch (e) { return; }
+  if (Array.isArray(a) && a.every((x) => !pfClean([x]).length || x.id)) pfLoad();
+}
+const single = (list) => { const seen = new Set(); return list.map((p) => { let id = p.id; while (seen.has(id)) id += '-' + Math.random().toString(36).slice(2, 6); seen.add(id); return id === p.id ? p : { ...p, id }; }); }; // в чужой копии номера записей могут повторяться
+
+const paperOf = (p) => { const o = pfObj(p); return o ? asPaper(o) : null; };
+const fieldText = (p) => { const t = pfText(p), f = pfFind(t); return f && f.o === p.o ? t : p.o.code; }; // у двух бумаг может быть одно название: тогда код
+const recName = (p) => { const o = pfObj(p); return bare(o ? (p.kind === 's' ? stockTitle(o) : issuerName(o)) : (p.snap && p.snap.name && (p.kind === 'b' ? issuerName(p.snap.name) : p.snap.name)) || p.code); };
+const amount = (q) => { const t = num(q, 4).replace(/,?0+$/, ''); return Number.isInteger(+q.toFixed(4)) ? num(q) : t; };
+const units = (p, q) => amount(q) + NB + (p.kind === 'b' ? word(q, 'bond') : pfObj(p) && isFund(pfObj(p)) ? word(q, 'piece') : pfObj(p) && isReceipt(pfObj(p)) ? word(q, ['расписка', 'расписки', 'расписок']) : word(q, 'share'));
+const dateText = (t) => { const s = t.replace(/,/g, '.'); return /^\d{8}$/.test(s) ? s.slice(0, 2) + '.' + s.slice(2, 4) + '.' + s.slice(4) : s; };
+const why = (r) => (r.p.kind === 'b' && !BONDS.length ? 'облигации в этот раз не загрузились, запись сохранена' : !FX && r.cur === 'USD' && /курс доллара/.test(r.skip) ? 'курс доллара в этот раз не загрузился' : r.skip);
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props); const add = String((props.query && props.query.add) || '').trim();
+    this.state = { cur: 'KZT', form: { ...BLANK, paper: add }, own: false, edit: '', open: false, at: -1, err: '', bad: '', said: '', cut: [], ask: null, askN: 0, before: null, swapped: false, keep: '', all: false, jump: !!add };
+  }
+
+  componentDidMount() { if (this.state.said || (this.state.keep && !this.state.ask && !this.state.before)) this.setState({ said: '', ...(this.state.ask || this.state.before ? {} : { keep: '' }) }); if (this.state.jump) setTimeout(() => { if (!this.root || !this.root.isConnected) return; const ok = !!pfFind(this.state.form.paper); this.setState({ jump: false, open: !ok }, () => this.toForm(ok ? '#p-qty' : '#p-paper')); }, 0); }
+
+  toForm(id = '#p-paper') { const h = this.$('#h-add'), e = this.$(id); if (h) h.scrollIntoView({ block: 'start' }); if (e) e.focus({ preventScroll: true }); }
+  toTop() { const h = this.$('h1'); scrollTo(0, 0); if (h) h.focus({ preventScroll: true }); }
+  hold(id, change) { // то, что человек видит, не прыгает, когда выше вырастает таблица
+    const e = this.$(id), y = e && e.getBoundingClientRect().top, root = document.documentElement, was = root.style.overflowAnchor; root.style.overflowAnchor = 'none';
+    change(() => { const z = this.$(id); if (z && y != null) scrollBy(0, z.getBoundingClientRect().top - y); requestAnimationFrame(() => { root.style.overflowAnchor = was; }); });
+  }
+
+  // ================= рисунки
+  months(d0, days, W) { // отметки по времени: [{d, t}]
+    const small = W < 600, tiny = W < 500, out = [], long = days > 730;
+    if (days <= 45) { const step = Math.max(7, Math.ceil(days / (tiny ? 3 : 5) / 7) * 7); for (let k = days % step || step; k < days; k += step) out.push({ d: addDays(d0, k), t: dayMonth(addDays(d0, k)) }); return out; }
+    const span = days / 30.44, max = tiny ? 3 : W < 800 ? (long && W >= 600 ? 6 : long ? 3 : 4) : 6, step = [1, 2, 3, 4, 6, 12, 24, 36, 60, 120].find((s) => span / s <= max + 0.1) || 240;
+    let [y, m] = YM(d0); m++; for (let i = 0; i < 400; i++, m++) {
+      const d = iso(Date.UTC(y, m, 1)); if (d > ASOF) break; const [yy, mm] = YM(d), k = yy * 12 + mm; if (k % step) continue;
+      out.push({ d, t: long ? (mm ? NOM[mm] : String(yy)) : small ? NOM[mm] : mm && out.length ? NOM[mm] : NOM[mm] + ' ' + yy });
+    }
+    return out;
+  }
+  axisX(d0, days, X0, X1, Y1, W, texts) {
+    const small = W < 600, last = small ? '' : dayMonth(ASOF), a0 = ms(d0), a1 = ms(ASOF); let grid = seg(0, Y1, X1, Y1), free = 0;
+    this.months(d0, days, W).forEach((m) => { const px = X0 + (X1 - X0) * (ms(m.d) - a0) / (a1 - a0), w = measure(m.t); if (px > X1 - 12) return; grid += seg(px, Y1, px, Y1 + 6); if (px >= free && px + w < X1 - (last ? measure(last, 14, false, 500) + 10 : -10)) { texts.push(T(px, Y1 + 24, m.t, { c: MUT })); free = px + w + 10; } });
+    if (last) texts.push(T(X1, Y1 + 24, last, { a: 'end', w: 500 }));
+    return grid;
+  }
+
+  growth(Q, W, H) { let best = null; const small = W < 600; for (const top of small ? [20, 52, 80] : [24, 54, 88]) for (const bot of [24, 44, 62, 84]) { const r = this.lay(Q, W, H, top, bot, small); if (!best || r.cost < best.cost) best = r; } return best; }
+  lay(Q, W, H, Y0, bot, small) {
+    const own = Q.total, dep = Q.deposit, inv = Q.invested, n = own.length - 1, tiny = W < 500, long = Q.days > 400, one = inv.every((v) => Math.abs(v - inv[n]) < 1e-6), C = Q.cur, dec = Q.dec;
+    const brief = Math.max(...own, ...(dep || [0]), ...inv) >= (small ? 1e7 : 1e9), say = (v) => (brief ? cashShort(v, C) : cash(v, C, dec)), tag = (v) => (Math.abs(v) >= 1e5 ? cashShort(v, C) : cash(v, C, v % 1 ? 2 : 0));
+    const big = small ? 18 : 25, ends = [{ v: own[n], t: 'портфель', c: U }]; if (dep) ends.push({ v: dep[n], t: small ? 'депозит' : 'было бы на депозите', c: INK }); if (!one) ends.push({ v: inv[n], t: small ? 'вложено' : 'вы вложили', c: MUT });
+    const wv = Math.max(...ends.map((e) => Math.max(measure(say(e.v), big, true, 600), measure(e.t, 14.5, false, e.c === U ? 500 : 400)))) + 2;
+    const all = [...own, ...(dep || []), ...inv], mn = Math.min(...all), mx = Math.max(...all), span = mx - mn || 1, ticks = niceTicks(mn, mx, 4).filter((v) => v > 0);
+    const X0 = small ? 5 : Math.max(62, ...ticks.map((v) => measure(tag(v)) + 14)), X1 = W - 16 - wv, Y1 = H - 34, YB = Y1 - bot;
+    const x = (i) => X0 + (X1 - X0) * i / n, y = (v) => YB - (YB - Y0) * (v - mn) / span;
+    const at = (a, px) => { const t = Math.max(0, Math.min(n, (px - X0) / (X1 - X0) * n)), k = Math.min(n - 1, Math.floor(t)); return a[k] + (a[k + 1] - a[k]) * (t - k); };
+    const texts = [], dots = [], boxes = []; let grid = '', lead = '', up = '', dn = '', cost = (Y0 - 20) * 0.5 + (bot - 24) * 0.7;
+    const hits = (l, w, top, h, base = true) => { let k = 0; for (const a of [own, dep, base && inv]) { if (!a) continue; let was = null; for (let q = Math.max(l, X0); q <= Math.min(l + w, X1); q += 5) { const v = y(at(a, q)), p = was ?? v; if (Math.max(v, p) > top - 3 && Math.min(v, p) < top + h + 3) k++; was = v; } } return k; }; // крутой скачок между соседними точками тоже считается
+    ticks.forEach((v) => { const Y = y(v); if (one && Math.abs(Y - y(inv[n])) < 22) return; grid += seg(0, Y, X1, Y); if (!small || !hits(0, measure(tag(v)) + 4, Y - 18, 14)) { texts.push(T(0, Y - 6, tag(v), { c: MUT })); boxes.push([0, Y - 19, measure(tag(v)), Y - 3]); } });
+    grid += this.axisX(Q.dates[0], Q.days, X0, X1, Y1, W, texts);
+    if (dep) for (let px = X0 + 5; px < X1; px += small ? 5 : 6) { const a = at(own, px), b = at(dep, px); if (Math.abs(y(a) - y(b)) < 1) continue; if (a > b) up += seg(px, y(a), px, y(b)); else dn += seg(px, y(a), px, y(b)); }
+    const over = (l, t, w, h) => boxes.some((b) => l < b[2] + 8 && l + w > b[0] - 8 && t < b[3] + 6 && t + h > b[1] - 6);
+    if (one) { // подпись стоит под или над пунктиром там, где её не пересекают линии
+      const s = say(inv[n]) + (tiny ? ' на старте' : ' заплатили на старте'), w = measure(s, 14, false, 500), Y = y(inv[n]); let b = null;
+      for (const right of [0, 1]) for (const above of [0, 1]) { const l = right ? X1 - w : 0, top = above ? Y - 24 : Y + 8, k = hits(l, w, top, 15, false) * 10 + right + above * 2 + (top + 16 > Y1 ? 999 : 0); if (!b || k < b.k) b = { k, l, top, right }; }
+      cost += b.k * 4; boxes.push([b.l, b.top, b.l + w, b.top + 16]); texts.push(T(b.right ? X1 : 0, b.top + 13, s, { w: 500, a: b.right ? 'end' : 'start' }));
+    }
+    dots.push({ x: f1(x(0)), y: f1(y(own[0])), r: small ? 3.5 : 4.5, f: INK, s: '#fff' });
+    ends.forEach((e) => { e.y = y(e.v); }); spread(ends, small ? 47 : 54, 16, Y1 - 16);
+    ends.forEach((e) => { const mine = e.c === U;
+      dots.push({ x: f1(X1), y: f1(e.y), r: mine ? 5 : 3.5, f: e.c, s: '#fff' }); if (Math.abs(e.ly - e.y) > 3) lead += seg(X1 + 7, e.y, X1 + 13, e.ly);
+      texts.push(T(X1 + 16, e.ly + big * 0.32, say(e.v), { s: big, serif: true, c: e.c, w: mine ? 600 : 400 }), T(X1 + 16, e.ly + big * 0.32 + 19, e.t, { s: 14.5, c: e.c, w: mine ? 500 : 400 })); });
+    // выноски: ставим, только если есть свободное место
+    const fs = small ? 14 : 14.5, lh = small ? 18 : 19;
+    const call = (i, lines, pref, miss) => {
+      const px = x(i), py = y(own[i]), w = Math.max(...lines.map((r, k) => measure(r, fs, false, k ? 400 : 500))) + 10, h = lines.length * lh; let best = null;
+      for (const dir of [-1, 1]) for (const side of [1, -1]) for (let d = 14; d + h <= 170; d += 3) {
+        const top = dir < 0 ? py - d - h : py + d, l = side > 0 ? px : px - w; if (top < 1 || top + h > Y1 - 5 || l < X0 - 4 || l + w > X1 - 2 || over(l, top, w, h) || hits(l, w, top - 3, h + 6)) continue;
+        const from = dir < 0 ? top : py + 4, to = dir < 0 ? py - 4 : top + h, cross = [dep, inv].filter((a) => a && y(at(a, px)) > from && y(at(a, px)) < to).length;
+        const c = d + cross * 24 + (dir === pref ? 0 : 10) + (side > 0 ? 0 : 4); if (!best || c < best.c) best = { c, dir, side, top, l };
+      }
+      if (!best) { cost += miss; return; }
+      cost += best.c * 0.6; boxes.push([best.l, best.top, best.l + w, best.top + h]); lead += best.dir < 0 ? seg(px, py - 5, px, best.top + 2) : seg(px, py + 5, px, best.top + h - 2);
+      dots.push({ x: f1(px), y: f1(py), r: small ? 3.5 : 4.5, f: '#fff', s: U });
+      lines.forEach((r, k) => texts.push(T(best.side > 0 ? px + 8 : px - 8, best.top + lh * (k + 1) - 5, r, { s: fs, a: best.side > 0 ? 'start' : 'end', w: k ? 400 : 500 })));
+    };
+    if (dep && n > 8) {
+      const gap = (i) => own[i] - dep[i], end = Math.sign(gap(n)); let last = n; while (last > 0 && Math.sign(gap(last - 1)) === end) last--;
+      let pk = 0; for (let i = Math.round(n * 0.06); i <= Math.round(n * 0.86); i++) if (Math.abs(gap(i)) / inv[i] > Math.abs(gap(pk)) / inv[pk]) pk = i;
+      const mark = last > n * 0.1 && last < n * 0.93; if (mark) { const d = Q.dates[last], k = YM(d)[2], word = Q.days < 100 ? String(k) : k <= 10 ? 'начала' : k <= 20 ? 'середины' : 'конца', side = end > 0 ? 'впереди' : 'позади';
+        call(last, tiny ? ['С' + NB + word + ' ' + OF[YM(d)[1]], 'всё время', side] : ['С' + NB + word + NB + OF[YM(d)[1]] + (long ? NB + YM(d)[0] : ''), 'портфель всё время', side + ' депозита'], end > 0 ? -1 : 1, 200); }
+      if (pk && Math.abs(gap(pk)) > inv[pk] * 0.015 && (!mark || Math.abs(pk - last) > n * 0.08) && !(tiny && mark)) call(pk, [(Q.days < 100 ? dayMonth(Q.dates[pk]) : cap(monthIn(Q.dates[pk], long))) + (tiny ? '' : gap(pk) > 0 ? ' впереди' : ' позади'), (tiny ? (gap(pk) > 0 ? 'впереди' : 'позади') + ' на ' : 'на' + NB) + say(Math.abs(gap(pk)))], gap(pk) > 0 ? -1 : 1, 110);
+    }
+    let step = [[0, y(inv[0])]]; inv.forEach((v, i) => { if (i && Math.abs(v - inv[i - 1]) > 1e-9) step.push([x(i), y(inv[i - 1])], [x(i), y(v)]); }); step.push([X1, y(inv[n])]); if (!one) step[0][0] = X0;
+    const pl = (a) => line(a.map((v, i) => [x(i), y(v)]));
+    return { cost, box: '0 0 ' + W + ' ' + H, grid, lead: lead || 'M0 0', texts, dots, hatchUp: up || 'M0 0', hatchDn: dn || 'M0 0', dash: line(step), dep: dep ? pl(dep) : 'M0 0', own: pl(own), wd: small ? 1.5 : 1.8, ws: small ? 2.4 : 3 };
+  }
+
+  fit(name, size, max) { let s = size, t = bare(name); while (s > 17 && measure(t, s, true) > max) s--; if (measure(t, s, true) > max) { while (t.length > 4 && measure(t + '…', s, true) > max) t = t.slice(0, -1); t = t.trim() + '…'; } return { t, s }; }
+
+  share(W, list, M) { // прибыль по бумагам: линия — цена, штрихи — выплаты
+    const stack = W < 700, tiny = W < 500, wide = W > 1100, rowH = stack ? 74 : wide ? 62 : 58, top = stack ? 0 : 44, big = tiny ? 19 : stack ? 22 : 27, gainT = (g) => M.gain(g);
+    const pos = Math.max(0, ...list.map((b) => b.profit)), low = Math.min(0, ...list.map((b) => b.profit)), lw = (f) => Math.max(0, ...list.filter(f).map((b) => measure(gainT(b.profit), big, true, 600)));
+    const names = list.map((b) => this.fit(b.name, wide ? 25 : 22, wide ? 400 : 300)), left = stack ? 2 : Math.max(...names.map((q) => measure(q.t, q.s, true))) + 24 + (low < 0 ? lw((b) => b.profit < 0) + 14 : 0), right = stack ? W - (tiny ? 4 : 60) : W - (pos > 0 ? lw((b) => b.profit >= 0) + 16 : 20);
+    const k = pos - low > 0 ? (right - left) / (pos - low) : 0, Z = left - low * k, texts = [], first = list[0], tall = tiny ? 7 : 9; let zero = '', price = '', pay = '', loss = '', far = [];
+    const lab = first && first.profit > 0 && first.pay > 0 && first.price > 0, extra = stack && lab ? 18 : 0;
+    list.forEach((b, i) => {
+      const Y = top + rowH * i + (i ? extra : 0) + (stack ? 44 : rowH / 2), g = b.profit, a = Z + b.price * k, e = Z + g * k; if (stack) zero += seg(Z, Y - 9, Z, Y + 9);
+      const val = { s: big, serif: true, c: g > 0 ? U : INK }, vw = measure(gainT(g), big, true, 600);
+      const nm = stack ? this.fit(b.name, 21, W - vw - 18) : names[i]; texts.push(T(0, stack ? Y - 22 : Y + 8, nm.t, { s: nm.s, serif: true }));
+      if (g >= 0) {
+        const from = Math.max(a, Z), m = Math.max(1, Math.round((e - from) / (tiny ? 4 : 5))); if (b.price > 0) price += seg(Z, Y, Math.min(a, e), Y);
+        if (b.pay > 0) for (let q = 0; q <= m; q++) { const px = from + (e - from) * q / m; pay += seg(px, Y - tall, px, Y + tall); } else if (g > 0) price += seg(e, Y - 6, e, Y + 6);
+        texts.push(stack ? T(W, Y - 21, gainT(g), { ...val, a: 'end' }) : T(e + 14, Y + 9, gainT(g), { ...val, w: i ? 400 : 600 })); far.push([Y, e + 14 + vw]);
+      } else {
+        loss += seg(Z, Y, e, Y) + seg(e, Y - 6, e, Y + 6); texts.push(stack ? T(W, Y - 21, gainT(g), { ...val, a: 'end' }) : T(e - 14, Y + 9, gainT(g), { ...val, a: 'end' })); far.push([Y, Z]);
+      }
+      if (!i && lab) {
+        const ly = stack ? Y + 26 : Y - 15, p1 = 'рост цены ' + M.say(b.price), p2 = 'выплаты ' + M.say(b.pay), room = a - Z, one = room > measure(p1, 14.5) + 20 ? p1 : room > measure('рост цены', 14.5) + 16 ? 'рост цены' : '', two = tiny || a + measure(p2, 14.5) > W ? 'выплаты' : p2, endA = a + measure(two, 14.5) > W;
+        if (one && !(endA && Z + 8 + measure(one, 14.5) > e - measure(two, 14.5) - 8)) texts.push(T(Z + 8, ly, one, { s: 14.5, c: U })); texts.push(T(endA ? e : Math.max(a, Z), ly, two, { s: 14.5, c: U, a: endA ? 'end' : 'start' }));
+      }
+    });
+    const H = top + rowH * list.length + (stack ? extra * (list.length > 1 ? 1 : 1.4) + 4 : 10); if (!stack) texts.push(T(Z, 13, 'ноль', { a: 'middle', c: MUT })); else { const Y = H - 6; if (!list.some((b) => b.profit < 0)) texts.push(T(Math.max(Z, 0), Y, 'ноль', { c: MUT })); else texts.push(T(Math.min(Math.max(Z, 18), W - 18), Y, 'ноль', { a: 'middle', c: MUT })); }
+    return { box: '0 0 ' + W + ' ' + f1(H), H, far, zero: stack ? zero : seg(Z, 20, Z, H), price: price || 'M0 0', pay: pay || 'M0 0', loss: loss || 'M0 0', texts };
+  }
+  roomAside(v, W, title, text) { // помещается ли пояснение в правый нижний угол рисунка
+    const w = W * 0.36, h = Math.ceil(measure(title, 28, true) / (w * 0.94)) * 32 + 10 + Math.ceil(measure(text, 16) / (w * 0.95)) * 23.5 + 34, x = W - w - 32;
+    return h < v.H - 40 && v.far.every(([Y, e]) => Y + 16 < v.H - h || e < x);
+  }
+
+  dots(rows) { const a = [['d5', 238, 16.5], ['d4', 208, 16]].map(([cls, V, S]) => ({ cls, V, ...this.dotScale(rows, V, S) })); return { list: a, one: (r, name) => ({ dots: a.map((d) => ({ cls: d.cls, box: '0 0 ' + d.V + ' 68', ...d.one(r, name) })) }) }; }
+  dotScale(rows, V, S) { // шкала «прибыль в процентах», общая для всех строк
+    const ok = rows.filter((r) => r.ret != null), of = ok.flatMap((r) => [r.ret, r.depRet]).filter((v) => v != null).concat(0); let lo = Math.min(...of), hi = Math.max(...of); if (hi - lo < 0.1) { hi += 0.05; lo -= 0.05; }
+    const kind = (r) => (r.depRet == null ? (r.ret >= 0 ? 'up' : 'dn') : r.ret > r.depRet ? 'up' : r.ret > 0 ? 'mid' : 'dn'), wide = (k) => Math.max(0, ...ok.filter((r) => k.includes(kind(r))).map((r) => measure(pct(r.ret, 1), S, false, 500))), L = Math.max(10, wide(['dn']) + 20), R = Math.max(12, wide(['up', 'mid']) + 20), x = (v) => L + (V - L - R) * (v - lo) / (hi - lo);
+    return { x, one: (r, name) => {
+      if (r.ret == null) return { zero: seg(x(0), 0, x(0), 68), dep: 'M0 0', bar: 'M0 0', mx: -20, mc: INK, texts: [], aria: name };
+      const k = kind(r), from = x(r.depRet == null ? 0 : r.depRet), m = x(r.ret), c = k === 'up' && (r.depRet != null || r.ret > 0) ? U : '#5E636D', tx = k === 'mid' ? from + 12 : m + (k === 'up' ? 12 : -12);
+      return { zero: seg(x(0), 0, x(0), 68), dep: r.depRet == null ? 'M0 0' : seg(from, 0, from, 68), bar: seg(from, 34, m, 34), mx: f1(m), mc: c, texts: [T(tx, 40, pct(r.ret, 1), { s: S, w: 500, a: k === 'dn' ? 'end' : 'start', c: c === U ? U : INK })],
+        aria: name + ': ' + pct(r.ret, 1) + (r.depRet == null ? '' : ', депозит за то же время ' + pct(r.depRet, 1)) };
+    } };
+  }
+
+  next(days, W, M) { // деньги, которые придут за год: лесенка нарастающим итогом
+    const tiny = W < 500, small = W < 600, n = days.length, total = days.reduce((a, d) => a + d.v, 0), top = Math.min(3, n) * (small ? 52 : 44) + (n === 1 ? 14 : 0), A = top + 62, H = A + 34, z = addMonths(ASOF, 12), X0 = 5, X1 = W, x = (d) => X0 + (X1 - X0) * daysBetween(ASOF, d) / daysBetween(ASOF, z), y = (v) => A - top * v / total;
+    const texts = [], dots = [{ x: X0, y: A, r: 5, f: INK, s: '#fff' }], pts = [[X0, A]], big = small ? 22 : 27, near = (d) => (d.near ? '≈' + NB : ''); let hatch = '', axis = seg(0, A, W, A), sum = 0; const steps = days.map((d) => { const from = sum; sum += d.v; return { ...d, x: x(d.date), from, to: sum }; });
+    steps.forEach((s) => { pts.push([s.x, y(s.from)], [s.x, y(s.to)]); dots.push({ x: f1(s.x), y: f1(y(s.to)), r: 5, f: '#fff', s: U }); }); pts.push([W, y(sum)]);
+    const lev = (px) => { let v = 0; steps.forEach((s) => { if (s.x <= px) v = s.to; }); return v; }; for (let px = steps[0].x + 3; px < W; px += small ? 5 : 6) hatch += seg(px, A - 2, px, y(lev(px)));
+    const put = [], label = (i, must) => {
+      const s = steps[i], last = i === n - 1 && n > 1, a = (n > 3 && last ? 'всего ' + near(s) + M.say(total) : (i ? 'ещё ' : '') + near(s) + M.say(s.v)), b = (n > 3 && last ? 'к' + NB : '') + dateLong(s.date) + (i === 0 && !tiny ? ', через ' + count(daysBetween(ASOF, s.date), 'day') : last && n <= 3 && !small ? ', всего ' + M.say(total) : '');
+      const w = Math.max(measure(a, big, true), measure(b, 14.5)) + 4, right = s.x + 12 + w > W, l = right ? Math.min(W, s.x + 12 + w) - w : s.x + 12, t = y(s.to) - 54, box = [l, t, l + w, t + 48];
+      const clash = put.some((q) => box[0] < q[2] + 10 && box[2] > q[0] - 10 && box[1] < q[3] + 4 && box[3] > q[1] - 4) || steps.some((q, j) => j > i && q.x < box[2] + 6 && y(q.to) < box[3] + 4);
+      if (clash && !must) return; put.push(box); texts.push(T(right ? box[2] : l, y(s.to) - 31, a, { s: big, serif: true, c: U, a: right ? 'end' : 'start' }), T(right ? box[2] : l, y(s.to) - 11, b, { s: 14.5, a: right ? 'end' : 'start' }));
+    };
+    label(n - 1, true); for (let i = 0; i < n - 1; i++) label(i, false);
+    texts.push(T(0, A + 25, 'сегодня', { w: 500 })); let free = measure('сегодня', 14, false, 500) + 16; const [Y, m0] = YM(ASOF);
+    for (let i = 1; i <= 12; i++) { const d = iso(Date.UTC(Y, m0 + i, 1)), mm = YM(d)[1]; if (mm % 3 || d > z) continue; const px = x(d), t = mm ? NOM[mm] : NOM[0] + NB + YM(d)[0], w = measure(t); axis += seg(px, A, px, A + 6); if (px < free || px + w > W) continue; texts.push(T(px, A + 25, t, { c: MUT })); free = px + w + 16; }
+    return { box: '0 0 ' + W + ' ' + H, axis, hatch: hatch || 'M0 0', steps: line(pts), dots, texts };
+  }
+
+  ghost(W, H, dates, dep) {
+    const small = W < 600, r = dep[52], X0 = small ? 4 : 52, X1 = W - (small ? 96 : 170), Y1 = H - 34, hi = Math.max(r * 1.18, 0.02), y = (v) => Y1 - 20 - (Y1 - 50) * v / hi, texts = [], dots = []; let grid = '';
+    niceTicks(0, hi, 3).filter((v) => v > 0).forEach((v) => { grid += seg(0, y(v), X1, y(v)); texts.push(T(0, y(v) - 6, pct(v), { c: MUT })); }); grid += this.axisX(dates[0], daysBetween(dates[0], ASOF), X0, X1, Y1, W, texts);
+    const pts = dep.map((v, i) => [X0 + (X1 - X0) * i / 52, y(v)]), e = pts[52]; dots.push({ x: X0, y: f1(y(0)), r: 4.5, f: INK, s: '#fff' }, { x: f1(X1), y: f1(e[1]), r: 4.5, f: INK, s: '#fff' });
+    texts.push(T(X1 + 14, e[1] + 8, pct(r, 1), { s: small ? 20 : 27, serif: true }), T(X1 + 14, e[1] + 28, 'депозит', { s: 14.5 }), T(X1 + 14, y(0) + 5, small ? 'вложили' : 'вложенные деньги'));
+    return { box: '0 0 ' + W + ' ' + H, grid, zero: seg(0, y(0), X1, y(0)), dep: line(pts), dots, texts };
+  }
+
+  // ================= итоги: считаются заново, только если изменились записи или валюта
+  data(cur) { const key = cur + '|' + JSON.stringify(pfList()); if (!this.memo || this.memo.key !== key) this.memo = { key, vals: pfList().length ? this.result(cur) : this.blank() }; return this.memo.vals; }
+
+  blank() {
+    const dates = dateGrid(monthsAgo(12), 52), dep = dates.map((d) => toniaGrowth(dates[0], d) - 1), r = dep[52];
+    return { full: false, empty: true, counted: false, ghostTitle: (TONIA_OK ? 'Депозит за' + NB + 'год дал ' : 'Депозит по' + NB + 'сегодняшней ставке даёт за' + NB + 'год ') + pct(r) + ', с' + NB + 'ним и' + NB + 'будем сравнивать', rateNote: this.rateNote(''),
+      ghostAria: 'Депозит с ' + dateLong(dates[0]) + ' по ' + dateLong(ASOF) + ' вырос на ' + share(r), ghost: views([[1232, 330], [1000, 320], [760, 310], [560, 300], [350, 280]], (w, h) => this.ghost(w, h, dates, dep)) };
+  }
+  rateNote(d0) { // какая ставка у «депозита»
+    if (!TONIA_OK) return 'История ставки в' + NB + 'этот раз не' + NB + 'загрузилась, поэтому депозит посчитан по' + NB + 'сегодняшней: ' + rate(DATA.rf_kzt) + '.';
+    if (d0 && daysBetween(d0, ASOF) > 550) return 'Депозит посчитан по' + NB + 'рыночной ставке TONIA, под неё банки дают друг другу деньги на' + NB + 'день. Сегодня она ' + rate(DATA.rf_kzt) + ', в' + NB + 'разные годы была другой, это учтено.';
+    const t = BENCH.tonia.t, from = d0 || monthsAgo(12), v = BENCH.tonia.v.filter((x, i) => t[i] > from), lo = Math.min(...v), hi = Math.max(...v);
+    return 'Депозит посчитан по' + NB + 'рыночной ставке TONIA, под неё банки дают друг другу деньги на' + NB + 'день. Сегодня она ' + rate(DATA.rf_kzt) + (v.length > 1 && hi - lo > 0.3 ? ', а' + NB + 'за' + NB + 'это время была от' + NB + num(lo, 1) + ' до' + NB + num(hi, 1) + '%' : '') + '.';
+  }
+
+  result(cur) {
+    const S = pfSummary(cur), rows = S.rows, used = S.used, n = used.length, usd = cur === 'USD', dec = usd && Math.max(S.cost, S.total) < 1000 ? 2 : 0, R = (v) => (v == null ? null : +(+v).toFixed(dec));
+    const huge = Math.max(S.cost, S.total) >= 1e9, say = (v) => (huge && Math.abs(v) >= 1e6 ? cashShort(v, cur) : cash(v, cur, dec)), abs = (v) => say(Math.abs(v)), gain = (v) => (R(v) > 0 ? '+' : R(v) < 0 ? '−' : '') + abs(v), M = { say, gain };
+    const profit = R(S.profit), paid = R(S.paid), depProfit = R(S.depositProfit), diff = depProfit == null ? null : R(profit - depProfit), hot = profit < 0 ? INK : profit > 0 ? U : INK, o = { full: true, empty: false, counted: n > 0, usd };
+    const dates = [...new Set(used.map((r) => r.p.date))].sort(), d0 = dates[0] || ASOF, days = daysBetween(d0, ASOF), same = dates.length < 2, term = same && TERMS.find((t) => monthsAgo(t[0]) === d0);
+
+    // ---- таблица
+    const D = this.dots([...used, { ret: S.ret, depRet: S.cost > 0 && S.deposit != null ? S.deposit / S.cost - 1 : null }]), many = {}; rows.forEach((r) => { const k = bare(r.name || r.p.code); (many[k] = many[k] || new Set()).add(r.p.code); });
+    const line2 = (r) => (r.ret == null ? '' : pct(r.ret, 1) + (r.depRet == null ? '' : ', депозит ' + pct(r.depRet, 1)));
+    o.rows = rows.map((r) => {
+      const p = r.p, obj = pfObj(p), name = recName(p), row = { id: p.id, name, href: obj ? paperHref(asPaper(obj)) : '', ok: !r.skip, skip: r.skip ? why(r) : '', date: fmtDate(p.date), editId: 'e-' + p.id, delId: 'd-' + p.id, editSay: 'Изменить запись: ' + name + ', ' + fmtDate(p.date), delSay: 'Удалить запись: ' + name + ', ' + fmtDate(p.date), edit: () => this.edit(p.id), del: () => this.del(p.id) };
+      row.qty = units(p, p.qty) + (p.kind === 'b' || (many[name] && many[name].size > 1) || !obj ? NB + p.code : '') + (r.mult && Math.abs(r.mult - 1) > 1e-9 ? ', теперь ' + amount(p.qty * r.mult) : '');
+      if (r.skip) return { ...row, paid: r.cur ? cash(p.cost, r.cur) : num(p.cost, p.cost % 1 ? 2 : 0) };
+      return { ...row, ...D.one(r, name), paid: say(r.c), now: r.redeemed ? 'погашена' : say(r.v), part: r.redeemed || r.part == null || n < 2 ? '' : (r.part < 0.01 ? num(Math.max(r.part * 100, r.v > 0 ? 0.1 : 0), 1) : num(r.part * 100)) + '% портфеля', pay: r.i + r.red > 0 ? say(r.i + r.red) : '—', payNote: r.red > 0 ? 'с возвратом долга' : '', gain: gain(r.profit), ink: R(r.profit) > 0 ? U : INK, phone: line2(r) };
+    });
+    const deps = [...new Set(used.map((r) => (r.depRet == null ? 'нет' : pct(r.depRet, 1))))], oneDep = deps.length === 1 && deps[0] !== 'нет';
+    o.axis = D.list.map(({ cls, V, x }) => { const z = x(0), d = oneDep ? x(used[0].depRet) : null, t = oneDep ? 'депозит ' + pct(used[0].depRet) : used.some((r) => r.depRet != null) ? 'пунктир — депозит' : '', w = measure(t, 14), texts = [], l = oneDep ? Math.min(d - 6, V - w) : V - w, z0 = measure('ноль');
+      if (t) texts.push(T(l, 15, t, { c: MUT })); const left = z >= z0, from = Math.min(left ? z + 4 - z0 : z - 4, t && Math.abs(l - 8 - z) < 24 ? l - 8 - z0 : 1e3); if (from >= 0 && from + z0 < (t ? l - 6 : V)) texts.push(T(from, 15, 'ноль', { c: MUT }));
+      return { cls, top: '0 0 ' + V + ' 28', zero: seg(z, 20, z, 28), dep: oneDep ? seg(d, 20, d, 28) : 'M0 0', texts }; });
+    const whole = { ret: S.ret, depRet: S.cost > 0 && S.deposit != null ? S.deposit / S.cost - 1 : null };
+    o.sum = n ? { ...D.one(whole, 'Всего'), paid: say(S.cost), now: say(S.now), pay: S.paid + S.redeemed > 0 ? say(S.paid + S.redeemed) : '—', gain: gain(S.profit), ink: hot, phone: line2(whole) } : null;
+    o.buysCls = 'buys' + (Math.max(...[S.cost, S.now, S.paid + S.redeemed].map((v) => say(v).length), ...o.rows.map((r) => (r.gain || '').length), o.sum ? o.sum.gain.length : 0) > 11 ? ' tight' : ''); // длинные суммы: на среднем экране вместо рисунка проценты словами
+    const distinct = new Set(used.map((r) => r.p.kind + r.p.ex + r.p.code)).size === n, cmp = used.filter((r) => r.depRet != null && r.ret != null), beat = cmp.filter((r) => r.ret > r.depRet).length, one = distinct ? 'бумага' : 'покупка', few = distinct ? 'бумаги' : 'покупки', lots = distinct ? 'бумаг' : 'покупок', w = (k) => plural(k, one, few, lots), early = days < 30;
+    o.buysTitle = !n || cmp.length < n || early ? 'Что вы записали: ' + count(rows.length, 'record') : n === 1 ? (beat ? 'Бумага обогнала депозит' : 'Бумага уступила депозиту') : !beat ? 'Ни' + NB + 'одна ' + one + ' не' + NB + 'обогнала депозит' : beat === n ? (n === 2 ? 'Обе ' + few : 'Все ' + few) + ' обогнали депозит' : 'Депозит ' + (beat % 10 === 1 && beat % 100 !== 11 ? 'обогнала ' : 'обогнали ') + (n > 10 ? num(beat) : numWord(beat)) + ' ' + w(beat) + ' из' + NB + numGen(n);
+    o.buysLead = !n ? '' : same && days ? (rows.length === 1 ? 'Вы купили её ' : 'Все покупки сделаны ') + dateLong(d0) + NB + 'года.' + (whole.depRet != null ? ' Депозит с' + NB + 'тех' + NB + 'пор ' + (usd ? 'в' + NB + 'пересчёте на' + NB + 'доллары изменился на ' : 'дал ') + pct(whole.depRet) + '.' : '') : same ? 'Куплено сегодня, сравнивать пока рано.' : 'Каждую покупку сравниваем с' + NB + 'депозитом, открытым в тот' + NB + 'же день.';
+    o.tableNote = [used.some((r) => r.p.kind === 'b' && !r.redeemed) && 'Облигации посчитаны вместе с' + NB + 'уже накопленными процентами.', n && S.deposit != null && days && this.rateNote(d0), usd && n && S.deposit != null && 'Депозит считаем в' + NB + 'тенге и' + NB + 'переводим в' + NB + 'доллары по' + NB + 'курсу Нацбанка.', n && 'Налоги и' + NB + 'комиссии учтены, только если вы включили их в' + NB + 'сумму покупки.', 'Продали бумагу? Удалите запись или уменьшите в' + NB + 'ней количество и' + NB + 'сумму.'].filter(Boolean).join(' ');
+    o.warn = S.warnings.filter((x) => !/^не входит в итоги/.test(x.text)).map((x) => ({ who: bare(x.who), text: !FX ? x.text.replace(/курс доллара есть только с .*, а покупка раньше/, 'курс доллара в этот раз не загрузился') : x.text })); o.hasWarn = o.warn.length > 0; if (!n) o.axis = [];
+    if (!n) return Object.assign(o, { intro: 'Мои записи: ' + num(rows.length), hasGrowth: false, soonChart: '' });
+
+    // ---- главное число и вывод
+    const number = num(Math.abs(profit), dec), gaps = (number.match(/\u00A0/g) || []).length, digits = Math.max(1, number.length);
+    o.profit = number; o.sgn = profit > 0 ? '+' : profit < 0 ? '−' : ''; o.hot = hot; o.em = f1((measure(number, 100, true, 300) - 5.5 * digits - 4 * gaps + (o.sgn ? 0.5 * measure(o.sgn, 100, true, 300) + 4 : 0) + 0.5 * measure(usd ? '$' : '₸', 100, true, 300) + (usd ? 4 : 16)) * 10) / 1000 + 0.02;
+    const word1 = profit > 0 ? 'заработали' : profit < 0 ? 'потеряли' : 'остались при своих';
+    o.intro = !days ? 'Куплено сегодня, пока это только начало' : term ? cap(term[2]) + ' мои бумаги ' + word1 : 'С' + NB + dateLong(d0) + ' мои бумаги ' + word1;
+    o.headline = days < 7 || diff == null ? (days < 7 ? 'С' + NB + 'покупки не' + NB + 'прошло и' + NB + 'недели, сравнивать рано' : profit > 0 ? 'Портфель вырос' : profit < 0 ? 'Портфель в' + NB + 'минусе' : 'Портфель стоит столько' + NB + 'же') : !diff ? 'Портфель и' + NB + 'депозит дали поровну'
+      : diff > 0 ? (profit < 0 ? 'Портфель потерял на' + NB + abs(diff) + ' меньше депозита' : 'Портфель обогнал депозит на' + NB + abs(diff)) : 'Портфель отстал от' + NB + 'депозита на' + NB + abs(diff);
+    o.rate = !days || S.ret == null ? 'Вложено ' + say(S.cost) + '.' : pct(S.ret, 1) + (term ? NB + term[2].replace(/ /g, NB) : !days ? '' : same ? ' с' + NB + 'дня покупки' : ' на' + NB + 'вложенные деньги') + '.';
+
+    // ---- вклад бумаг: несколько покупок одной бумаги складываем
+    const map = new Map(); used.forEach((r) => { const k = r.p.kind + '|' + r.p.ex + '|' + r.p.code, g = map.get(k) || { id: k, code: r.p.code, kind: r.p.kind, name: recName(r.p), paper: paperOf(r.p), price: 0, pay: 0, profit: 0 }; g.price += r.v + r.red - r.c; g.pay += r.i; g.profit += r.profit; map.set(k, g); });
+    const groups = [...map.values()].sort((a, b) => b.profit - a.profit), m = groups.length; groups.forEach((g) => { g.subj = g.paper ? paperSubject(g.paper) : { t: g.kind === 'b' ? 'Облигации ' + inQuotes(g.name) : g.name, many: g.kind === 'b' }; if (groups.some((q) => q !== g && q.name === g.name)) { g.name += ', ' + g.code; if (g.kind === 'b') g.subj = { ...g.subj, t: g.subj.t + NB + g.code }; } g.subj.t = bare(g.subj.t); });
+    const top = groups[0], plus = groups.filter((g) => R(g.profit) > 0), minus = groups.filter((g) => R(g.profit) < 0).reverse(), rest = plus.slice(1).reduce((a, g) => a + g.profit, 0), verbT = verb(top.subj, 'заработал', 'заработали');
+    o.deck = !days ? 'Приходите через неделю: будет видно, растут ли бумаги быстрее депозита.' : (diff == null ? 'Вложено ' + say(S.cost) + ', с' + NB + 'выплатами вышло ' + say(S.total) + '.' + (FX ? ' Сравнить с' + NB + 'депозитом нельзя: одна из' + NB + 'покупок сделана раньше, чем начинается наша история курса доллара.' : '') : 'Те' + NB + 'же' + NB + 'деньги на' + NB + 'депозите ' + (depProfit < 0 ? 'потеряли' : 'принесли') + NB + 'бы ' + abs(depProfit) + '.') + (m > 1 && plus.length && profit >= 0 ? ' Главный вклад: ' + top.name.replace(/ /g, NB) + ', ' + gain(top.profit) + '.' : m > 1 && minus.length ? ' Больше всего потеряно здесь: ' + minus[0].name.replace(/ /g, NB) + ', ' + gain(minus[0].profit) + '.' : '');
+    o.shareTitle = m === 1 ? 'В' + NB + 'портфеле одна бумага: ' + top.name : !plus.length ? (minus.length ? (minus.length === m ? (m === 2 ? 'Обе бумаги пока в' + NB + 'минусе' : 'Все бумаги пока в' + NB + 'минусе') : 'Ни' + NB + 'одна бумага пока не' + NB + 'в' + NB + 'плюсе') : 'Бумаги стоят столько' + NB + 'же, сколько вы заплатили') : profit < 0 && minus.length ? 'Главный убыток дала бумага ' + minus[0].name : plus.length === 1 ? 'Прибыль дала только одна бумага: ' + top.name : m > 2 && top.profit > rest ? top.subj.t + ' ' + verbT + ' больше всех остальных вместе' : 'Больше всех ' + verbT + ' ' + soft(top.subj.t);
+    o.shareCls = 'h2' + (o.shareTitle.length > 62 ? ' long' : '');
+    const bad = minus[0], badText = bad && (bad.price < 0 && bad.pay > 0 ? 'в' + NB + 'цене ' + gain(bad.price) + ', а' + NB + 'выплаты вернули только' + NB + say(bad.pay) : gain(bad.profit));
+    o.shareLead = m === 1 ? (R(top.profit) > 0 ? 'Она в' + NB + 'плюсе.' : R(top.profit) < 0 ? 'Она в' + NB + 'минусе.' : 'Она стоит столько' + NB + 'же, сколько вы заплатили.') : !minus.length && !plus.length ? 'Цены сдвинутся, и' + NB + 'здесь появится разница.' : !minus.length ? (plus.length === m ? 'В' + NB + 'убытке нет ни' + NB + 'одной бумаги.' : 'В' + NB + 'плюсе ' + numWord(plus.length) + ' из' + NB + numGen(m) + ', убыточных нет.') : (plus.length ? 'В' + NB + 'плюсе ' + (m > 10 ? num(plus.length) : numWord(plus.length)) + ' из' + NB + numGen(m) + '. ' : '') + (minus.length > 1 ? 'Сильнее всего просела бумага ' : 'В' + NB + 'минусе ') + (bad.name.length < 19 ? bad.name.replace(/ /g, NB) : bad.name) + ': ' + badText + '.';
+    let shown = groups; if (m > 9) { const keep = new Set([...groups].sort((a, b) => Math.abs(b.profit) - Math.abs(a.profit)).slice(0, 8)), other = groups.filter((g) => !keep.has(g)), sum = (k) => other.reduce((a, g) => a + g[k], 0); shown = [...groups.filter((g) => keep.has(g)), { name: 'Ещё ' + count(other.length, 'paper'), price: sum('price'), pay: sum('pay'), profit: sum('profit') }]; }
+    o.shareAria = 'Прибыль по бумагам: ' + groups.map((b) => b.name + ' ' + gain(b.profit)).join(', '); o.share = views([[1232], [1000], [760], [560], [350]], (W) => this.share(W, shown, M));
+
+    // ---- цена или выплаты
+    const grow = R(profit - paid), half = profit > 0 ? paid / profit : 0, coupons = used.some((r) => r.i > 0 && r.p.kind === 'b'), divs = used.some((r) => r.i > 0 && r.p.kind === 's'), mix = used.some((r) => r.cur !== cur), kinds = listAnd([divs && 'дивиденды' + NB + '(компания делится прибылью)', coupons && 'купоны' + NB + '(проценты по' + NB + 'облигациям)'].filter(Boolean));
+    const fall = (v) => 'сами бумаги подешевели на' + NB + abs(v) + (mix ? ' с' + NB + 'учётом курса' : ''), hidden = used.some((r) => r.p.kind === 's' && (!HAS_DIV || (r.o && r.o.no_div_source))) ? ' Сведений о' + NB + 'дивидендах по' + NB + 'части бумаг нет, поэтому настоящий результат может быть лучше.' : '';
+    o.payTitle = !paid ? (profit > 0 ? 'Вся прибыль — от' + NB + 'роста цены' : 'Выплат пока не' + NB + 'было') : profit < 0 ? 'Выплаты не' + NB + 'покрыли потерю' : !profit ? 'Выплаты только покрыли потерю в' + NB + 'цене' : grow <= 0 ? 'Всю прибыль дали выплаты' : half >= 0.95 ? 'Почти всю прибыль дали выплаты' : half >= 0.79 ? 'Большую часть прибыли дали выплаты' : half > 0.55 ? 'Больше половины прибыли дали выплаты' : half >= 0.495 ? 'Половину прибыли дали выплаты' : half >= 0.45 ? 'Почти половину прибыли дали выплаты' : 'Выплаты дали меньше половины прибыли';
+    o.payText = (!paid ? (profit > 0 ? 'Выплат за' + NB + 'это время ' + (hidden ? 'не' + NB + 'видно' : 'не' + NB + 'было') + ', весь доход дала цена' + (mix ? ' и' + NB + 'курс доллара' : '') + '.' : profit < 0 ? cap(fall(grow)) + ', а' + NB + 'дивидендов и' + NB + 'купонов ещё не' + NB + 'приходило.' : 'Дивиденды и' + NB + 'купоны появятся здесь, когда вы получите на' + NB + 'них право.')
+      : (profit > 0 ? 'Штрих' + NB + '— выплаты, всего ' + say(paid) + ': ' + kinds + '. ' + (grow > 0 ? 'На' + NB + 'росте цены вышло ' + say(grow) + (mix ? ' с' + NB + 'учётом курса' : '') + '.' : grow < 0 ? cap(fall(grow)) + '.' : 'Цена почти не' + NB + 'изменилась.') : 'Пришло ' + say(paid) + ': ' + kinds + ', а' + NB + fall(grow) + '.') + (diff > 0 && grow < depProfit && days >= 30 ? ' Без выплат портфель проиграл' + NB + 'бы депозиту.' : '')) + hidden;
+    o.sideCls = 'under' + [[0, 1232, ' side5'], [1, 1000, ' side4']].map(([i, W, c]) => (shown.length > 2 && this.roomAside(o.share[i], W, o.payTitle, o.payText) ? c : '')).join('');
+
+    // ---- график по времени
+    const Q = days >= 7 ? pfSeries(cur) : null; o.hasGrowth = !!Q; o.soonChart = Q ? '' : 'График появится, когда с' + NB + 'первой покупки пройдёт хотя' + NB + 'бы неделя.';
+    if (Q) {
+      const q = { ...Q, cur, dec }, up = Q.deposit && Q.total.some((v, i) => v > Q.deposit[i] * 1.002), dn = Q.deposit && Q.total.some((v, i) => v < Q.deposit[i] * 0.998); o.growth = views([[1232, 500], [1000, 480], [760, 450], [560, 430], [350, 400]], (W, H) => { const g = this.growth(q, W, H); return { ...g, cost: g.dash }; });
+      o.aria = 'Портфель с ' + dateLong(d0) + ': вложено ' + say(S.cost) + ', сейчас с выплатами ' + say(S.total) + (S.deposit == null ? '' : ', на депозите было бы ' + say(S.deposit));
+      o.capA = [up && dn ? 'Синий штрих' + NB + '— портфель впереди депозита, серый' + NB + '— позади.' : up ? 'Синий штрих' + NB + '— насколько портфель впереди депозита.' : dn ? 'Серый штрих' + NB + '— насколько портфель позади депозита.' : '', same ? '' : 'Ступеньки пунктира' + NB + '— новые покупки.'].filter(Boolean).join(' ');
+      o.capB = 'Сумма портфеля' + NB + '— цена бумаг на' + NB + 'каждую дату плюс всё, что по' + NB + 'ним уже выплатили.' + (S.deposit == null ? '' : ' Депозит посчитан так, будто те' + NB + 'же деньги положили в' + NB + 'банк в' + NB + 'те' + NB + 'же дни.');
+    }
+    return Object.assign(o, this.future(S, M, R));
+  }
+
+  future(S, M, R) { // ближайшие выплаты: только то, что уже известно
+    const o = {}, isBack = (x) => x.what === 'погашение', soft1 = (x) => x.r.floating && x.what === 'купон', by = new Map(); S.soon.forEach((x) => { const d = by.get(x.date) || { date: x.date, v: 0, back: 0, near: false, list: [] }; if (isBack(x)) d.back += x.val; else d.v += x.val; d.near = d.near || soft1(x); d.list.push(x); by.set(x.date, d); });
+    const all = [...by.values()], days = all.filter((d) => d.v > 0), first = all[0], stock = S.used.some((r) => r.p.kind === 's' && r.o), near = first && first.near ? 'около ' : '', cps = S.soon.some((x) => x.what === 'купон'), dvs = S.soon.some((x) => x.what === 'дивиденды'), back = S.soon.filter(isBack).reduce((a, x) => a + x.val, 0), when = first && dayMonth(first.date), lone = S.soon.length && S.soon.every((x) => x.r === S.soon[0].r) ? S.soon[0].r : null;
+    o.nextTitle = !first ? (S.next.length ? 'В' + NB + 'ближайший год выплат не' + NB + 'ожидается' : 'Дат ближайших выплат пока нет') : first.v > 0 ? 'Следующие деньги придут ' + when + ': ' + near + M.say(first.v + first.back) : when + ' вернут долг по' + NB + 'облигациям: ' + M.say(first.back);
+    o.nextText = [first && first.v > 0 && first.back > 0 && 'Из' + NB + 'них ' + M.say(first.back) + NB + '— возврат долга.', days.length > 1 && 'За' + NB + 'год вперёд уже известно о' + NB + 'выплатах на' + NB + M.say(S.soonIncome) + '.', back > 0 && !(first.back > 0) && 'Кроме того, вернут долг по' + NB + 'облигациям: ' + M.say(back) + '.', cps && (lone && lone.p.kind === 'b' ? 'Это купоны, то есть проценты по' + NB + 'облигациям ' + recName(lone.p) + NB + lone.p.code + (lone.o && lone.o.maturity && !lone.amort && !back ? ', а' + NB + 'сам долг должны вернуть ' + dateLong(lone.o.maturity) + NB + 'года' : '') + '.' : 'Купон' + NB + '—' + NB + 'это проценты по' + NB + 'облигации.'), cps && S.soon.some(soft1) && 'Знак ≈ значит, что купон может измениться.', dvs && (lone ? 'Это дивиденды, часть прибыли, которой делится ' + recName(lone.p) + '.' : 'Дивиденды' + NB + '— часть прибыли, которой делится компания.'),
+      !first && S.next.length ? 'Следующая известная дата' + NB + '— ' + dateLong(S.next[0].date) + '.' : '', stock ? (HAS_DIV ? (dvs ? 'Новые дивиденды' : 'Дивиденды по' + NB + 'акциям') + ' добавятся, когда компании объявят даты.' : 'Сведений о' + NB + 'дивидендах в' + NB + 'этот раз нет.') : !S.next.length ? 'Биржа не' + NB + 'сообщает новых дат по' + NB + 'вашим бумагам.' : ''].filter(Boolean).join(' ');
+    o.next = days.length ? views([[1232], [1000], [760], [560], [350]], (W) => this.next(days, W, M)) : []; o.nextAria = 'Известные выплаты: ' + days.map((d) => dateLong(d.date) + ' ' + M.say(d.v)).join(', ');
+    o.payList = lone && days.length === all.length && days.length === S.soon.length && days.length < 4 && !S.soon.some((x) => x.counted) ? [] : S.soon.map((x, i) => ({ id: i, date: dayMonth(x.date), year: YM(x.date)[0], name: recName(x.r.p), what: (x.what === 'купон' ? 'купон по облигациям ' + x.r.p.code : isBack(x) ? 'возврат долга по облигациям ' + x.r.p.code : 'дивиденды') + (x.counted ? ', уже учтён в прибыли' : ''), sum: (soft1(x) ? '≈' + NB : '') + cash(x.sum, x.r.cur, +x.sum.toFixed(2) % 1 ? 2 : 0) }));
+    return o;
+  }
+
+  // ================= записи
+  twice() { const now = Date.now(); if (now - (this.last || 0) < 500) return true; this.last = now; return false; } // второе нажатие из двойного: строка под мышью уже другая, поэтому не считается
+  old() { return this.state.edit ? pfList().find((x) => x.id === this.state.edit) || null : null; }
+  edit(id) { if (this.last && this.twice()) return; const p = pfList().find((x) => x.id === id); if (!p) return; const o = paperOf(p), f = pfForm(p); if (o) f.paper = fieldText(o); f.date = fmtDate(p.date); if (+p.cost.toFixed(2) === p.cost) f.cost = showSum(p.cost); this.setState({ form: f, own: true, edit: id, err: '', bad: '', said: '', open: false }, () => this.toForm('#p-qty')); }
+  del(id) {
+    if (this.twice()) return; fresh();
+    const i = pfList().findIndex((x) => x.id === id); if (i < 0) return; const name = recName(pfList()[i]), r = safely(() => pfRemove(id)); if (!r) return;
+    this.setState((s) => ({ cut: [...s.cut, { r, name }], said: '', ...(s.edit === id ? { edit: '', form: { ...BLANK }, own: false, err: '', bad: '' } : {}) }), () => { const b = this.$('#undo'); if (b) { if (!pfList().length) scrollTo(0, 0); b.focus({ preventScroll: !!pfList().length && b.getBoundingClientRect().top < innerHeight }); } });
+  }
+  undo() { if (this.twice()) return; fresh(); const c = this.state.cut; safely(() => [...c].reverse().forEach((x) => pfRestore(x.r))); this.setState({ cut: [] }, () => { const h = this.$('#d-' + CSS.escape(c[c.length - 1].r.p.id)) || this.$('#h-buys'); if (h) h.focus(); }); }
+  save() {
+    if (this.state.said && Object.values(this.state.form).every((v) => !v) && Date.now() - (this.last || 0) < 1000) { this.last = Date.now(); return; } // двойное нажатие: запись уже сохранена
+    fresh(); const S = this.state, old = this.old(), first = !pfList().length, f = S.form, err = safely(() => pfPut(f, old));
+    if (err) { const bad = !pfFind(f.paper) && !pfKeeps(f, old) ? 'paper' : !(parseNum(f.qty) > 0) ? 'qty' : !parseDate(f.date) || parseDate(f.date) > ASOF || !(parseNum(f.cost) <= 0 || isNaN(parseNum(f.cost))) ? 'date' : 'cost'; this.setState({ err, bad, said: '', open: false }, () => { const e = this.$('#p-' + bad); if (e) e.focus(); }); return; }
+    const list = pfList(), p = old ? list.find((x) => x.id === old.id) : list[list.length - 1], next = { form: { ...BLANK }, own: false, edit: '', open: false, err: '', bad: '', said: (old ? 'Запись изменена: ' : 'Записано: ') + recName(p) + ', ' + units(p, p.qty) + '.' };
+    this.last = Date.now(); if (first) this.setState(next, () => this.toTop()); else if (old) this.setState(next, () => { const e = this.$('#e-' + CSS.escape(p.id)); if (e) { e.scrollIntoView({ block: 'center' }); e.focus({ preventScroll: true }); } }); else this.hold('#p-save', (done) => this.setState(next, done));
+  }
+  async load() {
+    const text = await pickFile(); if (text == null) return; const list = pfImport(text); let lost = 0; try { lost = JSON.parse(text.replace(/^\uFEFF/, '')).positions.length - list.length; } catch (e) { /* не наш файл */ }
+    if (!list) { this.setState({ ask: null, before: null, keep: 'В этом файле нет сохранённого портфеля. Ваши записи не изменились.' }); return; }
+    const miss = lost > 0 ? ' Ещё ' + count(lost, 'record') + ' в файле прочитать не удалось.' : '';
+    if (pfList().length) this.setState({ ask: list, before: null, keep: 'Сейчас у вас ' + count(pfList().length, 'record') + ', в файле ' + num(list.length) + '. Заменить ваши записи теми, что в файле?' + miss }, () => { const b = this.$('#p-yes'); if (b) b.focus(); });
+    else this.replace(list, miss);
+  }
+  replace(list, miss = '') {
+    fresh(); const before = JSON.parse(JSON.stringify(pfList())); safely(() => pfReplace(single(list)));
+    this.hold('#p-load', (done) => this.setState({ ask: null, before: before.length ? before : null, swapped: false, cut: [], edit: '', form: { ...BLANK }, own: false, err: '', bad: '', said: '', keep: 'Загружено из файла: ' + count(pfList().length, 'record') + '.' + miss }, () => { if (before.length) done(); else { done(); this.toTop(); } }));
+  }
+
+  formVals() {
+    const S = this.state, f = S.form, old = this.old(), H = pfHint(f, old), q = f.paper.trim(), list = S.open && q ? findPapers(q, 6) : [], open = list.length > 0 && !(H.found && list.length === 1), at = Math.min(S.at, list.length - 1), curName = { KZT: 'в' + NB + 'тенге', USD: 'в' + NB + 'долларах', EUR: 'в' + NB + 'евро', RUB: 'в' + NB + 'рублях', CNY: 'в' + NB + 'юанях' };
+    const put = (key) => (e) => { const v = key === 'date' ? dateText(e.target.value) : e.target.value, form = { ...this.state.form, [key]: v }; let own = this.state.own; if (key === 'paper') { const g = pfFind(v), o = this.old(); if (!o || (g && g.o.code !== o.code)) own = false; } if (key === 'cost') own = v !== ''; else if (!own) form.cost = pfHint(form, this.old()).cost; this.setState({ form, own, err: '', bad: '', said: '', ...(key === 'paper' ? { open: true, at: -1 } : {}) }); };
+    const pick = (p) => { const form = { ...this.state.form, paper: fieldText(p) }, o = this.old(), own = !!o && p.o.code === o.code && this.state.own; if (!own) form.cost = pfHint(form, o).cost; this.setState({ form, own, open: false, at: -1, err: '', bad: '' }, () => this.$('#p-qty').focus()); };
+    const qty = parseNum(f.qty), cost = parseNum(f.cost), each = qty > 0 && cost > 0 ? cost / qty : null, off = each && H.price ? Math.max(each / H.price, H.price / each) : 1;
+    const sayEach = S.own && each ? 'У' + NB + 'вас выходит по' + NB + (H.cur ? cash(each, H.cur, each < 1000 && each % 1 ? 2 : 0) : num(each, 2)) + ' за' + NB + 'штуку.' + (off >= 3 ? ' Это в' + NB + num(Math.round(off)) + NB + word(Math.round(off), 'times') + (each > H.price ? ' больше' : ' меньше') + ' цены на' + NB + 'тот день: проверьте количество и' + NB + 'сумму.' : '') + ' ' : !S.own && H.cost ? 'Сумму посчитали по' + NB + 'этой цене, её можно поправить. ' : '';
+    const typed = !!(q || f.qty || f.date || f.cost), hint = !typed ? 'Сумму берите из' + NB + 'отчёта брокера: всё, что вы заплатили, вместе с' + NB + 'комиссией.' : H.found || pfKeeps(f, old) ? H.text.replace('Сумму лучше взять', sayEach + 'Сумму лучше взять') : !q ? 'Начните с' + NB + 'бумаги: название, код или ISIN.' : list.length ? 'Выберите бумагу из' + NB + 'списка выше.' : findPapers(q, 1).length ? 'Уточните, какая именно бумага: начните печатать название.' : 'Такой бумаги нет в' + NB + 'списке. Проверьте название или код.';
+    const ex = findStock('HSBK') || STOCKS.find((s) => s.price != null) || STOCKS[0], sd = monthsAgo(12), sc = ex ? pfHint({ paper: ex.code, qty: '500', date: sd }).cost : '';
+    return {
+      form: f, open, active: open && at >= 0 ? 'p-o' + at : null, opts: open ? list.map((p, i) => ({ key: p.kind + (p.o.exchange || '') + p.o.code, id: 'p-o' + i, on: i === at ? 'true' : 'false', name: bare(paperName(p)), note: paperNote(p), pick: () => pick(p) })) : [],
+      addTitle: old ? 'Изменить запись: ' + recName(old) : pfList().length ? 'Записать ещё одну покупку' : 'Запишите первую покупку', saveName: old ? 'Сохранить' : 'Записать', editing: !!old, cancel: () => this.setState({ edit: '', form: { ...BLANK }, own: false, err: '', bad: '', said: '', open: false }, () => { const e = old && this.$('#e-' + CSS.escape(old.id)); if (e) { e.scrollIntoView({ block: 'center' }); e.focus({ preventScroll: true }); } }),
+      sample: { paper: ex ? bare(stockName(ex)) : '', date: fmtDate(sd), cost: sc ? sc.replace(/,\d+$/, '') : '' }, costLabel: 'Заплатили всего' + (H.cur ? ', ' + (curName[H.cur] || curSym(H.cur)) : ''), bad: { paper: S.bad === 'paper', qty: S.bad === 'qty', date: S.bad === 'date', cost: S.bad === 'cost' }, err: S.err, said: !!S.said && !typed && pfList().length > 0, note: S.said && !typed ? S.said : hint,
+      setPaper: put('paper'), setQty: put('qty'), setDate: put('date'), setCost: put('cost'), shut: () => { if (this.state.open) this.setState({ open: false }); }, save: () => this.save(), toForm: () => this.toForm(), toTop: () => this.toTop(),
+      paperKey: (e) => { const k = e.key; if ((k === 'ArrowDown' || k === 'ArrowUp') && q) { e.preventDefault(); if (!open) this.setState({ open: true, at: 0 }); else this.setState({ at: (at + (k === 'ArrowDown' ? 1 : list.length + (at < 0 ? 1 : 0) - 1)) % list.length }); }
+        else if (k === 'Escape' && open) { e.preventDefault(); this.setState({ open: false }); } else if (k === 'Enter' && !e.isComposing) { if (open && (at >= 0 || !H.found)) { e.preventDefault(); pick(list[Math.max(0, at)]); } else if (H.found && !f.qty) { e.preventDefault(); this.setState({ open: false }, () => this.$('#p-qty').focus()); } } },
+    };
+  }
+
+  keepVals() {
+    const S = this.state, raw = rawText(), bad = unread(raw), kept = spare(), noStore = !pfStored() && !(bad && bad.text), n = bad && bad.list ? bad.list.length : 0;
+    return {
+      noStore, keepTitle: noStore ? 'Браузер не' + NB + 'сохраняет записи' : 'Записи хранятся только в' + NB + 'вашем браузере', keepText: noStore ? 'Сохраняйте копию в' + NB + 'файл: после закрытия страницы записи пропадут, а' + NB + 'из' + NB + 'файла их можно загрузить снова.' : 'Мы их не' + NB + 'видим. При обновлении отчёта они остаются, но' + NB + 'если очистить браузер, пропадут. Поэтому время от' + NB + 'времени сохраняйте копию.',
+      copy: () => { const f = pfExport(); saveFile(f.name, f.text); this.setState({ ask: null, before: null, keep: 'Файл «' + f.name + '» отправлен в загрузки браузера.' }); }, load: () => this.load(), keepNote: S.keep, asking: !!S.ask, yes: () => this.replace(S.ask), no: () => this.setState({ ask: null, keep: 'Ваши записи остались как были.' }, () => this.$('#p-load').focus()),
+      canBack: !!S.before, backName: S.swapped ? 'Отменить возврат' : 'Вернуть прежние записи', backOld: () => { if (this.twice()) return; fresh(); const b = this.state.before, now = JSON.parse(JSON.stringify(pfList())), back = !this.state.swapped; safely(() => pfReplace(b)); this.hold('#p-load', (done) => this.setState({ before: now.length ? now : null, swapped: back, cut: [], edit: '', form: { ...BLANK }, own: false, keep: (back ? 'Прежние записи вернулись: ' : 'Возврат отменён, записей снова: ') + num(b.length) + '.' }, done)); },
+      badText: n ? count(n, 'record') + ' прочитать не' + NB + 'удалось. Мы ' + (n === 1 ? 'её' : 'их') + ' не' + NB + 'стёрли.' : bad || kept ? 'Часть сохранённых раньше данных повреждена, прочитать её не' + NB + 'удалось. Мы ничего не' + NB + 'стёрли.' : '',
+      saveBad: () => saveFile('непрочитанные-записи-' + ASOF + '.json', bad ? (bad.text || JSON.stringify(bad.list, null, 1)) + (kept ? '\n' + kept : '') : kept || ''),
+      cut: S.cut.length > 0, cutText: (S.cut.length > 1 ? 'Удалены записи: ' : 'Удалена запись: ') + S.cut.map((c) => c.name).join(', ') + '.', undo: () => this.undo(),
+    };
+  }
+
+  renderVals() {
+    const S = this.state, cur = FX ? S.cur : 'KZT', v = this.data(cur), list = v.payList || [], more = list.length > 6;
+    return { soonChart: '', ...v, ...this.formVals(), ...this.keepVals(), hasFx: FX, curs: [['KZT', 'в тенге'], ['USD', 'в долларах']].map(([c, name]) => ({ name, on: cur === c, pick: () => this.setState({ cur: c }) })),
+      hasPays: list.length > 0, pays: S.all || !more ? list : list.slice(0, 5), morePays: more ? (S.all ? 'Свернуть список' : 'Показать все выплаты, их ' + num(list.length)) : '', allPays: S.all, togglePays: () => this.setState({ all: !S.all }) };
+  }
+}
+</script>

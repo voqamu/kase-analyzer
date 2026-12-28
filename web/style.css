@@ -1,0 +1,68 @@
+/* Общие стили «Делового журнала». Экран может уточнять их в своём <style>: его правила сильнее этих. */
+:root{color-scheme:light}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#fff;color:#111214;font-family:Commissioner,'Segoe UI',sans-serif;font-size:17px;line-height:1.5;word-spacing:0.07em;font-weight:350;font-variant-numeric:lining-nums tabular-nums}
+a{color:#111214;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#9A9EA6}
+a:hover{color:#1A2BC4;text-decoration-color:#1A2BC4}
+[hidden]{display:none !important}
+.pick:hover{color:#1A2BC4 !important}.pick:disabled{cursor:default !important;color:#646973 !important}
+.btn:hover{background:#1A2BC4 !important}
+:focus-visible{outline:2px solid #1A2BC4;outline-offset:4px}
+/* у поля ввода виден фокус по нижней линии: рамка налезала бы на подпись */
+.field:focus-visible{outline:none;border-bottom:3px solid #1A2BC4}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
+button,input,select,textarea{font-variant-numeric:lining-nums tabular-nums}
+input::placeholder{color:#646973;opacity:1}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+input[type=checkbox]{accent-color:#111214;width:18px;height:18px;margin:0}
+svg text{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;word-spacing:0.12em;font-variant-numeric:lining-nums tabular-nums}
+svg text[font-family^="'Source"]{word-spacing:-0.02em}
+/* элементы, которые нужны нескольким экранам */
+.pick{min-height:48px;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;word-spacing:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:9px}
+.pick[aria-pressed=true]{color:#111214;text-decoration-color:#1A2BC4;text-decoration-thickness:3px}
+.pick[aria-pressed=false]{color:#646973;text-decoration-color:#C9CCD2;text-decoration-thickness:1px}
+.link{min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:500;word-spacing:inherit;cursor:pointer;color:#111214;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#9A9EA6;text-underline-offset:4px}
+.link:hover{color:#1A2BC4;text-decoration-color:#1A2BC4}.link:disabled{color:#646973;cursor:default;text-decoration-color:#DFE1E6}
+.field{box-sizing:border-box;height:48px;padding:0;border:0;border-bottom:1px solid #111214;border-radius:0;background:none;color:#111214;font:inherit;letter-spacing:inherit}
+.btn{min-height:48px;padding:0 28px;border:0;border-radius:0;background:#111214;color:#fff;font:inherit;font-weight:500;cursor:pointer}
+/* рисунок в пяти размерах: виден один */
+.v{display:none}
+@media (min-width:1280px){.v5{display:block}}
+@media (min-width:1000px) and (max-width:1279.98px){.v4{display:block}}
+@media (min-width:760px) and (max-width:999.98px){.v3{display:block}}
+@media (min-width:560px) and (max-width:759.98px){.v2{display:block}}
+@media (max-width:559.98px){.v1{display:block}}
+/* каркас */
+.page{max-width:1232px;margin:0 auto;padding:0 64px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 36px;padding:24px 0 14px}
+.brand{font-family:'Source Serif 4',Georgia,serif;font-size:44px;font-weight:500;letter-spacing:-0.03em;line-height:52px;text-decoration:none}
+.push{margin-left:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:0 26px;font-size:16px}
+.top nav a{line-height:44px;text-decoration:none}
+.top nav a[aria-current]{font-weight:500;text-decoration:underline;text-decoration-color:#1A2BC4;text-decoration-thickness:2px;text-underline-offset:7px}
+.sent{position:relative;z-index:1} /* невидимый верх крупного числа не должен закрывать кнопки фразы */
+.market{display:flex;flex-wrap:wrap;gap:2px 40px;border-top:3px solid #111214;border-bottom:1px solid #C9CCD2;padding:9px 0 10px;font-size:14px;color:#4E525A}
+.market b{font-weight:500;color:#111214}
+#app{min-height:60vh}
+.foot{margin-top:52px;border-top:3px solid #111214;padding:16px 0 32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 24px;font-size:14px;color:#4E525A}
+.foot span:first-child{grid-column:1 / span 7}.foot span:last-child{grid-column:8 / span 5;padding-left:33px}
+@media (max-width:1340px){.page{padding-left:32px;padding-right:32px}}
+@media (min-width:999.98px){.hint{display:none}}
+@media (max-width:1279.98px){
+.sent{font-size:2.3vw !important}.h1{font-size:3.9vw !important}.h2{font-size:5.9vw !important}.h3{font-size:3.5vw !important}
+.name{font-size:21px !important}.tbl table{min-width:932px !important}
+}
+@media (max-width:999.98px){
+.page{padding-left:24px;padding-right:24px}.brand{font-size:30px}.top nav.push{column-gap:22px}
+.sent{font-size:2.6vw !important}.sent>div{column-gap:18px !important}.sent .lab{flex-basis:100%}.h1{font-size:4.2vw !important}.h2{grid-column:1 / span 8 !important;font-size:6vw !important}.lead{grid-column:9 / span 4 !important}
+.two{grid-template-columns:minmax(0,1fr) !important;gap:48px !important}.two>*{grid-column:auto !important;border-left:0 !important;padding-left:0 !important}.h3{font-size:46px !important}
+.two>*+*{border-top:1px solid #111214}
+}
+@media (max-width:759.98px){
+.g,.foot{grid-template-columns:minmax(0,1fr) !important}.g>*,.foot span:first-child,.foot span:last-child{grid-column:auto !important;padding-left:0 !important}.g>*{min-height:0 !important}
+.page{padding-left:20px;padding-right:20px}.brand{font-size:34px}.push{margin-left:0}
+.sent{font-size:22px !important}.h1{font-size:clamp(35px,9.6vw,56px) !important}.h2{font-size:clamp(38px,9.6vw,68px) !important}.h3{font-size:clamp(34px,8.6vw,48px) !important}
+.gap{margin-top:56px !important}
+}
+@media (max-width:389.98px){.page{padding-left:14px;padding-right:14px}}
+@media print{.top nav,.hint{display:none}}

@@ -1,0 +1,642 @@
+<title>Карточка бумаги</title>
+<style>
+.big{font-size:calc(240px * min(1, 2.9 / var(--em)))}
+.sr{position:absolute;left:0;width:1px;height:1px;font-size:1px;line-height:1px;clip-path:inset(50%)}
+.plot{cursor:crosshair}
+.moves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;margin:18px 0 0;padding:0}
+.moves div{margin:0;display:flex;flex-direction:column;justify-content:space-between}.moves dt{font-size:14px;color:#4E525A}.moves dd{margin:2px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:27px;line-height:1.2;letter-spacing:-0.02em}
+.two>*+*{border-top:0 !important}
+.tri>*{padding:20px 32px 0;border-left:1px solid #C9CCD2}.tri>:first-child{padding-left:0;border-left:0}.tri>:last-child{padding-right:0}
+.tri>*{display:grid;grid-template-rows:subgrid;grid-row:span 4;align-content:start}
+.tri>.bare{grid-template-rows:none}.wide2{grid-column:1 / span 2}
+.more{margin-top:14px}.more summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:500;width:fit-content;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#9A9EA6;text-underline-offset:4px;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary:hover{color:#1A2BC4;text-decoration-color:#1A2BC4}
+.num{white-space:nowrap}
+.over{max-width:560px}
+@media (min-width:760px){.over.lay{position:absolute;left:0;top:0;width:52%}}
+.fx td,.fx th{overflow-wrap:break-word}
+@media (max-width:1279.98px){.reg{padding-left:20px !important}.reg table{font-size:15px !important}.big{font-size:calc(18.4vw * min(1, 2.9 / var(--em)))}.num{font-size:48px !important}.tri>*{padding-left:20px;padding-right:20px}.tri>:first-child{padding-left:0}.tri>:last-child{padding-right:0}}
+@media (max-width:999.98px){.reg{padding-left:0 !important}.reg table{font-size:16px !important}.h1{font-size:4vw !important}.two{gap:32px 24px !important}
+.tri>*{padding:20px 0 24px !important;border-left:0 !important}.tri>*{grid-template-rows:none !important;grid-row:auto !important}.tri>*+*{border-top:1px solid #C9CCD2 !important}.wide2{grid-column:auto}
+.moves dd{font-size:23px}}
+@media (max-width:759.98px){
+.co{font-size:34px !important}.big{font-size:calc(30vw * min(1, 2.9 / var(--em)));margin-bottom:20px !important}.h1{font-size:clamp(33px,8.6vw,56px) !important}
+.moves{grid-template-columns:minmax(0,1fr)}.moves div{flex-direction:row;align-items:baseline;border-bottom:1px solid #DFE1E6;padding:7px 0}.moves dt{font-size:16px;color:#111214}.moves dd{margin:0;font-size:21px}#sum{font-size:22px !important}
+.fx{padding-left:0 !important}.fx table,.fx tbody{display:block}.fx thead{display:none}.fx tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;border-bottom:1px solid #DFE1E6;padding:10px 0}.fx tbody th,.fx tbody td{display:block;border:0 !important;padding:0 !important}.fx tbody td:nth-child(2){text-align:right;max-width:58vw}.fx tbody td:last-child{grid-column:1 / -1}
+}
+</style>
+
+<section aria-labelledby="h-main">
+<div style="margin-top:20px;font-size:16px">Назад в раздел <a href="#/stocks" style="display:inline-block;line-height:44px">Акции и фонды</a></div>
+<div class="g" style="margin-top:10px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px;align-items:start">
+<div style="grid-column:1 / span 7;align-self:stretch;display:flex;flex-direction:column">
+<p id="s-name" class="co" style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:42px;font-weight:350;line-height:1.1;letter-spacing:-0.024em;text-wrap:balance">{{ name }}</p>
+<p style="margin:10px 0 0;font-size:16px;color:#4E525A">{{ under }}</p>
+<div class="big" style="--em:{{ em }};margin:auto 0 -7px -0.03em;padding-top:32px;font-family:'Source Serif 4',Georgia,serif;font-weight:300;line-height:0.8;letter-spacing:-0.055em;word-spacing:{{ gap }};white-space:nowrap"><sc-if value="{{ before }}"><span style="font-size:0.5em;vertical-align:0.5em;letter-spacing:0;margin-right:0.05em">{{ before }}</span></sc-if>{{ digits }}<sc-if value="{{ after }}"><span style="font-size:0.5em;vertical-align:0.5em;letter-spacing:0;margin-left:0.16em">{{ after }}</span></sc-if></div>
+</div>
+<div style="grid-column:8 / span 5">
+<h1 id="h-main" class="h1" aria-describedby="s-name" style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:50px;line-height:1.04;letter-spacing:-0.022em;text-wrap:balance">{{ headline }}</h1>
+<p style="margin:16px 0 0;font-size:18px;text-wrap:pretty">{{ deck }} <b style="font-weight:550;color:{{ deckInk }}">{{ deckTotal }}</b> {{ deckDep }}</p>
+<sc-if value="{{ deckNote }}"><p style="margin:10px 0 0;font-size:14px;color:#4E525A;text-wrap:pretty">{{ deckNote }}</p></sc-if>
+<sc-if value="{{ addHref }}"><a href="{{ addHref }}" class="btn" style="display:inline-block;margin-top:22px;color:#fff;padding:0 30px;line-height:48px;text-decoration:none">Записать в портфель</a></sc-if>
+</div>
+</div>
+
+<sc-if value="{{ hasChart }}">
+<div class="g" style="margin-top:52px;border-top:1px solid #111214;padding-top:14px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px 24px;align-items:baseline">
+<div class="sent" role="group" aria-label="За какой срок показать цену" style="grid-column:1 / span 7;font-family:'Source Serif 4',Georgia,serif;font-size:29px;line-height:1.3;letter-spacing:-0.01em">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px"><span>{{ termLead }}</span>
+<sc-for list="{{ terms }}" as="t"><button type="button" class="pick" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.name }}</button></sc-for></div>
+</div>
+<p aria-live="polite" style="grid-column:8 / span 5;margin:0;text-wrap:pretty">{{ termText }} <b style="font-weight:550;color:{{ termInk }}">{{ termTotal }}</b> {{ termDep }}</p>
+</div>
+<figure style="margin:20px 0 0">
+<div class="plot" tabindex="0" role="group" aria-label="График цены. Стрелки влево и вправо показывают цену на каждую дату" onKeyDown="{{ plotKey }}" onBlur="{{ plotOut }}" onMouseLeave="{{ plotOut }}">
+<sc-for list="{{ chart }}" as="a"><svg class="{{ a.cls }}" viewBox="{{ a.box }}" width="100%" role="img" aria-label="{{ aria }}" onMouseMove="{{ a.move }}">
+<path d="{{ a.grid }}" stroke="#DFE1E6" stroke-width="1" fill="none"></path>
+<path d="{{ a.hatch }}" stroke="#98A1EC" stroke-width="1" fill="none"></path>
+<path d="{{ a.start }}" stroke="#111214" stroke-width="1" fill="none"></path>
+<path d="{{ a.stems }}" stroke="#1A2BC4" stroke-width="1" stroke-dasharray="1 3" fill="none"></path>
+<path d="{{ a.lead }}" stroke="#8B9099" stroke-width="0.75" fill="none"></path>
+<path d="{{ a.leadNote }}" stroke="#8B9099" stroke-width="0.75" fill="none"></path>
+<path d="{{ a.gone }}" stroke="#8B9099" stroke-width="1.2" stroke-dasharray="2 4" fill="none"></path>
+<path d="{{ a.total }}" stroke="#1A2BC4" stroke-width="{{ a.wt }}" fill="none" stroke-linejoin="round"></path>
+<path d="{{ a.past }}" stroke="#111214" stroke-width="{{ a.wp }}" fill="none" stroke-linejoin="round"></path>
+<sc-for list="{{ a.dots }}" as="d"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.f }}" stroke="{{ d.s }}" stroke-width="1.5"></circle></sc-for>
+<sc-for list="{{ a.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+<sc-for list="{{ a.notes }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+<sc-if value="{{ a.tip }}">
+<path d="{{ a.tip.rule }}" stroke="#111214" stroke-width="1" fill="none"></path>
+<rect x="{{ a.tip.x }}" y="{{ a.tip.y }}" width="{{ a.tip.w }}" height="{{ a.tip.h }}" fill="#fff"></rect>
+<sc-for list="{{ a.tip.dots }}" as="d"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="5" fill="{{ d.f }}" stroke="#fff" stroke-width="1.5"></circle></sc-for>
+<sc-for list="{{ a.tip.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+</sc-if>
+</svg></sc-for>
+</div>
+<p class="sr" aria-live="polite" style="margin:0">{{ tipText }}</p>
+<figcaption class="g" style="margin-top:14px;border-top:1px solid #C9CCD2;padding-top:12px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 24px;font-size:14px;color:#4E525A">
+<span style="grid-column:1 / span 5;text-wrap:pretty">{{ capLeft }}</span>
+<span style="grid-column:6 / span 7;text-wrap:pretty">{{ capRight }}</span>
+</figcaption>
+</figure>
+</sc-if>
+<sc-if value="{{ moves }}">
+<h2 style="margin:34px 0 0;border-top:1px solid #C9CCD2;padding-top:14px;font:inherit;font-size:14px;color:#4E525A">{{ movesLead }}</h2>
+<dl class="moves" style="margin-top:12px"><sc-for list="{{ moves }}" as="m"><div><dt>{{ m.name }}</dt><dd>{{ m.v }}</dd></div></sc-for></dl>
+</sc-if>
+<div style="margin-top:{{ linkTop }};display:flex;flex-wrap:wrap;gap:0 40px;justify-content:space-between"><a href="{{ kase }}" target="_blank" rel="noopener noreferrer" style="line-height:44px;font-weight:500">Страница на сайте KASE</a><sc-if value="{{ calc }}"><a href="{{ calc }}" style="line-height:44px;font-weight:500">Если бы я вложил: сравнить все бумаги</a></sc-if></div>
+</section>
+
+<sc-if value="{{ why }}">
+<section class="gap" aria-labelledby="h-fc" style="margin-top:52px">
+<div class="two" style="border-top:1px solid #111214;padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px">
+<h2 id="h-fc" class="h3" style="grid-column:1 / span 7;margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-0.026em;text-wrap:balance">{{ why.title }}</h2>
+<div style="grid-column:8 / span 5"><p style="margin:6px 0 0;text-wrap:pretty">{{ why.text }}</p><sc-if value="{{ why.rule }}"><p style="margin:12px 0 0;font-size:14px;color:#4E525A;text-wrap:pretty">{{ why.rule }}</p></sc-if></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ hasFc }}">
+<section class="gap" aria-labelledby="h-fc" style="margin-top:64px">
+<div class="g" style="border-top:1px solid #111214;padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px;align-items:end">
+<h2 id="h-fc" class="h2" style="grid-column:1 / span 9;margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:350;font-size:74px;line-height:0.98;letter-spacing:-0.034em">{{ fcTitle }}</h2>
+<p class="lead" style="grid-column:10 / span 3;margin:0 0 8px;font-size:16px;line-height:1.45">{{ fcLead }}</p>
+</div>
+<div class="g" style="margin-top:34px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 24px;align-items:end">
+<div style="grid-column:1 / span 4">
+<label for="sum" style="display:block;font-size:14px;color:#4E525A">{{ sumLabel }}</label>
+<input id="sum" class="field" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="sum-note" aria-invalid="{{ sumBad }}" value="{{ text }}" onInput="{{ setSum }}" onBlur="{{ tidy }}" onKeyDown="{{ sumKey }}" style="display:block;width:100%;font-family:'Source Serif 4',Georgia,serif;font-size:29px;letter-spacing:-0.01em;color:#1A2BC4">
+</div>
+<div class="sent" role="group" aria-label="Готовые суммы" style="grid-column:5 / span 8;padding-left:9px;font-family:'Source Serif 4',Georgia,serif;font-size:29px;line-height:1.3;letter-spacing:-0.01em">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px"><span>или</span>
+<sc-for list="{{ sums }}" as="t"><button type="button" class="pick" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="white-space:nowrap">{{ t.name }}</button></sc-for></div>
+</div>
+</div>
+<p id="sum-note" aria-live="polite" style="margin:10px 0 0;font-size:14px;color:{{ sumInk }}">{{ sumNote }}</p>
+<figure style="margin:26px 0 0">
+<sc-for list="{{ outcomes }}" as="f"><svg class="{{ f.cls }}" viewBox="{{ f.box }}" width="100%" role="img" aria-label="{{ fcAria }}">
+<path d="{{ f.zero }}" stroke="#111214" stroke-width="1" fill="none"></path>
+<path d="{{ f.depo }}" stroke="#111214" stroke-width="1" stroke-dasharray="2 3" fill="none"></path>
+<path d="{{ f.hatch }}" stroke="#1A2BC4" stroke-width="{{ f.wh }}" fill="none"></path>
+<path d="{{ f.minus }}" stroke="#111214" stroke-width="1.5" fill="none"></path>
+<sc-for list="{{ f.rings }}" as="d"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="none" pointer-events="all" stroke="{{ d.s }}" stroke-width="{{ d.w }}"><title lang="ru">{{ d.t }}</title></circle></sc-for>
+<path d="{{ f.axis }}" stroke="#111214" stroke-width="1" fill="none"></path>
+<path d="{{ f.lead }}" stroke="#8B9099" stroke-width="1" fill="none"></path>
+<sc-for list="{{ f.marks }}" as="d"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="#fff" stroke="{{ d.s }}" stroke-width="2.2"></circle></sc-for>
+<sc-for list="{{ f.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+</svg></sc-for>
+<figcaption style="margin-top:14px;border-top:1px solid #C9CCD2;padding-top:12px;font-size:14px;color:#4E525A;text-wrap:pretty">{{ fcCap }}</figcaption>
+</figure>
+
+<h3 style="margin:52px 0 0;max-width:900px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:28px;line-height:1.12;letter-spacing:-0.018em;text-wrap:balance">{{ originTitle }}</h3>
+<p style="margin:12px 0 0;max-width:760px;text-wrap:pretty">{{ originLead }}</p>
+<div class="two tri" style="margin-top:22px;border-top:1px solid #C9CCD2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 !important">
+<sc-for list="{{ origins }}" as="m"><div>
+<div class="num" style="font-family:'Source Serif 4',Georgia,serif;font-weight:350;font-size:60px;line-height:1;letter-spacing:-0.035em;color:{{ m.ink }}">{{ m.big }}<span style="font-size:0.45em;letter-spacing:-0.01em;margin-left:0.35em">в год</span></div>
+<p style="margin:12px 0 0;text-wrap:pretty">{{ m.text }} <b style="font-weight:550">{{ m.fact }}</b> {{ m.tail }}</p>
+<sc-if value="{{ m.part }}"><div style="margin-top:12px;display:flex;align-items:center;gap:12px;height:34px;font-size:16px"><span style="flex:none">Вес в прогнозе</span><span aria-hidden="true" style="flex:1 1 auto;display:flex;align-items:center;padding-right:11px"><span style="width:{{ m.part }};border-top:1px solid #8B9099"></span><span style="flex:none;box-sizing:border-box;width:11px;height:11px;margin-right:-11px;border-radius:50%;border:2px solid #7C818B;background:#fff"></span></span><span style="flex:0 0 44px;text-align:right">{{ m.part }}</span></div></sc-if>
+</div></sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ bare }}">
+<section class="gap" aria-labelledby="h-co" style="margin-top:64px">
+<div class="two" style="border-top:1px solid #111214;padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px">
+<h2 id="h-co" class="h3" style="grid-column:1 / span 7;margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-0.026em;text-wrap:balance">{{ bare.title }}</h2>
+<p style="grid-column:8 / span 5;margin:6px 0 0;text-wrap:pretty">{{ bare.text }}</p>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ co }}">
+<section class="gap" aria-labelledby="h-co" style="margin-top:64px">
+<div class="two" style="border-top:1px solid #111214;padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px">
+<div style="grid-column:1 / span 5">
+<h2 id="h-co" class="h3" style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-0.026em;text-wrap:balance">{{ co.title }}</h2>
+<p style="margin:18px 0 0;max-width:430px;text-wrap:pretty">{{ co.text }}</p>
+<sc-for list="{{ co.notes }}" as="n"><p style="margin:14px 0 0;max-width:430px;font-size:14px;color:#4E525A;text-wrap:pretty">{{ n }}</p></sc-for>
+</div>
+<div style="grid-column:6 / span 7">
+<figure style="margin:6px 0 0">
+<sc-for list="{{ co.profit }}" as="p"><svg class="{{ p.cls }}" viewBox="{{ p.box }}" width="100%" role="img" aria-label="{{ co.aria }}">
+<path d="{{ p.sheets }}" stroke="#111214" stroke-width="{{ p.sw }}" fill="none"></path>
+<path d="{{ p.now }}" stroke="#1A2BC4" stroke-width="{{ p.sn }}" fill="none"></path>
+<path d="{{ p.prev }}" stroke="#111214" stroke-width="1" stroke-dasharray="2 3" fill="none"></path>
+<path d="{{ p.axis }}" stroke="#111214" stroke-width="1" fill="none"></path>
+<sc-for list="{{ p.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+</svg></sc-for>
+</figure>
+<sc-if value="{{ co.years }}"><details class="more"><summary>Прибыль и капитал по годам</summary>
+<table style="width:100%;border-collapse:separate;border-spacing:0;font-size:16px;text-align:right">
+<thead><tr><th scope="col" style="text-align:left;padding:8px 0;border-bottom:1px solid #111214;font-size:14px;font-weight:400;color:#4E525A">Год</th><th scope="col" style="padding:8px 0;border-bottom:1px solid #111214;font-size:14px;font-weight:400;color:#4E525A">Чистая прибыль</th><th scope="col" style="padding:8px 0;border-bottom:1px solid #111214;font-size:14px;font-weight:400;color:#4E525A">Капитал на&nbsp;конец&nbsp;года</th></tr></thead>
+<tbody><sc-for list="{{ co.years }}" as="y"><tr><th scope="row" style="text-align:left;padding:7px 0;border-bottom:1px solid #DFE1E6;font-weight:350">{{ y.year }}</th><td style="padding:7px 0;border-bottom:1px solid #DFE1E6">{{ y.profit }}</td><td style="padding:7px 0;border-bottom:1px solid #DFE1E6">{{ y.equity }}</td></tr></sc-for></tbody></table>
+</details></sc-if>
+</div>
+</div>
+
+<sc-if value="{{ co.measures }}">
+<h3 style="margin:52px 0 0;max-width:900px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:28px;line-height:1.12;letter-spacing:-0.018em;text-wrap:balance">{{ co.compare }}</h3>
+<sc-if value="{{ co.per100 }}"><p style="margin:12px 0 0;max-width:760px;text-wrap:pretty">{{ co.per100 }}</p></sc-if>
+<div class="two tri" style="margin-top:22px;border-top:1px solid #C9CCD2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 !important">
+<sc-for list="{{ co.measures }}" as="m"><div class="{{ m.cls }}">
+<div class="num" style="font-family:'Source Serif 4',Georgia,serif;font-weight:350;font-size:60px;line-height:1;letter-spacing:-0.035em">{{ m.big }}<span style="font-size:0.45em;letter-spacing:-0.01em;margin-left:0.35em">{{ m.unit }}</span></div>
+<p style="margin:12px 0 0;text-wrap:pretty">{{ m.text }}</p>
+<sc-if value="{{ m.rows.length }}"><div role="list" aria-label="{{ m.small }}" style="margin-top:16px;font-size:16px">
+<sc-for list="{{ m.rows }}" as="r"><div role="listitem" style="display:flex;align-items:center;gap:12px;min-height:34px;font-weight:{{ r.w }};color:{{ r.c }}"><span style="flex:0 0 142px;line-height:1.15">{{ r.name }}</span><span aria-hidden="true" style="flex:1 1 auto;display:flex;align-items:center;padding-right:11px"><span style="width:{{ r.len }};border-top:{{ r.t }}"></span><span style="flex:none;box-sizing:border-box;width:11px;height:11px;margin-right:-11px;border-radius:50%;border:2px solid {{ r.d }};background:{{ r.fill }}"></span></span><span style="flex:0 0 44px;text-align:right">{{ r.v }}</span></div></sc-for>
+</div></sc-if>
+<p style="margin:10px 0 0;font-size:14px;color:#4E525A;text-wrap:pretty">{{ m.small }}</p>
+</div></sc-for>
+</div>
+<p style="margin:18px 0 0;font-size:14px;color:#4E525A">{{ co.beside }}</p>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ dv }}">
+<section class="gap" aria-labelledby="h-d" style="margin-top:64px">
+<div class="two" style="border-top:1px solid #111214;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px">
+<div style="grid-column:1 / span 8;padding-top:22px">
+<h2 id="h-d" class="h3" style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-0.026em;text-wrap:balance">{{ dv.title }}</h2>
+<figure style="margin:28px 0 0;position:relative">
+<figcaption class="{{ dv.cls }}" style="text-wrap:pretty">{{ dv.text }}</figcaption>
+<sc-for list="{{ dv.bars }}" as="p"><svg class="{{ p.cls }}" viewBox="{{ p.box }}" width="100%" role="img" aria-label="{{ dv.aria }}">
+<path d="{{ p.old }}" stroke="#8B9099" stroke-width="1" fill="none"></path>
+<path d="{{ p.now }}" stroke="#1A2BC4" stroke-width="1.2" fill="none"></path>
+<path d="{{ p.axis }}" stroke="#111214" stroke-width="1" fill="none"></path>
+<path d="{{ p.sum }}" stroke="#1A2BC4" stroke-width="1.5" fill="none"></path>
+<sc-for list="{{ p.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+</svg></sc-for>
+</figure>
+</div>
+<div class="reg" style="grid-column:9 / span 4;border-left:1px solid #C9CCD2;padding:22px 0 0 32px">
+<table style="width:100%;border-collapse:separate;border-spacing:0;font-size:16px;text-align:right">
+<thead><tr>
+<th scope="col" style="text-align:left;vertical-align:bottom;padding:0 0 12px;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">Владельцам на&nbsp;дату</th>
+<th scope="col" style="vertical-align:bottom;padding:0 0 12px 8px;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">По итогам</th>
+<th scope="col" style="vertical-align:bottom;padding:0 0 12px 8px;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">{{ dv.per }}</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{ pays }}" as="r"><tr>
+<th scope="row" style="text-align:left;padding:7px 0;border-bottom:1px solid #DFE1E6;font-weight:350;line-height:1.35">{{ r.date }}<sc-if value="{{ r.state }}"><span style="display:block;font-size:14px;color:#4E525A">{{ r.state }}</span></sc-if></th>
+<td style="padding:7px 0 7px 8px;border-bottom:1px solid #DFE1E6;color:#4E525A;vertical-align:top;line-height:1.35">{{ r.period }}</td>
+<td style="padding:7px 0 7px 8px;border-bottom:1px solid #DFE1E6;white-space:nowrap;vertical-align:top;line-height:1.35">{{ r.sum }}</td>
+</tr></sc-for>
+</tbody></table>
+<sc-if value="{{ payMore }}"><button type="button" class="link" aria-expanded="{{ payAll }}" onClick="{{ payFlip }}">{{ payMore }}</button></sc-if>
+<p style="margin:12px 0 0;font-size:14px;color:#4E525A;text-wrap:pretty">{{ payFoot }}</p>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-for list="{{ tables }}" as="q"><section class="gap" aria-labelledby="{{ q.id }}" style="margin-top:64px">
+<div class="two" style="border-top:1px solid #111214;padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px">
+<div style="grid-column:1 / span 4"><h2 id="{{ q.id }}" class="h3" style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-0.026em;text-wrap:balance">{{ q.title }}</h2><p style="margin:18px 0 0;max-width:350px;text-wrap:pretty">{{ q.text }}</p>
+<sc-if value="{{ q.notes }}"><ul style="margin:14px 0 0;padding:0;list-style:none;max-width:350px;font-size:14px;color:#4E525A"><sc-for list="{{ q.notes }}" as="n"><li style="padding:6px 0;text-wrap:pretty">{{ n }}</li></sc-for></ul></sc-if>
+</div>
+<div class="fx" style="grid-column:5 / span 8;padding-left:9px">
+<table role="table" aria-label="{{ q.title }}" style="width:100%;border-collapse:separate;border-spacing:0;text-align:left">
+<thead><tr role="row">
+<th scope="col" style="width:35%;vertical-align:bottom;padding:0 16px 12px 0;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">Показатель</th>
+<th scope="col" style="width:25%;vertical-align:bottom;padding:0 16px 12px 0;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">Значение</th>
+<th scope="col" style="width:40%;vertical-align:bottom;padding:0 0 12px;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">Что это значит</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{ q.rows }}" as="r"><tr role="row">
+<th role="rowheader" scope="row" style="vertical-align:baseline;padding:10px 16px 10px 0;border-bottom:1px solid #DFE1E6;font-weight:350">{{ r.name }}</th>
+<td role="cell" style="vertical-align:baseline;padding:10px 16px 10px 0;border-bottom:1px solid #DFE1E6;font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.2;letter-spacing:-0.01em">{{ r.value }}</td>
+<td role="cell" style="vertical-align:baseline;padding:10px 0;border-bottom:1px solid #DFE1E6;font-size:14px;line-height:1.45;color:#4E525A;text-wrap:pretty">{{ r.text }}</td>
+</tr></sc-for>
+</tbody></table>
+</div>
+</div>
+</section></sc-for>
+
+<script>
+const PEN = 0.005, HAS_DIV = STOCKS.some((s) => (s.dividends || []).length > 0), SIMS = (DATA.settings || {}).simulations || 10000, MIN_DAYS = (DATA.settings || {}).min_trade_days || 20, PREMIUM = (DATA.settings || {}).equity_premium || 0;
+const TERM = { 12: ['год', 'за' + NB + 'год', 'Год назад'], 36: ['3 года', 'за' + NB + 'три' + NB + 'года', 'Три года назад'], 60: ['5 лет', 'за' + NB + 'пять' + NB + 'лет', 'Пять лет назад'], 0: ['всё время', 'за' + NB + 'всё' + NB + 'время', 'В' + NB + 'начале'] };
+const bankLike = (s) => !isFund(s) && (/банк|bank(?!ing)/i.test((s.full_name || '') + ' ' + stockName(s)) || s.org_code === 'KSPI') && !/биржа/i.test(s.full_name || '');
+const kindOf = (s) => (isFund(s) ? { one: 'Один пай', nom: 'пай', acc: 'пай', forms: ['пай', 'пая', 'паёв'], per: 'на пай', this: 'этого пая', m: true } : isReceipt(s) ? { one: 'Одна расписка', nom: 'расписка', acc: 'расписку', forms: ['расписка', 'расписки', 'расписок'], per: 'на расписку', this: 'этой расписки' } : { one: 'Одна акция', nom: 'акция', acc: 'акцию', forms: WORDS.share, per: 'на акцию', this: 'этой акции' });
+const quotes = (t) => { const r = String(t || '').trim().replace(/(^|[\s(«])"/g, '$1«').replace(/"/g, '»'), k = (r.match(/«/g) || []).length - (r.match(/»/g) || []).length; return r + '»'.repeat(Math.max(0, k)); };
+const upTo = (v) => (v < 1.05 ? 'вдвое' : 'в' + NB + num(1 + v, 1).replace(/,0$/, '') + NB + (/,0$/.test(num(1 + v, 1)) ? word(Math.round(1 + v), 'times') : 'раза')); // рост на 130% → «в 2,3 раза»
+const one = (v) => pct(v, Math.abs(v) < 0.995 ? 1 : 0).replace(/,0%$/, '%'); // +5,2%, но +21% и +140%
+const grow = (v) => (v >= 9.5 ? 'рост в' + NB + num(1 + v) + NB + word(Math.round(1 + v), 'times') : one(v)); // +140%, но «рост в 189 раз»
+const perNow = (s, d) => (d.ex ? d.per_share / pfUnits(s, d.ex, ASOF) : d.per_share); // выплата до сплита в пересчёте на сегодняшнюю акцию
+const agoText = (d) => { const n = daysBetween(d, ASOF); return n < 60 ? count(n, 'day') : n < 700 ? count(Math.round(n / 30.44), 'month') : count(Math.floor(n / 365.25 + 0.05), 'year'); };
+const rare = (v) => (v < 0.005 ? 'меньше' + NB + '1' : v >= 0.995 ? 'больше' + NB + '99' : String(of100(v))); // «0 из 100» и «100 из 100» читались бы как обещание
+const lived = (s) => { // что на деле получил владелец за те же недели, по которым посчитано среднее s.hist_return, и на той же основе (с дивидендами, если биржа их публикует)
+  const C = s.chart, w0 = C && C.t[C.t.length - 1 - s.weeks]; if (!w0) return null; const D = s.daily && s.daily.t[0], F = D && D < C.t[0] ? D : C.t[0], m = monthsAgo(12 * ((DATA.settings || {}).lookback_years || 3)), near = (d) => Math.abs(daysBetween(d, w0)) < 15;
+  const d0 = m >= F && near(m) ? m : near(F) ? F : w0, r = calcPaper(asPaper(s), d0, 1, s.currency); if (!r || r.skip) return null; // тот же день, что у кнопок «3 года» и «всё время» над графиком
+  const years = daysBetween(d0, ASOF) / 365.25, year = years < 1.3 ? null : Math.pow(1 + r.ret, 1 / years) - 1, dec = (v) => num(v * 100, v < 0.995 ? 1 : 0).replace(/,0$/, '') + '%', a = Math.abs(r.ret), up = r.ret > 0, zero = a < 0.0005;
+  const got = zero ? 'остался при' + NB + 'своих' : a >= 9.5 ? 'увеличил деньги в' + NB + num(1 + a) + NB + word(Math.round(1 + a), 'times') : (up ? 'получил' + NB + '+' : 'потерял' + NB) + dec(a), each = year == null || zero || a >= 9.5 ? '' : Math.abs(year) < 0.005 ? ', это меньше 1% в' + NB + 'год' : ', это около ' + (up ? '+' : '') + num(Math.abs(year) * 100) + '% в' + NB + 'год';
+  const usd$ = s.currency === 'USD' ? ' в' + NB + 'долларах' : '', none = s.no_div_source || !STOCKS.some((x) => (x.dividends || []).length > 0), paid = r.dps > 0 || s.div_yield > 0, gap = s.hist_return - (year == null ? r.ret : year);
+  return { years, fact: got + ' за' + NB + 'всё это время' + each, base: none ? 'Оба числа' + (usd$ ? usd$ + ' и' : '') + ' без' + NB + 'выплат: ' + (s.no_div_source ? 'биржа их не' + NB + 'публикует.' : 'сведений о' + NB + 'них в' + NB + 'этот раз нет.') : paid ? (usd$ ? 'Оба числа' + usd$ + '. ' : '') + (s.div_yield > 0 ? 'Дивиденды учтены: в' + NB + 'расчёте' + NB + '— за' + NB + 'последние 12' + NB + 'месяцев, у' + NB + 'владельца' + NB + '— за' + NB + 'весь срок.' : 'Владельцу посчитаны и' + NB + 'дивиденды, а' + NB + 'в' + NB + 'расчёте их нет: за' + NB + 'последние 12' + NB + 'месяцев не' + NB + 'платили.') : (usd$ ? 'Оба числа' + usd$ + '. ' : '') + 'Дивидендов за' + NB + 'это время не' + NB + 'было.',
+    high: gap >= 0.015 && s.vol * s.vol / 2 >= gap / 2 }; };
+const lossWord = (v) => (v < 0 ? 'потерял' : 'заработал');
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.s = findStock(props.code); const amt = this.s.currency === 'USD' ? 1000 : 100000; this.state = { term: -1, amt, text: showSum(amt), pays: false }; }
+  title() { return stockTitle(this.s); }
+  once(key, make) { const m = this.memo || (this.memo = {}); return key in m ? m[key] : (m[key] = make()); } // посчитанное один раз
+
+  // ================= цена за срок
+  first() { const s = this.s, c = s.chart.t[0], d = s.daily && s.daily.t[0]; return d && d <= c ? d : c; } // день, с которого есть цены
+  span(k) { return this.once('span' + k, () => { // k — месяцев, 0 — вся история
+    const s = this.s, C = s.chart; if (!C || s.price == null) return null; const F = this.first(), d0 = k ? monthsAgo(k) : F; if (d0 >= ASOF || (k && F > d0)) return null;
+    const R = calcPaper(asPaper(s), d0, 1, s.currency); if (!R || R.skip) return null;
+    const D = s.daily, days = daysBetween(d0, ASOF), daily = days < 200 && D && D.t.length && d0 >= D.t[0], A = daily ? D : C, gone = (s.days_since_trade || 0) > 30, end = gone ? s.last_trade : ASOF, pts = [[ms(d0), R.p0]];
+    let deals = 0; A.t.forEach((t, i) => { if (t > d0 && (daily || C.k[i] > 0)) deals++; if (t > d0 && t < end) pts.push([ms(t), A.c[i]]); }); if (deals < 3 || end <= d0) return null; pts.push([ms(end), s.price]);
+    const pays = (s.dividends || []).filter((x) => x.ex && x.ex > d0 && x.ex <= ASOF).map((x) => ({ t: ms(x.ex), v: perNow(s, x) })), dps = pays.reduce((a, x) => a + x.v, 0), old = TONIA_OK && d0 < BENCH.tonia.t[0], B = old ? null : calcBench(d0, 1, s.currency).tonia;
+    let sum = 0, j = 0; const total = pts.map(([t, v]) => { while (j < pays.length && pays[j].t <= t) sum += pays[j++].v; return [t, v + sum]; });
+    return { k, d0, days, pts, total, pays, dps, p0: R.p0, gap: R.gap, bought: R.d0trade, price: R.priceRet, ret: (s.price + dps) / R.p0 - 1, dep: B, daily, gone, wild: R.suspicious, t0: ms(d0), t1: ms(ASOF) };
+  }); }
+  spans() { return this.once('spans', () => { const a = [12, 36, 60].map((k) => this.span(k)).filter(Boolean), all = this.span(0); if (all && (!a.length || all.days > a[a.length - 1].days + 40)) a.push(all); return a; }); }
+  resumed() { return (this.s.notes || []).some((n) => /^торги возобновились/.test(n)); }
+  p$(v) { return price(v, this.s.currency); }
+
+  months(d0, days, W, small, tiny) { // отметки по времени: [{d, t}] — как на главной
+    const out = [], long = days > 730;
+    if (days <= 45) { const step = Math.max(7, Math.ceil(days / (tiny ? 3 : 5) / 7) * 7); for (let k = days % step || step; k < days; k += step) out.push({ d: addDays(d0, k), t: dayMonth(addDays(d0, k)) }); return out; }
+    const span = days / 30.44, max = tiny ? 3 : W < 800 ? (long && W >= 600 ? 6 : long ? 3 : 4) : 6, step = [1, 2, 3, 4, 6, 12, 24, 36, 60, 120].find((q) => span / q <= max + 0.1) || 240;
+    let [y, m] = YM(d0); m++; for (let i = 0; i < 500; i++, m++) { const d = iso(Date.UTC(y, m, 1)); if (d > ASOF) break; const [yy, mm] = YM(d), k = yy * 12 + mm; if (k % step) continue; out.push({ d, t: long ? (mm ? NOM[mm] : String(yy)) : small ? NOM[mm] : mm && out.length ? NOM[mm] : NOM[mm] + ' ' + yy }); }
+    return out;
+  }
+
+  priceChart(S, W, H) {
+    let best = null; const long = S.pts.length > 420;
+    for (const top of long ? [14, 54] : [14, 34, 54, 74]) for (const bot of long ? [14, 54, 94] : [14, 34, 54, 74, 94]) { const r = this.lay(S, W, H, top, bot); if (!best || r.cost < best.cost) best = r; }
+    return best;
+  }
+
+  lay(S, W, H, top, bot) {
+    const s = this.s, P = S.pts, n = P.length, small = W < 600, tiny = W < 500, div = S.pays.length > 0, big = small ? 19 : 25, usd$ = s.currency === 'USD', D = S.dep == null ? null : S.p0 * S.dep;
+    const own = P[n - 1][1], E = [{ v: own, n: (s.days_since_trade || 0) > 7 ? 'последняя цена' : small ? 'цена' : 'цена сегодня', c: INK }]; if (div) E.push({ v: own + S.dps, n: small ? 'с дивидендами' : 'вместе с дивидендами', c: U }); if (D != null) E.push({ v: D, n: small ? (usd$ ? 'депозит в тенге' : 'на депозите') : usd$ ? 'на депозите в тенге' : 'было бы на депозите', c: MUT });
+    const endW = Math.max(...E.map((e) => Math.max(measure(this.p$(e.v), big, true, e.c === U ? 600 : 400), measure(e.n, 14, false, e.c === U ? 500 : 400))));
+    const all = [...P, ...S.total].map((q) => q[1]); if (D != null) all.push(D); let mn = Math.min(...all), mx = Math.max(...all); if (mx - mn < own * 0.004) { mn -= own * 0.05; mx += own * 0.05; }
+    const step = niceStep(mx - mn, small ? 4 : 5), dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)), tag = (v) => (v >= 1e5 ? cashShort(v, s.currency) : inCur(num(v, dec), s.currency)), ticks = niceTicks(mn, mx, small ? 4 : 5).filter((v) => v >= 0);
+    const X0 = Math.max(small ? 46 : 62, ...ticks.map((v) => measure(tag(v)) + 8), measure(this.p$(S.p0), 14, false, 500) + 8), X1 = W - endW - 18, t0 = S.t0, t1 = S.t1, x = (t) => X0 + (X1 - X0) * (t - t0) / (t1 - t0);
+    const at = (a, t) => { let lo = 0, hi = a.length - 1; if (t >= a[hi][0]) return a[hi][1]; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (a[m][0] <= t) lo = m; else hi = m; } return a[lo][1] + (a[hi][1] - a[lo][1]) * (t - a[lo][0]) / (a[hi][0] - a[lo][0] || 1); };
+    const tot = S.total, texts = [], dots = [], notes = []; let grid = '', lead = '', stems = '', hatch = '', leadNote = '', cost = (top - 14) * 0.6 + (bot - 14) * 0.9;
+    // строка дивидендов над осью: подписи расходятся по рядам, чтобы не слипаться; если рядов много, остаются только кружки
+    const show = (v) => num(v, v >= 1000 || v % 1 === 0 ? 0 : 2), ends = [], rows = S.pays.map((d) => { const w = measure(show(d.v), 14, false, 500), l = x(d.t) - w / 2; let r = 0; while (ends[r] !== undefined && ends[r] > l - 7) r++; ends[r] = l + w; return r; }), lanes = ends.length <= (small ? 2 : 3) ? ends.length : 0;
+    const lane = lanes ? 20 + lanes * 18 : 8, Y1 = H - 34, YB = Y1 - lane - bot, Y0 = top, y = (v) => YB - (YB - Y0) * (v - mn) / (mx - mn);
+    ticks.forEach((v) => { if (Math.abs(y(v) - y(S.p0)) < 21) return; grid += seg(0, y(v), X1, y(v)); texts.push(T(0, y(v) - 6, tag(v), { c: MUT })); });
+    texts.push(T(0, y(S.p0) - 6, this.p$(S.p0), { w: 500 })); grid += seg(0, Y1, X1, Y1);
+    let free = 0; const nowW = measure('сегодня', 14, false, 500) + 10; this.months(S.d0, S.days, W, small, tiny).forEach((m) => { const px = x(ms(m.d)); if (px > X1 - 12) return; grid += seg(px, Y1, px, Y1 + 6); const w = measure(m.t); if (px >= free && px + w < X1 - nowW) { texts.push(T(px, Y1 + 24, m.t, { c: MUT })); free = px + w + 8; } });
+    texts.push(T(X1, Y1 + 24, 'сегодня', { a: 'end', w: 500 }));
+    S.pays.forEach((d, i) => { dots.push({ x: f1(x(d.t)), y: f1(y(at(P, d.t))), r: tiny || !lanes ? 3 : 4, f: '#fff', s: U }); if (lanes) texts.push(T(x(d.t), Y1 - 10 - (lanes - 1 - rows[i]) * 18, show(d.v), { a: 'middle', c: U, w: 500 })); });
+    if (lanes) { const l = Math.min(...S.pays.map((d, i) => (rows[i] === lanes - 1 ? x(d.t) - measure(show(d.v), 14, false, 500) / 2 : 1e4))), t = [small ? 'дивиденды' : 'дивиденды, ' + curSym(s.currency) + ' на' + NB + 'акцию', 'дивиденды'].find((q) => measure(q) + 8 < l); if (t) texts.push(T(0, Y1 - 10, t, { c: U })); }
+    // концы линий
+    E.forEach((e) => { e.y = y(e.v); }); spread(E, small ? 44 : 48, 16, Y1 - 22);
+    E.forEach((e) => {
+      const grey = e.c === MUT; dots.push({ x: f1(X1), y: f1(e.y), r: grey ? 3 : 5, f: grey ? '#8B9099' : e.c, s: '#fff' }); if (Math.abs(e.ly - e.y) > 3) lead += seg(X1 + 7, e.y, X1 + 13, e.ly);
+      texts.push(T(X1 + 16, e.ly + big * 0.32, this.p$(e.v), { s: big, serif: true, c: e.c, w: e.c === U ? 600 : 400 }), T(X1 + 16, e.ly + big * 0.32 + 18, e.n, { c: e.c, w: e.c === U ? 500 : 400 }));
+    });
+    // выноски: наибольшее падение и максимум
+    const boxes = [], lh = small ? 18 : 19, cs = small ? 14 : 14.5, sb = y(S.p0);
+    const call = (i, lines, pref, miss) => {
+      const px = x(P[i][0]), py = y(P[i][1]), w = Math.max(...lines.map((r, k) => measure(r, cs, false, k ? 400 : 500))) + 12, h = lines.length * lh; let b = null;
+      for (const dir of [-1, 1]) for (const side of [1, -1]) for (let d = 12; d + h < 190; d += 4) {
+        const tp = dir < 0 ? py - d - h : py + d, l = side > 0 ? px : px - w; if (tp < 1 || tp + h > Y1 - lane - 2 || l < X0 - 4 || l + w > X1 - 2) continue;
+        let bad = boxes.some((q) => l < q[2] + 8 && l + w > q[0] - 8 && tp < q[3] + 8 && tp + h > q[1] - 8);
+        for (let q = l; q <= l + w && !bad; q += 4) { const t = t0 + (t1 - t0) * (q - X0) / (X1 - X0), a = y(at(P, t)), c = div ? y(at(tot, t)) : a; if ((tp - 7 < a && tp + h + 7 > a) || (tp - 7 < c && tp + h + 7 > c)) bad = true; }
+        if (bad) continue; const cross = dir > 0 && lanes ? S.pays.filter((q) => x(q.t) > l - 6 && x(q.t) < l + w + 6).length : 0;
+        const blue = div && dir < 0 && tp < y(at(tot, P[i][0])) && y(at(tot, P[i][0])) < py - 2 ? 180 : 0, c = d + blue + (tp - 4 < sb && tp + h + 4 > sb ? 220 : 0) + (dir === pref ? 0 : 40) + cross * 45 + (side > 0 ? 0 : 3); if (!b || c < b.c) b = { c, dir, side, tp, l };
+      }
+      if (!b) { cost += miss; return; }
+      cost += b.c; boxes.push([b.l, b.tp, b.l + w, b.tp + h]); leadNote += b.dir < 0 ? seg(px, py - 5, px, b.tp + 2) : seg(px, py + 5, px, b.tp + h - 2); dots.push({ x: f1(px), y: f1(py), r: small ? 3.5 : 4.5, f: '#fff', s: INK });
+      lines.forEach((r, k) => notes.push(T(b.side > 0 ? px + 8 : px - 8, b.tp + lh * (k + 1) - 5, r, { s: cs, a: b.side > 0 ? 'start' : 'end', w: k ? 400 : 500 })));
+    };
+    const Q = this.fall(P), yr = (d) => S.days > 400 ? NB + YM(d)[0] : '', A = iso(P[Q.from][0]), B = iso(P[Q.to][0]), a = YM(A), b = YM(B), dd = Math.round(Q.drop * 100), low = this.p$(P[Q.to][1]), brief = S.days < 100;
+    const when = brief ? (A === B ? dayMonth(A) : 'С' + NB + dayMonth(A) + ' по' + NB + dayMonth(B)) : a[0] === b[0] && a[1] === b[1] ? cap(monthIn(A, S.days > 400)) : 'С' + NB + OF[a[1]] + (a[0] !== b[0] ? yr(A) : '') + ' по' + NB + NOM[b[1]] + yr(B);
+    if (dd >= 3) call(Q.to, small ? ['Падение ' + dd + '%', 'до ' + low] : [when, 'цена упала на ' + dd + '%,', 'до ' + low], 1, 460);
+    const m = Q.top, M = iso(P[m][0]); if (m && m < n - 1 && P[m][1] > own * 1.01 && P[m][1] > S.p0 * 1.01) call(m, small ? ['Максимум', this.p$(P[m][1])] : ['Максимум ' + this.p$(P[m][1]), brief ? dayMonth(M) : monthIn(M, S.days > 400)], -1, 400);
+    const cut = (px, p, q) => { const o = boxes.find((v) => px > v[0] - 3 && px < v[2] + 1 && v[1] < q && v[3] > p); return o ? (o[1] - 3 > p ? seg(px, p, px, o[1] - 3) : '') + (q > o[3] + 3 ? seg(px, o[3] + 3, px, q) : '') : seg(px, p, px, q); };
+    if (lanes) S.pays.forEach((d, i) => { stems += cut(x(d.t), y(at(P, d.t)) + 5, Y1 - 25 - (lanes - 1 - rows[i]) * 18); });
+    if (div) for (let px = X0 + 3; px < X1; px += small ? 5 : 6) { const t = t0 + (t1 - t0) * (px - X0) / (X1 - X0), p = y(at(P, t)), q = y(at(tot, t)); if (p - q > 1.5) hatch += cut(px, q, p); }
+    const k = div ? Math.max(1, P.findIndex((p) => p[0] >= S.pays[0].t)) : 0, xe = x(P[n - 1][0]);
+    return { cost, box: '0 0 ' + W + ' ' + H, W, X0, X1, Y1, x, y, grid, hatch: hatch || 'M0 0', lead: lead || 'M0 0', leadNote: leadNote || 'M0 0', notes, stems: stems || 'M0 0', start: seg(0, sb, X1, sb), total: div ? line(tot.slice(k - 1).map((p) => [x(p[0]), y(p[1])])) : 'M0 0', past: line(P.map((p) => [x(p[0]), y(p[1])])), gone: S.gone ? seg(xe, y(own), X1, y(own)) : 'M0 0', wp: small ? 1.6 : P.length > 420 ? 1.5 : 2, wt: small ? 2 : 2.6, texts, dots };
+  }
+
+  fall(P) { let top = 0, pk = 0, drop = 0, from = 0, to = 0; P.forEach((p, i) => { if (p[1] > P[top][1]) top = i; if (p[1] > P[pk][1]) pk = i; const r = 1 - p[1] / P[pk][1]; if (r > drop) { drop = r; from = pk; to = i; } }); return { top, drop, from, to }; } // самое глубокое падение от вершины
+
+  tipAt(S, i) { // что написать под курсором
+    const [t, v] = S.pts[i], d = iso(t), last = i === S.pts.length - 1, a = [[(last && !S.gone ? 'Сегодня' : i === 0 || S.daily || (last && S.gone) ? dateLong(d) : 'Неделя до ' + dateLong(d)), 400, MUT], [this.p$(v), 600, INK]]; if (S.total[i][1] > v) a.push(['с дивидендами ' + this.p$(S.total[i][1]), 500, U]); return a;
+  }
+  tip(a, S, i) {
+    const L = this.tipAt(S, i), px = a.x(S.pts[i][0]), w = Math.max(...L.map((l) => measure(l[0], 14.5, false, l[1]))) + 18, h = L.length * 20 + 10, right = px + 8 + w < a.W, x0 = right ? px + 8 : Math.max(0, px - 8 - w), ys = S.pts.map((p, k) => [a.x(p[0]), Math.min(a.y(p[1]), a.y(S.total[k][1])), a.y(p[1])]).filter((p) => p[0] > x0 - 4 && p[0] < x0 + w + 4);
+    const topY = Math.min(...ys.map((p) => p[1]), 999), lowY = Math.max(...ys.map((p) => p[2]), 0), y0 = topY > h + 6 ? Math.max(1, topY - h - 26) : lowY + h + 10 < a.Y1 ? lowY + 8 : 1, dots = [{ x: f1(px), y: f1(a.y(S.pts[i][1])), f: INK }]; if (L.length > 2) dots.push({ x: f1(px), y: f1(a.y(S.total[i][1])), f: U });
+    return { rule: seg(px, 0, px, a.Y1), x: f1(x0), y: f1(y0), w: f1(w), h, dots, texts: L.map((l, k) => T(x0 + 9, y0 + 20 + k * 20, l[0], { s: 14.5, w: l[1], c: l[2] })) };
+  }
+  hover(i) { if (this.hov === i) return; this.hov = i; this.forceUpdate(); }
+
+  // ================= заголовок карточки
+  head() { return this.once('head', () => {
+    const s = this.s, K = kindOf(s), c = s.currency, y = this.span(12), old = s.days_since_trade || 0, name = stockTitle(s), code = 'Код ' + s.code + '. ', kase = kaseUrl(s), big$ = (d) => { const w = measure(d, 100, true, 300) / 100; return f1((w - d.length * 0.055 + (c === 'USD' ? 0.36 : 0.52)) * 100) / 100; };
+    const o = { name, kase, deck: '', deckTotal: '', deckDep: '', deckNote: '', deckInk: U, gap: '-0.06em', before: '', after: '', addHref: '' };
+    if (s.price == null) return { ...o, under: code + (isFund(s) ? 'Фонд' : cap(s.kind || 'акция')) + ' в' + NB + 'списке биржи', gap: '0.08em', digits: 'нет цены', em: f1((measure('нет цены', 100, true, 300) / 100 - 0.3) * 100) / 100, headline: 'В' + NB + 'данных биржи нет ни' + NB + 'одной сделки', deck: 'Поэтому нет цены, графика и' + NB + 'прогноза. Всё, что о' + NB + 'бумаге известно, собрано ниже.' };
+    const digits = num(s.price, s.price >= 1000 || s.price % 1 === 0 ? 0 : 2); Object.assign(o, { digits, em: big$(digits), before: c === 'USD' ? '$' : '', after: c === 'USD' ? '' : curSym(c), addHref: '#/portfolio?add=' + encodeURIComponent(pfText(asPaper(s))), under: code + (old <= 7 ? K.one + ' сегодня' : 'Цена последней сделки, ' + dateLong(s.last_trade)) });
+    if (old > 60) return { ...o, headline: 'Последняя сделка была ' + (old > 365 ? monthIn(s.last_trade) + NB + 'года' : agoText(s.last_trade) + ' назад'), deck: 'С' + NB + 'тех пор настоящей цены никто не' + NB + 'знает: ' + K.nom + ' может стоить совсем иначе, а' + NB + 'купить или продать ' + (K.m ? 'его' : 'её') + ' трудно.' };
+    const S = y || this.span(0), notes = [], per = y ? 'за' + NB + 'год' : S && ('с' + NB + (this.resumed() ? 'возобновления' : 'первых') + ' торгов ' + monthIn(S.d0, YM(S.d0)[0] !== YM(ASOF)[0]));
+    if (!S) return { ...o, headline: 'Сделок пока слишком мало для' + NB + 'выводов', deck: this.resumed() ? 'Торги возобновились после долгого перерыва, и' + NB + 'цена ещё не' + NB + 'устоялась.' : 'Торги начались недавно, и' + NB + 'цена ещё не' + NB + 'устоялась.' };
+    const P = S.price, V = S.dps / S.p0, Z = S.ret, B = S.dep == null ? null : S.dep - 1, win = B != null && Z > B + PEN, lose = B != null && Z < B - PEN, at = (v) => 'на' + NB + share(v), when = y ? 'за' + NB + 'год ' : '', start = y ? 'Цена за' + NB + 'год ' : cap(per) + ' цена ';
+    const partOf = (q) => (q >= 0.95 ? 'Почти весь доход' : q >= 0.79 ? 'Большую часть дохода' : q > 0.71 && q < 0.79 ? 'Три четверти дохода' : q > 0.63 && q < 0.7 ? 'Две трети дохода' : q >= 0.47 && q <= 0.53 ? 'Половину дохода' : q > 0.53 ? 'Больше половины дохода' : q > 0.3 && q < 0.37 ? 'Треть дохода' : q > 0.22 && q < 0.28 ? 'Четверть дохода' : q > 0.37 ? 'Почти половину дохода' : '');
+    let h = ''; const q = Z > PEN ? V / Z : 0;
+    if (/хаотично/.test(s.reason || '')) h = 'Цена скачет так резко, что' + NB + 'расчётам трудно верить';
+    else if (V > PEN && P < -PEN && Z > PEN) h = 'Цена ' + when + 'упала, но' + NB + 'дивиденды это перекрыли';
+    else if (V > PEN && Z < -PEN) h = 'Дивиденды не' + NB + 'спасли: ' + (y ? 'год закончился в' + NB + 'минусе' : 'пока выходит минус');
+    else if (V > PEN && P > -PEN && partOf(q)) h = partOf(q) + ' ' + when + (q >= 0.95 ? 'дали' : 'принесли') + ' дивиденды';
+    else if (Math.abs(P) < PEN) h = start + 'почти не' + NB + 'изменилась' + (lose && B > 0.02 ? ', а' + NB + 'депозит дал доход' : '');
+    else if (P > 0) { const up = P >= 0.95 ? 'выросла ' + upTo(P) : 'выросла ' + at(P); h = !win && !lose && B != null && B - P > PEN ? 'Вместе с' + NB + 'дивидендами ' + K.nom + ' ' + when + 'дал' + (K.m ? '' : 'а') + ' почти столько' + NB + 'же, сколько депозит' : win && P <= B ? 'Вместе с' + NB + 'дивидендами ' + K.nom + ' ' + when + (K.m ? 'обогнал' : 'обогнала') + ' депозит' : start + up + (win ? ' и' + NB + 'обогнала депозит' : lose ? ', но' + NB + 'депозит дал больше' : B == null ? '' : ', как и' + NB + 'депозит'); }
+    else h = start + 'упала ' + at(P) + (B > 0.02 ? ', а' + NB + 'депозит дал доход' : '');
+    const unit = c === 'USD' ? ' в' + NB + 'долларах' : ' в' + NB + 'тенге', depText = B == null ? '' : 'Депозит' + (c === 'USD' ? ' в' + NB + 'тенге' : '') + ' за' + NB + (y ? 'тот же год' : 'то же время') + ' дал' + NB + 'бы ' + one(B) + (c === 'USD' ? ', если пересчитать в' + NB + 'доллары' : '') + '.';
+    const same = Math.round(Math.abs(P) * 1000) === 0;
+    if (S.dps > 0) Object.assign(o, { deck: same ? 'Сама цена не' + NB + 'изменилась.' : 'Сама цена ' + (P > 0 ? 'поднялась' : 'опустилась') + ' на' + NB + share(P, 1).replace(/,0%$/, '%') + '.', deckTotal: 'Вместе с' + NB + 'дивидендами вышло ' + one(Z) + unit + '.', deckDep: depText });
+    else Object.assign(o, { deck: (y ? 'Год назад ' : 'Сначала ') + K.nom + ' ' + (K.m ? 'стоил ' : 'стоила ') + this.p$(S.p0) + ', теперь ' + this.p$(s.price) + ',', deckTotal: same ? 'столько же.' : 'это' + NB + one(P) + '.', deckDep: depText });
+    if (Z < -PEN) o.deckInk = INK;
+    if (!S.dps) notes.push(s.no_div_source ? (isFund(s) ? 'Выплаты фонда биржа не' + NB + 'публикует.' : 'Дивиденды по' + NB + 'этой бумаге биржа не' + NB + 'публикует.') + ' Если они были, настоящий доход выше.' : HAS_DIV ? 'Дивидендов ' + (y ? 'за' + NB + 'год' : 'за' + NB + 'это время') + ' не' + NB + 'было.' : 'Сведений о' + NB + 'дивидендах в' + NB + 'этот раз нет.');
+    if (c === 'USD' && B == null && BENCH.usdkzt_now == null) notes.push('Сравнить с' + NB + 'депозитом нельзя: курс доллара в' + NB + 'этот раз не' + NB + 'загрузился.');
+    if (S.gap > 14) notes.push('Цена год назад взята по' + NB + 'сделке ' + dateLong(S.bought) + ': ближе к' + NB + 'этому дню сделок не' + NB + 'было.');
+    if (S.wild && !/хаотично/.test(s.reason || '')) notes.push('За' + NB + 'этот срок цена резко скакала. Возможно, это ошибка в' + NB + 'данных биржи.');
+    if (!TONIA_OK && B != null) notes.push('Депозит посчитан по' + NB + 'сегодняшней ставке: её история не' + NB + 'загрузилась.');
+    if (old > 30) notes.push('Последняя сделка прошла ' + dateLong(s.last_trade) + ', цена могла устареть.');
+    return { ...o, headline: h, deckNote: notes.join(' ') };
+  }); }
+
+  priceBlock() {
+    const L = this.spans(), s = this.s, c = s.currency; if (!L.length) return { hasChart: false, linkTop: '40px', calc: s.price == null ? '' : calcHref({ amt: this.state.amt, cur: c === 'USD' ? 'USD' : 'KZT', months: 12 }), chart: [], terms: [], termLead: '', termText: '', termInk: INK, termTotal: '', termDep: '', aria: '', capLeft: '', capRight: '', tipText: '', plotKey: null, plotOut: null };
+    const S = L.find((x) => x.k === this.state.term) || L[0], K = kindOf(s), n = S.pts.length, i = this.hov == null || this.hov >= n ? null : this.hov, P = S.price, same = Math.round(Math.abs(P) * 1000) === 0, twin = !!this.head().deckTotal && S.k === (this.span(12) ? 12 : 0); // проценты и депозит за этот же срок уже названы под заголовком карточки
+    const list = this.once('chart' + S.k, () => views([[1232, 500], [1000, 470], [760, 440], [560, 440], [350, 440]], (w, h) => { const a = this.priceChart(S, w, h); a.move = (e) => { const r = e.currentTarget.getBoundingClientRect(), t = S.t0 + (S.t1 - S.t0) * ((e.clientX - r.left) * w / r.width - a.X0) / (a.X1 - a.X0); let k = 0, b = n - 1; while (b - k > 1) { const m = (k + b) >> 1; if (S.pts[m][0] < t) k = m; else b = m; } this.hover(Math.abs(S.pts[k][0] - t) < Math.abs(S.pts[b][0] - t) ? k : b); }; return a; }));
+    const from = S.k || L.length < 2 ? '' : 'С' + NB + dateLong(S.d0) + ' цена ', depo = S.dep == null ? (TONIA_OK && S.d0 < BENCH.tonia.t[0] ? 'Ставки по' + NB + 'депозитам за' + NB + 'такой давний срок у' + NB + 'нас нет.' : '') : 'Депозит' + (c === 'USD' ? ' в' + NB + 'тенге' : '') + ' дал' + NB + 'бы ' + grow(S.dep - 1) + '.';
+    const lo = Math.min(...S.pts.map((p) => p[1])), hi = Math.max(...S.pts.map((p) => p[1])), way = [lo < Math.min(S.p0, s.price) * 0.99 && 'самая низкая цена' + NB + '— ' + this.p$(lo), hi > Math.max(S.p0, s.price) * 1.01 && 'самая высокая' + NB + '— ' + this.p$(hi)].filter(Boolean);
+    const short = (same ? 'Цена вернулась туда, где была в' + NB + 'начале срока.' : this.p$(S.p0) + ' → ' + this.p$(s.price) + (S.dps ? '' : '.')) + (S.dps ? (same ? ' Ещё ' : ' и' + NB + 'ещё ') + this.p$(S.dps) + ' дивидендами.' : '') + (way.length ? ' ' + cap(way.length > 1 ? way.join(', ') : way[0].replace('самая высокая' + NB, 'самая высокая цена' + NB)) + '.' : '');
+    return {
+      hasChart: true, linkTop: '18px', chart: i == null ? list.map((a) => ({ ...a, tip: null })) : list.map((a) => ({ ...a, tip: this.tip(a, S, i), notes: [], leadNote: 'M0 0' })), termLead: L.length > 1 ? 'Цена за' : 'Как менялась цена с' + NB + dateLong(S.d0),
+      terms: L.length < 2 ? [] : L.map((x) => ({ name: TERM[x.k][0], on: x === S, pick: () => { this.hov = null; this.setState({ term: x.k }); } })), calc: calcHref({ amt: this.state.amt, cur: c === 'USD' ? 'USD' : 'KZT', months: S.k, date: S.d0 < FX_FROM ? FX_FROM : S.d0 }),
+      termText: twin ? short : same ? 'Цена та же, что и' + NB + 'в' + NB + 'начале срока: ' + this.p$(s.price) + (S.dps ? '. Ещё ' : '.') + (S.dps ? this.p$(S.dps) + ' пришло дивидендами,' : '') : (from || 'Цена ') + (P > 0 ? 'выросла' : 'упала') + ' с' + NB + this.p$(S.p0) + ' до' + NB + this.p$(s.price) + (S.dps ? ', это' + NB + grow(P) + '. Ещё ' + this.p$(S.dps) + ' пришло дивидендами,' : ', это'),
+      termTotal: twin ? '' : S.dps ? 'всего' + NB + grow(S.ret) + '.' : same ? '' : grow(P) + '.', termInk: S.ret < 0 ? INK : U, termDep: twin ? '' : depo,
+      aria: 'Цена ' + TERM[S.k][1] + ': было ' + this.p$(S.p0) + ', стало ' + this.p$(s.price) + (S.dps ? ', вместе с дивидендами вышло ' + pct(S.ret, 1) : ''),
+      capLeft: S.dps ? 'Чёрная линия' + NB + '— цена. Синий штрих' + NB + '— полученные дивиденды.' : 'Линия' + NB + '— цена ' + (c === 'USD' ? 'в' + NB + 'долларах' : 'в' + NB + 'тенге') + '. ' + (s.no_div_source ? 'Выплаты биржа не' + NB + 'публикует, их здесь нет.' : HAS_DIV ? 'Дивидендов за' + NB + 'этот срок не' + NB + 'было.' : 'Сведений о' + NB + 'дивидендах нет.'),
+      capRight: (S.daily ? 'Цены на' + NB + 'конец дня.' : 'Цены на' + NB + 'конец недели.') + (S.dps ? ' Дивиденды сложены, а' + NB + 'не' + NB + 'вложены снова.' : '') + ' Комиссии и' + NB + 'налоги не' + NB + 'вычтены.' + (S.gone ? ' Пунктир' + NB + '— после ' + dateLong(s.last_trade) + ' сделок не' + NB + 'было.' : '') + ((s.splits || []).some((x) => x.date > S.d0) ? ' Прежние цены пересчитаны на' + NB + 'сегодняшние ' + (isFund(s) ? 'паи' : 'акции') + ', потому что ' + (isFund(s) ? 'их' : 'их') + ' дробили или объединяли.' : '') + (S.gap > 14 ? ' Начальная цена взята по' + NB + 'сделке ' + dateLong(S.bought) + '.' : '') + (!TONIA_OK && S.dep != null && !/сегодняшней ставке/.test(this.head().deckNote) ? ' Депозит посчитан по' + NB + 'сегодняшней ставке: её история не' + NB + 'загрузилась.' : ''),
+      tipText: i == null ? '' : this.tipAt(S, i).map((l) => l[0]).join(', '), plotOut: () => this.hover(null),
+      plotKey: (e) => { const j = i == null ? n - 1 : i, big = Math.max(1, Math.round(n / 12)), to = { ArrowLeft: j - (e.shiftKey ? big : i == null ? 0 : 1), ArrowRight: j + (e.shiftKey ? big : 1), Home: 0, End: n - 1 }[e.key]; if (e.key === 'Escape') this.hover(null); if (to === undefined) return; e.preventDefault(); this.hover(Math.max(0, Math.min(n - 1, to))); },
+    };
+  }
+
+  // ================= прогноз: сто кружков, каждый — сто исходов
+  cells(W) { return this.once('cells' + W, () => {
+    const F = this.s.forecast, dep = rfOf(this.s), END = HIST.lo + HIST.step * F.hist.length, seen = F.hist.reduce((a, b) => a + b, 0), zero = Math.round(-HIST.lo / HIST.step), N = Math.max(SIMS, seen, 1), under = Math.max(0, Math.min(N - seen, Math.round(F.prob_loss * N) - F.hist.slice(0, zero).reduce((a, b) => a + b, 0))), bins = [under, ...F.hist], loss = of100(F.prob_loss), beat = Math.min(100 - loss, of100(F.prob_beat_rf)), all = [];
+    // столбцы данных кончаются на −80% и +150%: что дальше, известно только числом
+    for (let i = 1; i <= 100; i++) { let need = (i - 0.5) / 100 * N, k = 0; while (k < bins.length && need > bins[k]) need -= bins[k++]; const over = k === bins.length; all.push({ over, v: over ? END : k ? HIST.lo + HIST.step * (k - 1 + Math.min(1, need / (bins[k] || 1))) : HIST.lo - 0.01, kind: i <= loss ? 'loss' : i <= 100 - beat ? 'less' : 'more' }); }
+    const range = Math.max(0.1, all[99].v - all[0].v), small = W < 600, target = W > 900 ? 250 : small ? 190 : 220, min = small ? 12 : 19, max = small ? 25 : W > 900 ? 38 : 32; let best = null;
+    for (let nc = 8; nc <= 46; nc++) { // ноль и депозит всегда приходятся на границы столбцов
+      let w = range / nc; const nd = Math.max(1, Math.round(dep / w)), near = dep / nd; if (near > w * 0.75 && near < w * 1.34) w = near;
+      const col = all.map((o) => (o.kind === 'loss' ? Math.min(-1, Math.floor(o.v / w)) : o.kind === 'less' ? Math.max(0, Math.min(nd - 1, Math.floor(o.v / dep * nd))) : Math.max(nd, nd + (o.over ? Math.ceil((END - dep) / w - 1e-9) : Math.floor((o.v - dep) / w))))), c0 = Math.min(0, ...col), c1 = Math.max(nd, ...col), cell = W / (c1 - c0 + 1), n = {}; col.forEach((c) => { n[c] = (n[c] || 0) + 1; });
+      const rows = Math.max(...Object.values(n)), cost = Math.abs(rows * cell - target) + (cell < min ? (min - cell) * 60 : 0) + (cell > max ? (cell - max) * 14 : 0) + Math.abs(near - w) / w * 30; if (!best || cost < best.cost) best = { cost, w, nd, col, c0, c1, cell, rows, n };
+    }
+    return { ...best, all, END, far: all.filter((o) => o.over && o.kind === 'more').length, loss, beat, less: 100 - loss - beat, dep };
+  }); }
+
+  money(v) { const m = Math.max(0, 1 + v) * this.state.amt, c = this.s.currency, d = cashDec(m, c), p = Math.max(Math.pow(10, -d), Math.pow(10, Math.floor(Math.log10(m || 1)) - 3)), r = +(Math.round(m / p) * p).toFixed(d); return r >= 1e9 ? cashShort(r, c) : cash(r, c, r % 1 ? 2 : 0); } // четыре значащие цифры: точнее прогноз не знает
+
+  outcomesOf(W) {
+    const G = this.cells(W), F = this.s.forecast, c = this.s.currency, small = W < 600, tiny = W < 500, wide = W > 900, { cell, c0, nd, dep, w } = G, R = cell / 2 - (cell < 18 ? 1.2 : cell < 26 ? 1.8 : 2.8), top = wide ? 112 : small ? 80 : 96, vp = Math.min(cell, (wide ? 380 : 300) / G.rows), tall = (G.rows - 1) * vp + cell, Y = top + tall + 4; // очень высокий столбец складывается стопкой
+    const x = (v) => ((v < 0 ? v / w : v < dep ? v / dep * nd : nd + (v - dep) / w) - c0) * cell, low = (k) => (k <= 0 ? k * w : k <= nd ? k / nd * dep : dep + (k - nd) * w), X = (v) => (v > G.END ? W - cell / 2 : Math.max(4, Math.min(W - 4, x(v))));
+    const rings = [], texts = [], marks = [], n = {}; let hatch = '', minus = '', lead = '';
+    G.all.forEach((o, i) => {
+      const k = G.col[i]; n[k] = (n[k] || 0) + 1; const cx = (k - c0 + 0.5) * cell, cy = Y - (n[k] - 1) * vp - cell / 2 - 1, more = o.kind === 'more';
+      rings.push({ x: f1(cx), y: f1(cy), r: f1(R), s: more ? U : o.kind === 'less' ? GREY : INK, w: small ? 1 : 1.15, t: (o.over ? 'Доход выше ' + pct(G.END) : 'Доход от ' + pct(Math.max(-1, low(k))) + ' до ' + pct(low(k + 1))) + ': ' + G.n[k] + ' из 100 исходов' });
+      if (more) { const st = R < 9 ? 2.6 : wide ? 3.6 : 3; for (let q = Math.ceil(-R / st) * st; q < R; q += st) { const h = Math.sqrt(R * R - q * q); if (h > 1.5) hatch += seg(cx + q, cy - h, cx + q, cy + h); } }
+      if (o.kind === 'loss') minus += seg(cx - R * 0.42, cy, cx + R * 0.42, cy);
+    });
+    const zx = x(0), dx = x(dep), q = small ? 14 : 14.5, b1 = wide ? 28 : small ? 19 : 24, yy = wide ? 54 : 46, full = rare(F.prob_loss) + NB + 'из' + NB + '100', lossT = measure(full, b1, true) > dx - 8 ? full.replace(/меньше\u00A0/, '<').replace(/больше\u00A0/, '>') : full, lossN = small ? 'в убыток' : 'с убытком', lossW = Math.max(measure(lossT, b1, true), measure(lossN, q)), tight = tiny || zx < lossW + 8;
+    const depT = 'депозит ' + this.money(dep), depW = measure(depT, q); texts.push(dx + 8 + depW > W ? T(W, 13, depT, { s: q, a: 'end' }) : T(dx + 8, 13, depT, { s: q }));
+    if (!tight) { const t = ['вложили ' + cash(this.state.amt, c), 'вложили ' + cashShort(this.state.amt, c), 'вложили'].find((a) => measure(a, q) + 8 < zx); if (t && dx + 8 + depW <= W) texts.push(T(zx - 8, 13, t, { a: 'end', s: q })); }
+    texts.push(T(0, yy, lossT, { s: b1, serif: true }), T(0, yy + 20, lossN, { s: q }));
+    const beatT = (F.prob_beat_rf < 0.005 || F.prob_beat_rf >= 0.995 ? rare(F.prob_beat_rf) : G.beat) + NB + 'из' + NB + '100', room = W - Math.max(dx + 14, lossW + 24), Bs = Math.max(small ? 22 : 30, Math.min(W > 1100 ? 76 : wide ? 62 : small ? (tiny ? 28 : 38) : 50, room / measure(beatT, 100, true) * 100)), by = wide ? 78 : small ? 50 : 62, clash = W - measure(beatT, Bs, true) < dx + 4; texts.push(T(W, by, beatT, { s: f1(Bs), serif: true, a: 'end', c: U }), T(W, by + (small ? 20 : 26), 'лучше депозита', { s: q, a: 'end' }));
+    if (G.less && W > 1100 && !tight && !clash && dx - zx > measure('хуже депозита') + 8) texts.push(T(zx + 6, yy, String(G.less), { s: b1, serif: true }), T(zx + 6, yy + 20, 'в плюсе, но'), T(zx + 6, yy + 37, 'хуже депозита'));
+    // три исхода под осью: рядом, если помещаются, иначе лесенкой
+    const M = [[F.p10, 'плохой исход', 'хуже него 10 из 100', INK], [F.p50, 'средний', 'половина исходов лучше', F.p50 >= dep ? U : INK], [F.p90, 'хороший', 'лучше него 10 из 100', F.p90 >= dep ? U : INK]].map(([v, a, b, k], i) => ({ px: X(v), t: this.money(v), a, b, k, i }));
+    const fits = (z) => M.every((m, i) => (i < 2 ? M[i + 1].px : W + 5) - m.px - 14 > Math.max(measure(m.t, z, true, i === 1 ? 600 : 400), measure(m.a, q, false, 500), wide ? measure(m.b, W > 1100 ? q : 14) : 0)), size = small ? 0 : (wide ? [40, 36, 32, 28] : [25, 22]).find(fits) || 0, s = size || (tiny ? 19 : 24), step = tiny ? 46 : 54;
+    M.forEach((m) => {
+      const dy = size ? 0 : (2 - m.i) * step, ty = Y + 22 + s * 0.7 + dy, tw = Math.max(measure(m.t, s, true, m.i === 1 ? 600 : 400), measure(m.a, q, false, 500)), end = m.px + 9 + tw > W, ax = end ? { a: 'end' } : {}, tx = end ? m.px - 9 : m.px + 9, more = size && wide;
+      lead += seg(m.px, Y + 6, m.px, ty + (more ? 42 : 20)); marks.push({ x: f1(m.px), y: f1(Y), r: small ? 4.5 : 5.5, s: m.k }); texts.push(T(tx, ty, m.t, { s, serif: true, c: m.k, w: m.i === 1 ? 600 : 400, ...ax }), T(tx, ty + (small ? 19 : 22), m.a, { s: q, w: 500, ...ax })); if (more) texts.push(T(tx, ty + 41, m.b, { s: W > 1100 ? q : 14, c: MUT, ...ax }));
+    });
+    return { box: '0 0 ' + W + ' ' + Math.ceil(Y + 22 + s * 0.7 + (size ? (wide ? 50 : 32) : step * 2 + 26)), rings, hatch: hatch || 'M0 0', minus: minus || 'M0 0', wh: small ? 0.8 : 0.9, zero: seg(zx, tight ? Y - (tiny ? 0 : tall + 8) : 0, zx, Y), depo: seg(dx, clash ? top - 2 : 0, dx, Y), axis: seg(0, Y, W, Y), lead, marks, texts };
+  }
+
+  outs() { const c = this.once('outs', () => ({})), k = this.state.amt; if (c.k !== k) { c.k = k; c.v = views(VIEWS.map((w) => [w]), (w) => this.outcomesOf(w)); } return c.v; }
+
+  forecast() {
+    const s = this.s; if (!hasForecast(s)) return { hasFc: false, why: s.price == null ? null : this.once('why', () => this.noFc()), fcTitle: '', fcLead: '', fcCap: '', fcAria: '', outcomes: [], origins: [], originTitle: '', originLead: '', sums: [], sumLabel: '', sumNote: '', sumInk: MUT, sumBad: false, text: '', setSum: null, tidy: null, sumKey: null };
+    const F = s.forecast, G = this.cells(1232), S = this.state, c = s.currency, usd$ = c === 'USD', K = kindOf(s), val = parseSum(S.text), dep = rfOf(s), k = Math.floor(S.amt / s.price + 1e-9), withDiv = !s.no_div_source && HAS_DIV;
+    const pick = (v) => () => this.setState({ amt: v, text: showSum(v) }), money = (v) => this.money(v);
+    return {
+      hasFc: true, why: null, ...this.once('fcWords', () => ({
+        fcTitle: G.loss > 50 ? 'Потерять деньги здесь вероятнее, чем' + NB + 'заработать' : G.beat >= 54 ? 'Обогнать депозит вероятнее, чем' + NB + 'проиграть ему' : G.beat > 46 ? 'Обогнать депозит или отстать от' + NB + 'него: шансы почти равны' : 'Проиграть депозиту вероятнее, чем' + NB + 'обогнать его',
+        fcLead: 'Мы просчитали ' + num(SIMS) + ' исходов на' + NB + 'год вперёд, ' + (withDiv ? 'вместе с' + NB + 'дивидендами' : 'только по' + NB + 'цене') + (usd$ ? ', в' + NB + 'долларах' : '') + '. ' + (!G.loss ? 'Убыток почти не' + NB + 'встречался: меньше чем в' + NB + '1' + NB + 'случае из' + NB + '100.' : G.loss === 100 ? 'Почти все они убыточны.' : 'В' + NB + G.loss + NB + 'из' + NB + '100 вы теряете деньги' + (G.less ? '' : '.')) + (!G.less ? '' : (G.loss ? ', ещё в' + NB + G.less + ' остаётесь' : ' В' + NB + G.less + ' вы остаётесь') + ' в' + NB + 'плюсе, но' + NB + 'депозит дал' + NB + 'бы больше.'),
+        fcCap: 'Один кружок' + NB + '— один исход из' + NB + '100. Синие со' + NB + 'штрихом лучше депозита, серые в' + NB + 'плюсе, но' + NB + 'хуже него, с' + NB + 'минусом' + NB + '— убыток. ' + (G.far ? 'Крайний правый столбец' + NB + '— все исходы лучше ' + pct(G.END) + '. ' : '') + (usd$ ? 'Сравниваем с' + NB + 'долларовым депозитом: ' + rate(DATA.rf_usd, 1).replace(/,0%/, '%') + ' в' + NB + 'год.' : 'Депозит сегодня даёт ' + rate(DATA.rf_kzt) + ' в' + NB + 'год.') + (withDiv ? '' : s.no_div_source ? ' Выплаты по' + NB + 'бумаге биржа не' + NB + 'публикует, в' + NB + 'прогнозе их нет.' : ' Сведений о' + NB + 'дивидендах в' + NB + 'этот раз нет.'),
+        ...this.origin(),
+      })),
+      outcomes: this.outs(), sumLabel: 'Сколько вложить сегодня, ' + curSym(c), text: S.text, sumBad: isNaN(val),
+      fcAria: 'Прогноз на год для суммы ' + cash(S.amt, c) + ': плохой исход ' + money(F.p10) + ', средний ' + money(F.p50) + ', хороший ' + money(F.p90) + ', депозит ' + money(dep) + '. Из 100 исходов ' + (G.beat || 'меньше одного') + ' лучше депозита, ' + G.less + ' в плюсе, но хуже депозита, ' + (G.loss || 'меньше одного') + ' в убыток',
+      sums: (usd$ ? [1000, 5000, 10000] : [100000, 500000, 1000000]).map((v) => ({ name: cash(v, c), on: val === v, pick: pick(v) })), setSum: (e) => { const t = e.target.value, v = parseSum(t); this.setState(isNaN(v) ? { text: t } : { text: t, amt: v }); }, tidy: () => this.setState((q) => ({ text: showSum(q.amt) })), sumKey: (e) => { if (e.key === 'Enter') e.target.blur(); },
+      sumInk: isNaN(val) ? INK : MUT, sumNote: isNaN(val) ? 'Впишите сумму цифрами, например ' + showSum(usd$ ? 1000 : 100000) + '. Пока показан расчёт для ' + cash(S.amt, c) + '.' : k < 1 ? 'Этого не' + NB + 'хватит даже на' + NB + (K.m ? 'один пай' : 'одну ' + K.acc) + ': сегодня цена ' + this.p$(s.price) + '. Расчёт показывает, что стало' + NB + 'бы с' + NB + 'такой суммой.' : 'По' + NB + 'сегодняшней цене этого хватит на' + NB + num(k) + NB + plural(k, K.acc, K.forms[1], K.forms[2]) + '.',
+    };
+  }
+
+  origin() { // из чего сложилась ожидаемая доходность
+    const s = this.s, K = kindOf(s), w = of100(s.weight_history), rf = rfOf(s), prior = rf + PREMIUM / 100, H = lived(s), y = H ? H.years : s.weeks / 52, per = y >= 1.95 ? (/,0$/.test(num(y, 1)) ? count(Math.round(y), 'year') : num(y, 1) + NB + 'года') : count(Math.round(y * 12), 'month'), F = s.forecast;
+    if (s.exp_return == null || s.hist_return == null) return { originTitle: '', originLead: '', origins: [] };
+    return { originTitle: 'Прогноз на' + NB + w + '% опирается на' + NB + 'прошлое ' + K.this + ' и' + NB + 'на' + NB + (100 - w) + '%' + NB + '— на' + NB + 'обычный доход рынка',
+      originLead: 'Прошлое не' + NB + 'обещает повторения. Чем сильнее скачет цена, тем меньше мы верим прошлому росту. Здесь обычный разброс за' + NB + 'год' + NB + '— ' + share(s.vol) + '.',
+      origins: [{ big: pct(s.hist_return), text: 'Это расчёт: среднее недельных изменений цены за' + NB + 'последние ' + per + '.', fact: H ? 'На' + NB + 'деле владелец ' + H.fact + '.' : '', tail: H ? H.base + (H.high ? ' Расчёт выше, потому что его завышают резкие скачки цены.' : '') : '', part: w + '%', ink: INK },
+        { big: pct(prior), text: 'Обычный ориентир: депозит ' + rate(rf * 100).replace(/,00%/, '%') + ' и' + NB + 'ещё ' + rate(PREMIUM, 1).replace(/,0%/, '%') + ' за' + NB + 'риск.', fact: '', tail: '', part: 100 - w + '%', ink: INK },
+        { big: pct(s.exp_return), text: 'С' + NB + 'этим средним доходом мы считаем исходы.' + (s.exp_return > F.p50 && pct(s.exp_return) !== pct(F.p50) ? ' Он выше среднего исхода (' + pct(F.p50) + '): редкие большие удачи тянут его вверх.' : ''), fact: '', tail: '', part: '', ink: s.exp_return > rf ? U : INK }] };
+  }
+
+  noFc() { // почему прогноза нет — простыми словами
+    const s = this.s, r = noForecast(s), few = /мало сделок за год \((\d+)\)/.exec(r), wild = /\((\d+) нед/.exec(r), t = [], K = kindOf(s), first = s.chart ? dateLong(this.first()) : '', old = (s.days_since_trade || 0) > 60;
+    const title = /ETF/.test(r) ? 'выплаты этого фонда биржа не' + NB + 'публикует' : /хаотично/.test(r) ? 'цена скачет слишком резко' : /^нет сделок/.test(r) || (old && few) ? 'бумагой почти не' + NB + 'торгуют' : /коротк|короче/.test(r) ? 'история торгов слишком короткая' : few ? 'сделки слишком редкие' : 'не' + NB + 'хватает данных';
+    if (/ETF/.test(r)) t.push('Фонд вкладывает деньги в' + NB + 'облигации, и' + NB + 'основной доход в' + NB + 'нём' + NB + '— регулярные выплаты. Прогноз только по' + NB + 'цене был' + NB + 'бы занижен.');
+    if (old) t.push('Последняя сделка прошла ' + dateLong(s.last_trade) + '.'); if (few) t.push(+few[1] ? 'За' + NB + 'последние 12' + NB + 'месяцев сделки были только в' + NB + 'течение ' + num(+few[1]) + NB + plural(+few[1], 'дня', 'дней', 'дней') + '.' : 'За' + NB + 'последние 12' + NB + 'месяцев не' + NB + 'было ни' + NB + 'одной.');
+    if (/коротк|короче/.test(r)) t.push(this.resumed() ? 'Торги возобновились после долгого перерыва, и' + NB + 'новые цены есть только с' + NB + first + '.' : 'Цены есть только с' + NB + first + '.');
+    if (/хаотично/.test(r)) t.push((wild ? plural(+wild[1], 'Была ', 'Было ', 'Было ') + count(+wild[1], 'week') + ', когда цена менялась больше чем в' + NB + 'полтора раза. ' : '') + 'Таким данным нельзя доверять.');
+    if (!t.length) t.push(cap(r) + '.');
+    return { title: 'Прогноза нет: ' + title, text: t.join(' '), rule: !few && !old && !/коротк|короче|нет сделок/.test(r) ? '' : 'Чтобы посчитать шансы на' + NB + 'год вперёд, программе нужны цены хотя' + NB + 'бы за' + NB + 'год и' + NB + 'сделки не' + NB + 'меньше чем в' + NB + 'течение ' + MIN_DAYS + NB + 'дней.' };
+  }
+
+  // ================= отчётность
+  firm() { const c = this.company(); return { co: c && !c.bare ? c : null, bare: c && c.bare ? c : null }; }
+  company() { return this.once('co', () => {
+    const s = this.s, f = fundFacts(s); if (!f) return null; const bank = bankLike(s) && s.org_code !== 'KSPI', who = bank ? 'банк' : 'компания', a$ = bank ? '' : 'а', empty = { bare: true, notes: [], profit: [], years: null, measures: null, aria: '', compare: '', per100: '', beside: '' };
+    if (f.empty) return { ...empty, title: /не в тенге/.test(f.empty) ? 'Отчётность есть, но' + NB + 'посчитать по' + NB + 'ней пока нельзя' : 'Отчётности на' + NB + 'сайте биржи нет', text: f.empty };
+    if (f.profit_ttm == null && f.equity == null && !f.years.length) return { ...empty, title: 'Свежей отчётности на' + NB + 'сайте биржи нет', text: f.notes.join(' ') };
+    const g = f.profit_growth, T0 = f.profit_ttm, Pv = f.profit_prev, Y = f.years.filter((y) => y.profit != null), n = Y.length, whole = /^за (\d{4}) год/.exec(f.basis || ''), rows = Y.slice(), before = whole ? rows.filter((y) => y.year < +whole[1]) : rows;
+    let up = 0, dn = 0; for (let i = before.length - 1; i > 0 && before[i].profit > before[i - 1].profit && before[i - 1].profit > 0; i--) up++; for (let i = before.length - 1; i > 0 && before[i].profit < before[i - 1].profit && before[i].profit > 0; i--) dn++;
+    const last = before.length ? before[before.length - 1].profit : null, off = last > 0 && T0 != null ? T0 / last - 1 : null, lower = off != null && off < -PEN * 4, higher = off != null && off > PEN * 4; // сравнение с последним полным годом: он стоит на рисунке рядом с синим столбцом
+    const run = (k) => numWord(k, 'm') + ' ' + (k < 5 ? 'года' : 'лет') + ' подряд', size = (v) => 'на' + NB + share(v), per = whole ? 'за' + NB + whole[1] + NB + 'год' : 'за' + NB + 'год';
+    const title = T0 == null ? 'О' + NB + 'прибыли свежих данных нет' : T0 <= 0 ? (Pv > 0 ? 'Была прибыль, стал убыток' : cap(who) + ' работает в' + NB + 'убыток') : Pv != null && Pv <= 0 ? 'Был убыток, стала прибыль' : g == null ? cap(who) + ' заработал' + a$ + ' ' + big(T0, 'KZT')
+      : Math.abs(g) < PEN * 4 ? 'Прибыль ' + per + ' почти не' + NB + 'изменилась' : up > 1 && g < 0 && g > -0.8 ? 'Прибыль росла ' + run(up) + (lower ? ', потом упала' + (Math.round(off * 100) === Math.round(g * 100) ? ' ' + size(g) : '') : ', теперь рост остановился') : up > 1 && g > 0 && g < 4 && !(off < PEN) ? 'Прибыль росла ' + run(up) + ' и' + NB + 'продолжает расти' : dn > 1 && g < 0 && g > -0.8 && !(off > -PEN) ? 'Прибыль падала ' + run(dn) + ' и' + NB + 'падает дальше' : dn > 1 && g > 0 && g < 4 ? 'Прибыль падала ' + run(dn) + (higher ? ', потом выросла' + (Math.round(off * 100) === Math.round(g * 100) ? ' ' + size(g) : '') : ', теперь падение остановилось')
+        : g >= 4 || g <= -0.8 ? 'Прибыль ' + per + ' стала ' + growTimes(g) : 'Прибыль ' + per + (g > 0 ? ' выросла ' : ' упала ') + size(g);
+    const basis = whole ? 'За' + NB + whole[1] + NB + 'год' : 'За' + NB + 'последние 12' + NB + 'месяцев', prevIs = whole ? 'годом раньше' : 'за' + NB + 'предыдущие' + NB + '12';
+    let text = T0 == null ? '' : basis + ' ' + who + ' ' + lossWord(T0) + a$ + ' ' + big(Math.abs(T0), 'KZT') + '.'; if (T0 != null && Pv != null) text += Pv > 0 && T0 > 0 ? (Math.abs(T0 - Pv) < Pv * 0.001 ? ' Столько' + NB + 'же, сколько ' + prevIs + '.' : ' Это на' + NB + big(Math.abs(T0 - Pv), 'KZT') + (T0 > Pv ? ' больше, чем ' : ' меньше, чем ') + prevIs + '.') : ' ' + cap(whole ? 'годом раньше' : 'за' + NB + 'предыдущие' + NB + '12') + (Pv > 0 ? ' была прибыль ' : ' был убыток ') + big(Math.abs(Pv), 'KZT') + '.';
+    const e = f.report_date ? addDays(f.report_date, -1) : '', b = e ? addMonths(f.report_date, -12) : '', seen = f.pe != null || f.pb != null || f.roe != null, notes = f.notes.filter((n) => !seen || (f.note && n.startsWith(cap(f.note)))); // причины про P/E и P/B стоят у самих показателей
+    if (!whole && e && T0 != null) notes.push('Последние 12' + NB + 'месяцев' + NB + '— с' + NB + OF[YM(b)[1]] + ' ' + YM(b)[0] + ' по' + NB + monthNom(e) + NB + 'года.'); notes.push('Последний отчёт: ' + f.period + (f.audited ? ', его проверил аудитор.' : '. Аудитор его не' + NB + 'проверял.') + ' Источник' + NB + '— сводная отчётность на' + NB + 'kase.kz.'); if (f.via) notes.push('Это расписка. Цена сравнивается с' + NB + 'прибылью и' + NB + 'капиталом по' + NB + 'обыкновенной акции ' + f.via + '.');
+    const M = this.measures(f, who, bank), sep = !whole && T0 != null, D = { rows: rows.map((y) => ({ year: String(y.year), v: y.profit, hot: !!whole && String(y.year) === whole[1] })), ttm: sep ? T0 : null, prev: sep ? Pv : null };
+    if (whole && T0 != null && !D.rows.some((r) => r.hot)) D.rows.push({ year: whole[1], v: T0, hot: true });
+    return { title, text, notes, years: rows.length ? f.years.slice().reverse().map((y) => ({ year: y.year, profit: big(y.profit, 'KZT'), equity: big(y.equity, 'KZT') })) : null, aria: 'Прибыль: ' + D.rows.map((r) => r.year + ' год ' + big(r.v, 'KZT')).concat(sep ? 'последние 12 месяцев ' + big(T0, 'KZT') : []).join(', '),
+      profit: D.rows.length || sep ? views([[708], [540], [712], [520], [350]], (w) => this.profitOf(D, w)) : [], ...M,
+      per100: f.per100 == null ? '' : 'На' + NB + 'каждые 100' + NB + '₸ цены ' + (f.via ? 'обыкновенной акции ' + f.via : 'этой акции') + ' ' + who + ' ' + f.basis + ' заработал' + a$ + ' ' + num(f.per100, 1).replace(/,0$/, '') + NB + '₸ прибыли. Для сравнения, 100' + NB + '₸ на' + NB + 'депозите дают ' + num(f.deposit100, 1).replace(/,0$/, '') + NB + '₸ в' + NB + 'год. Прибыль' + NB + '— это не' + NB + 'выплата вам: часть идёт на' + NB + 'дивиденды, остальное остаётся в' + NB + 'деле.' };
+  }); }
+
+  profitOf(D, W) { // стопки: одна линия — одинаковая сумма, убыток растёт вниз
+    const tiny = W < 400, mid = W < 600, V = D.rows.map((r) => r.v).concat([D.ttm, D.prev].filter((v) => v != null && (v !== D.prev || v > 0))), mx = Math.max(0, ...V), mn = Math.min(0, ...V), top$ = Math.max(mx, -mn), [k, name, d] = top$ >= 2e13 ? [1e12, 'трлн', 1] : top$ >= 2e10 ? [1e9, 'млрд', 0] : top$ >= 1e9 ? [1e9, 'млрд', 1] : top$ >= 2e7 ? [1e6, 'млн', 0] : [1e6, 'млн', 1], say = (v) => { const r = +(v / k).toFixed(d); return !r && v ? '≈0' : neg(r) + num(r, d); };
+    const H = tiny ? 320 : 372, slots = Math.max(D.rows.length + (D.ttm == null ? 0 : 2), 5) - 0.0001, X = slots - (tiny ? 0.4 : 0.3) * (D.ttm == null ? 0 : 1), pitch = W / X, bw = pitch * (tiny ? 0.74 : 0.7), top = D.prev > 0 ? (tiny ? 72 : 84) : 56, bot = H - 34 - (mn < 0 ? 26 : 0), y = (v) => top + (bot - top) * (mx - v) / (mx - mn || 1), Z = y(0), px$ = (bot - top) / (mx - mn || 1), u = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((e) => [1, 2, 5].map((q) => q * Math.pow(10, e + 2))).concat([10, 20, 50, 100, 200, 500].map((q) => q * 1e9), [1, 2, 5, 10].map((q) => q * 1e12)).reduce((a, q) => (Math.abs(Math.log(q * px$ / 5.6)) < Math.abs(Math.log(a * px$ / 5.6)) ? q : a)), h = Math.abs(y(0) - y(u)), texts = [];
+    const pile = (x, v) => { const e = y(v), dir = v < 0 ? -1 : 1; let p = seg(x, e, x + bw, e); for (let q = Z - dir * h; dir > 0 ? q > e + 1.5 : q < e - 1.5; q -= dir * h) p += seg(x, q, x + bw, q); return p; }, base = tiny ? 17 : mid ? 20 : 25, fit = Math.min(base, ...D.rows.map((r) => (pitch - 5) / measure(say(r.v), 100, true) * 100)), over = (v) => (v < 0 ? y(v) + fit * 0.8 + 5 : y(v) - 10);
+    let sheets = '', now = '', prev = ''; D.rows.forEach((r, i) => { const p = pile(i * pitch, r.v); if (r.hot) now += p; else sheets += p; texts.push(T(i * pitch, over(r.v), say(r.v), { s: f1(fit), serif: true, c: r.hot ? U : INK }), T(i * pitch, H - 10, r.year, { c: r.hot ? U : MUT, w: r.hot ? 500 : 400 })); });
+    if (D.ttm != null) {
+      const nx = W - bw, gap = nx - ((D.rows.length - 1) * pitch + bw) - (tiny ? 10 : 22), t = say(D.ttm), b = Math.max(tiny ? 15 : 18, Math.min(tiny ? 23 : mid ? 34 : 50, D.rows.length ? gap / measure(t, 100, true) * 100 : 50)); now += pile(nx, D.ttm);
+      const e = y(D.ttm), ty = D.ttm < 0 ? Math.min(Math.max(e, Z + b * 0.8), H - 36) : Math.min(e + b * 0.68 - 2, Z - 6); texts.push(T(nx - (tiny ? 5 : 10), ty, t, { s: f1(b), serif: true, c: U, a: 'end' }));
+      const full = 'последние 12 месяцев', lx = D.rows.length ? (D.rows.length - 1) * pitch + measure('2025') + 14 : 0; texts.push(T(W, H - 10, W - measure(full, 14, false, 500) > lx ? full : '12 мес.', { a: 'end', w: 500, c: U }));
+      if (D.prev > 0) { const py = y(D.prev), ly = Math.min(py, e, Z), one = tiny ? 'раньше' : say(D.prev) + ' было за', two = tiny ? say(D.prev) : '12 месяцев до этого'; prev = seg(nx - 6, py, W, py); texts.push(T(W, ly - 32, one, { a: 'end' }), T(W, ly - 14, two, { a: 'end' })); }
+    }
+    texts.push(T(0, 16, (mn < 0 ? (mx > 0 ? 'Прибыль и убыток, ' : 'Убыток, ') : 'Прибыль, ') + name + NB + '₸', { c: MUT }));
+    return { box: '0 0 ' + W + ' ' + H, sheets: sheets || 'M0 0', now: now || 'M0 0', prev: prev || 'M0 0', axis: seg(0, Z, W, Z), sw: tiny ? 1 : 1.2, sn: tiny ? 1.6 : 2, texts };
+  }
+
+  measures(f, who, bank) { // цена к прибыли, цена к капиталу, отдача на капитал — рядом с похожими
+    const s = this.s, near = bankLike(s), pool = (near ? STOCKS.filter((x) => bankLike(x)) : mainStocks(14)).filter((x) => !isPref(x) && !isReceipt(x) && x.org_code !== s.org_code && x.fund && x.fund.pe != null && x.fund.pb != null && x.fund.roe != null).sort((a, b) => (b.turnover_1y || 0) - (a.turnover_1y || 0)).slice(0, 3);
+    const own = { name: stockName(s), f, own: true }, P = [own, ...pool.map((x) => ({ name: stockName(x), f: x.fund }))], K = f.via ? 'акция' : kindOf(s).nom, med = f.peMedian;
+    const list = (key, show, dir) => { const R = P.filter((p) => p.f[key] != null), mx = Math.max(...R.map((p) => p.f[key]), 1e-9); return R.sort((a, b) => (a.f[key] - b.f[key]) * dir).map((p) => ({ name: p.name, v: show(p.f[key]), len: f1(Math.max(0, p.f[key]) / mx * 100) + '%', w: p.own ? 550 : 350, c: p.own ? U : INK, d: p.own ? U : GREY, fill: p.own ? U : '#fff', t: p.own ? '2px solid ' + U : '1px solid #8B9099' })); };
+    const out = [], whole = bank ? 'весь банк' : 'вся компания', loss = f.loss, no = (unit, text, small, cls = '') => ({ big: 'нет', unit, text, rows: [], small, cls: 'bare ' + cls });
+    if (f.pe == null && f.pb == null && f.roe == null) return { measures: null, compare: '', beside: '' };
+    const why = (n) => (n ? cap(n) + '.' : 'Для расчёта не' + NB + 'хватает данных.'), P1 = 'P/E, цена к' + NB + 'прибыли. Меньше' + NB + '— дешевле.', P2 = 'P/B, цена к' + NB + 'капиталу. Меньше' + NB + '— дешевле.', P3 = 'ROE, отдача на' + NB + 'капитал. Больше' + NB + '— лучше.';
+    if (f.pe == null && f.pb == null) out.push(no('оценки', 'Дорого стоит компания или дёшево, по' + NB + 'отчётности не' + NB + 'сказать. ' + why(f.pe_note || f.pb_note), 'P/E, цена к' + NB + 'прибыли, и' + NB + 'P/B, цена к' + NB + 'капиталу.', 'wide2'));
+    else {
+      out.push(f.pe == null ? loss ? no('прибыли', cap(who) + ' работает в' + NB + 'убыток, поэтому цену сейчас ничто не' + NB + 'окупает.', P1) : no('оценки', 'За' + NB + 'сколько лет прибыль окупит цену, сказать нельзя. ' + why(f.pe_note), P1) : { big: mult(f.pe).replace(/,0$/, ''), unit: f.pe >= 100 ? 'лет' : /,0$/.test(mult(f.pe)) ? word(Math.round(f.pe), 'year') : 'года', cls: '', text: 'За' + NB + 'столько лет ' + who + ' заработает всю свою цену, если прибыль не' + NB + 'изменится.', rows: list('pe', mult, 1), small: P1 + (med == null ? '' : ' У' + NB + 'половины компаний биржи меньше' + NB + num(med, 1) + '.') });
+      out.push(f.pb == null ? no('оценки', 'Сравнить цену с' + NB + 'капиталом нельзя. ' + why(f.pb_note), P2) : { big: num(f.pb, f.pb < 0.1 ? 2 : 1), unit: 'капитала', cls: '', text: 'Столько стоит ' + whole + '. Капитал' + NB + '— ' + (bank ? 'его' : 'её') + ' собственные деньги, без' + NB + 'долгов.', rows: list('pb', (v) => num(v, 2), 1), small: P2 + (f.pb < 1 ? ' Меньше единицы: биржа ценит ' + (bank ? 'банк' : 'компанию') + ' дешевле капитала.' : '') });
+    }
+    out.push(f.roe == null ? no('оценки', 'Отдачу на' + NB + 'капитал посчитать нельзя. ' + why(f.equity != null && f.equity <= 0 ? 'капитал отрицательный' : ''), P3) : { big: neg(+(f.roe * 100).toFixed(0)) + num(f.roe * 100) + '%', unit: 'в год', cls: '', text: f.roe < 0 ? 'Столько своего капитала ' + who + ' теряет за' + NB + 'год: ' + num(f.roe * 100, Math.abs(f.roe) < 0.1 ? 1 : 0) + NB + '₸ с' + NB + 'каждых' + NB + '100.' : 'Столько прибыли ' + who + ' получает на' + NB + 'свой капитал: ' + num(f.roe * 100, f.roe < 0.1 ? 1 : 0) + NB + '₸ с' + NB + 'каждых' + NB + '100.', rows: list('roe', (v) => neg(+(v * 100).toFixed(0)) + num(v * 100) + '%', -1), small: P3 });
+    const rel = f.pe == null ? [] : pool.map((x) => ({ n: stockName(x), r: x.fund.pe / f.pe })), lo = rel.filter((r) => r.r > 1.02).map((r) => r.n), hi = rel.filter((r) => r.r < 0.98).map((r) => r.n), eq = rel.filter((r) => r.r >= 0.98 && r.r <= 1.02).map((r) => r.n);
+    const compare = f.pe == null ? (f.pe_note && /убыток/.test(f.pe_note) ? 'Прибыли нет, поэтому сравнить с' + NB + 'ней цену нельзя' : 'Дорого или дёшево' + NB + '— по' + NB + 'отчётности не' + NB + 'сказать') : !rel.length ? 'Сколько стоит прибыль, которую приносит ' + who : 'Если сравнить цену с' + NB + 'прибылью, ' + K + ' ' + [lo.length && 'дешевле, чем ' + listAnd(lo), hi.length && 'дороже, чем ' + listAnd(hi), eq.length && 'стоит почти как ' + listAnd(eq)].filter(Boolean).join(lo.length && hi.length ? ', но' + NB : ', ').replace(/, но\u00A0(стоит)/, ', $1');
+    return { measures: out, compare, beside: pool.length ? 'Для сравнения рядом ' + (near ? 'другие банки биржи.' : 'самые торгуемые акции биржи. Они из' + NB + 'разных отраслей, поэтому сравнение приблизительное.') : '' };
+  }
+
+  // ================= дивиденды
+  divs() { return this.once('divs', () => (this.s.dividends || []).map((d) => ({ ...d, per_share: perNow(this.s, d), split: !!d.ex && pfUnits(this.s, d.ex, ASOF) !== 1 }))); }
+  dividends() { return this.once('dv', () => {
+    const s = this.s, A = this.divs(), K = kindOf(s); if (!A.length) return null; const d0 = monthsAgo(60), dated = A.filter((d) => d.date), past = dated.filter((d) => d.ex <= ASOF), next = dated.filter((d) => d.ex > ASOF), fresh = past.filter((d) => d.ex > d0), paid5 = fresh.reduce((a, d) => a + d.per_share, 0), L = past[past.length - 1], m = (v) => this.p$(v);
+    const span = [60, 36, 0, 12].map((k) => { const S = this.span(k); return S && S.dps > 0 && S.gap < 60 && (k || S.days < 1830) ? S : null; }).find(Boolean);
+    let title, text;
+    if (span) { const q = span.dps / span.p0, per = span.k ? TERM[span.k][1] : 'с' + NB + OF[YM(span.d0)[1]] + ' ' + YM(span.d0)[0] + NB + 'года', r = q >= 1.03 ? 'больше, чем стоила ' + K.nom : q >= 0.97 ? 'всю цену покупки' : q >= 0.88 ? 'почти всю цену покупки' : q > 0.64 && q < 0.7 ? 'две трети цены покупки' : q >= 0.47 && q <= 0.53 ? 'половину цены покупки' : q >= 0.31 && q <= 0.36 ? 'треть цены покупки' : q >= 0.23 && q <= 0.27 ? 'четверть цены покупки' : q >= 0.01 ? share(q) + ' цены покупки' : 'меньше процента цены покупки';
+      title = 'Дивиденды ' + per + ' вернули ' + r; text = 'Кто купил акцию ' + dayMonth(span.d0) + NB + YM(span.d0)[0] + NB + 'года за ' + m(span.p0) + ', получил с' + NB + 'тех пор ' + m(span.dps) + ' дивидендами. ' + (s.days_since_trade > 60 ? 'Цена последней сделки ' : 'А' + NB + 'сама акция теперь стоит ') + m(s.price) + '.'; }
+    else if (fresh.length) { title = 'Последние дивиденды были ' + monthIn(L.date) + NB + 'года'; text = 'За' + NB + 'последние пять лет вышло ' + m(paid5) + ' на' + NB + 'акцию. С' + NB + 'ценой покупки это не' + NB + 'сравнить: сделок тогда почти не' + NB + 'было.'; }
+    else if (L) { title = 'С ' + YM(L.date)[0] + NB + 'года дивидендов не' + NB + 'было'; text = 'Последние, ' + m(L.per_share) + ' на' + NB + 'акцию, получили владельцы на' + NB + dateLong(L.date) + NB + 'года.'; }
+    else { const y = A.map((d) => d.period).filter(Boolean).sort().pop(); title = y ? 'Последние известные дивиденды' + NB + '— за' + NB + y + NB + 'год' : 'О' + NB + 'дивидендах известно мало'; text = 'Даты этих выплат биржа не' + NB + 'указывает. Более новых в' + NB + 'её данных нет.'; }
+    if (next.length) { const x = next[0]; text += ' Объявлены новые: ' + m(x.per_share) + ' на' + NB + 'акцию. Их получат те, кто купит раньше ' + dateLong(x.ex) + NB + 'года.'; }
+    const by = {}; past.forEach((d) => { const y = YM(d.date)[0]; (by[y] = by[y] || []).push(d); }); const lastY = L ? (YM(ASOF)[0] - YM(L.date)[0] <= 1 ? YM(ASOF)[0] : YM(L.date)[0]) : 0, firstY = L ? Math.max(YM(past[0].date)[0], lastY - 8) : 0, years = []; for (let y = firstY; y && y <= lastY; y++) years.push({ y, pays: by[y] || [], sum: (by[y] || []).reduce((a, d) => a + d.per_share, 0) });
+    const mx = Math.max(...years.map((y) => y.sum), 0), low = years.length > 4 && Math.max(...years.slice(0, Math.ceil(years.length * 0.6)).map((y) => y.sum)) < mx * 0.5;
+    return { title, text, per: cap(K.per), cls: low ? 'over lay' : 'over', aria: 'Дивиденды на акцию по годам: ' + years.map((y) => y.y + ' — ' + (y.sum ? m(y.sum) : 'не было')).join(', '), bars: years.length > 1 && mx ? views([[813], [616], [712], [520], [350]], (w) => this.divsOf(years, w, d0, paid5, low)) : [] };
+  }); }
+
+  divsOf(all, W, d0, paid5, low) {
+    const tiny = W < 400, small = W < 600, dec = Math.max(...all.map((y) => y.sum)) >= 1000 || all.every((y) => y.sum % 1 === 0) ? 0 : 2, base = tiny ? 14.5 : small ? 17 : 22, say = (v) => num(v, dec), lw = Math.max(...all.map((y) => measure(say(y.sum), base, true))), n = Math.max(Math.min(3, all.length), Math.min(all.length, Math.floor(W / (lw * 1.2 + 5)))), Ys = all.slice(-n);
+    const H = tiny ? 300 : small ? 330 : low ? 420 : n < 4 ? 270 : 340, blue = paid5 > 0 && Ys.some((y) => y.pays.some((d) => d.ex > d0)), Y = H - (blue ? 74 : 34), mx = Math.max(...Ys.map((y) => y.sum), 1e-9), slots = Math.max(n, 4), pitch = W / slots, bw = pitch * 0.68, top = tiny ? 36 : 52, k = (Y - top) / mx, texts = []; let old = '', now = '', xs = null, xe = 0;
+    Ys.forEach((yr, i) => {
+      const x = n < slots ? i * pitch + 0.75 : 0.75 + (W - 1.5 - bw) * i / (n - 1), last = i === n - 1; let b = Y;
+      yr.pays.forEach((d, j) => { const t = b - d.per_share * k; let p = seg(x, t, x + bw, t); const st = tiny ? 4 : 5, m = Math.max(1, Math.floor(bw / st)), g = j && b - t > 7 ? 4 : 0; if (b - t > 1) for (let q = 0; q <= m; q++) p += seg(x + bw * q / m, b - g, x + bw * q / m, t); b = t; if (d.ex > d0) { now += p; if (xs == null) xs = x; xe = x + bw; } else old += p; });
+      const isNew = yr.pays.some((d) => d.ex > d0), z = last && yr.sum > mx * 0.4 ? Math.max(base, Math.min(tiny ? 23 : 40, Math.min(bw + pitch * (n < slots ? 0 : 0.26), i && Math.abs(yr.sum - Ys[i - 1].sum) * k < 44 ? bw + pitch - lw - 14 : 1e4) / measure(say(yr.sum), 100, true) * 100)) : base;
+      texts.push(yr.sum ? T(last ? x + bw : x, b - (last ? 12 : 9), say(yr.sum), { s: f1(z), serif: true, c: isNew ? U : INK, a: last ? 'end' : 'start' }) : T(last ? x + bw : x, Y - 9, tiny ? '0' : 'не было', { c: MUT, a: last ? 'end' : 'start' }), T(x, Y + 22, tiny && n > 6 ? '’' + String(yr.y).slice(2) : String(yr.y), { c: MUT }));
+    });
+    let sum = 'M0 0'; if (blue && xs != null) { const b = Y + 40, t = this.p$(paid5) + ' за пять лет' + (tiny ? '' : ' на одну акцию'), z = tiny ? 14.5 : 16, w = measure(t, z, false, 500); sum = seg(xs, b, xe, b) + seg(xs, b - 5, xs, b + 5) + seg(xe, b - 5, xe, b + 5); texts.push(xe - w >= 0 ? T(xe, b + 25, t, { a: 'end', s: z, c: U, w: 500 }) : T(0, b + 25, t, { s: z, c: U, w: 500 })); }
+    return { box: '0 0 ' + W + ' ' + H, old: old || 'M0 0', now: now || 'M0 0', axis: seg(0, Y, n < slots ? (n - 1) * pitch + bw + 1.5 : W, Y), sum, texts };
+  }
+
+  payRows() {
+    const s = this.s, A = [...this.divs()].reverse(), all = this.state.pays, dec = A.some((d) => d.per_share >= 1000) || A.every((d) => d.per_share % 1 === 0) ? 0 : 2, show = (v) => inCur(num(v, v % 1 === 0 && v >= 1000 ? 0 : v < 0.1 ? 4 : dec && 2), s.currency);
+    const seen = all ? A : A.slice(0, 12), payFoot = 'Дивиденды получает тот, кто владел акцией в' + NB + 'эту дату.' + (seen.some((d) => d.date && d.by_pay) ? ' Звёздочка: день для списка владельцев биржа не' + NB + 'указала, показан день выплаты.' : '') + (seen.some((d) => d.split) ? ' Выплаты до' + NB + 'сплита пересчитаны на' + NB + 'сегодняшнюю акцию.' : '');
+    return { payFoot, pays: seen.map((d) => ({ date: d.date ? dateLong(d.date) + (d.by_pay ? NB + '*' : '') : 'дата не указана', period: d.period || '—', sum: show(d.per_share), state: d.ex > ASOF ? 'ещё впереди' : d.paid ? '' : 'отметки о' + NB + 'выплате нет' })), payAll: all, payMore: A.length > 12 ? (all ? 'Показать последние 12' : 'Показать все выплаты, их ' + A.length) : '', payFlip: () => this.setState({ pays: !all }) };
+  }
+
+  // ================= риск и показатели
+  risk() { return this.once('risk', () => {
+    const s = this.s, K = kindOf(s), it = K.m ? 'его' : 'её'; if (s.price == null) return { riskTitle: 'Что известно о' + NB + 'бумаге', riskText: 'Без сделок не' + NB + 'узнать, сколько ' + K.nom + ' стоит и' + NB + 'можно' + NB + 'ли ' + it + ' продать.' };
+    const td = s.trade_days_1y || 0, last = s.last_trade; if ((s.days_since_trade || 0) > 60 || td < MIN_DAYS) return { riskTitle: 'Главный риск: ' + K.acc + ' трудно будет продать', riskText: (td ? 'За' + NB + 'последние 12' + NB + 'месяцев сделки были всего в' + NB + 'течение ' + num(td) + NB + plural(td, 'дня', 'дней', 'дней') + '. ' : 'За' + NB + 'последние 12' + NB + 'месяцев не' + NB + 'было ни' + NB + 'одной сделки. ') + 'Когда торгов почти нет, покупатель может не' + NB + 'найтись, а' + NB + 'последняя цена' + NB + '— обмануть.' };
+    const S = this.span(60) || this.span(0) || this.span(12); if (!S) return { riskTitle: 'Сделок мало, судить о' + NB + 'риске рано', riskText: 'Чем короче история торгов, тем меньше ей можно верить.' };
+    const Q = this.fall(S.pts), P = S.pts, A = iso(P[Q.from][0]), B = iso(P[Q.to][0]), a = P[Q.from][1], b = P[Q.to][1], dd = Q.drop, per = S.k === 60 ? 'за' + NB + 'пять' + NB + 'лет' : S.k ? 'за' + NB + 'год' : this.resumed() ? 'с' + NB + OF[YM(S.d0)[1]] + ' ' + YM(S.d0)[0] + NB + 'года' : 'за' + NB + 'всё время торгов', n = daysBetween(A, B), span = (k, w) => (k > 1 ? count(k, w) : w[0]), long = n < 45 ? span(Math.round(n / 7), ['неделю', 'недели', 'недель']) : n < 700 ? span(Math.round(n / 30.44), WORDS.month) : span(Math.round(n / 365.25), WORDS.year); // после «за» нужен винительный: «за неделю», «за 2 недели»
+    const back = P.findIndex((p, i) => i > Q.to && p[1] >= a), kept = back > 0 ? 'Прежнюю цену ' + (K.m ? 'он вернул' : 'она вернула') + ' ' + monthIn(iso(P[back][0])) + NB + 'года.' : 'До' + NB + 'прежней цены ' + (K.m ? 'он' : 'она') + ' пока не' + NB + 'дошл' + (K.m ? 'ёл' : 'а') + '.', text = 'За' + NB + long + ' ' + K.nom + ' подешевел' + (K.m ? '' : 'а') + ' с' + NB + this.p$(a) + ' до' + NB + this.p$(b) + (S.daily ? '. ' : ', если брать цены на' + NB + 'конец недели. ') + kept.replace('дошлёл', 'дошёл');
+    if (dd < 0.1) return { riskTitle: 'Резких падений ' + per + ' не' + NB + 'было', riskText: (dd < PEN ? 'Цена почти не' + NB + 'двигалась.' : 'Самое большое' + NB + '— ' + share(dd) + '. ') + 'Спокойное прошлое не' + NB + 'обещает спокойного будущего.' };
+    return { riskTitle: (dd >= 0.2 ? 'Риск настоящий: ' : 'Самое большое падение ' + per + ': ') + (dd < 0.2 ? share(dd) : YM(A)[0] === YM(B)[0] ? 'в' + NB + YM(B)[0] + NB + 'году цена падала на' + NB + share(dd) : 'с' + NB + YM(A)[0] + ' по' + NB + YM(B)[0] + NB + 'год цена упала на' + NB + share(dd)), riskText: text };
+  }); }
+
+  facts() { return this.once('facts', () => {
+    const s = this.s, f = s.fund || {}, K = kindOf(s), F = hasForecast(s) ? s.forecast : null, o = [], id = [], add = (name, value, text) => o.push({ name, value, text }), put = (name, value, text) => id.push({ name, value, text }), fund = isFund(s), days = s.trade_days_1y, cut = (s.splits || []).some((x) => x.date > monthsAgo(12)) && this.span(12), dt = cut ? cut.dps : s.div_ttm, dy = cut ? cut.dps / s.price : s.div_yield;
+    put('Код на' + NB + 'бирже', s.code, quotes(s.full_name || s.name) + (s.kind ? ', ' + s.kind : '') + '. По' + NB + 'коду бумагу ищут у' + NB + 'брокера.'); put('ISIN', s.isin || '—', 'Международный номер бумаги.'); put('Площадка', (s.segment || '—').replace(/ площадка$/, ''), 'Раздел биржи, где ' + (K.m ? 'он торгуется' : 'она торгуется') + '.');
+    if (fund) { put('Управляющая компания', managerName(s) || '—', quotes(s.fund_manager || '') || 'Кто распоряжается деньгами фонда.'); if (s.fund_type) put('Тип фонда', s.fund_type.trim(), { 'интервальный': 'Паи можно сдать обратно только в' + NB + 'определённые дни.', 'открытый': 'Паи можно купить и' + NB + 'сдать обратно в' + NB + 'любой рабочий день.', 'биржевой': 'Паи покупают и' + NB + 'продают на' + NB + 'бирже, как акции.', 'закрытый': 'Паи нельзя сдать до' + NB + 'закрытия фонда.' }[s.fund_type.trim()] || 'Так фонд описан на' + NB + 'сайте биржи.'); }
+    else { put('Входит в' + NB + 'индекс KASE', s.in_kase_index ? 'да' : 'нет', 'В' + NB + 'индексе самые торгуемые акции биржи.'); put('Капитализация', s.market_cap ? big(s.market_cap, 'KZT') : '—', s.market_cap ? 'Столько стоят все такие акции вместе.' : 'Биржа не' + NB + 'публикует число акций или их цену.'); }
+    if (s.price != null) {
+      add('Последняя сделка', this.p$(s.price), dateLong(s.last_trade) + '.'); add('Дней с' + NB + 'торгами за' + NB + '12' + NB + 'месяцев', days == null ? '—' : num(days), days >= 200 ? 'Сделки были почти каждый рабочий день.' : days >= 100 ? 'Сделки проходят не' + NB + 'каждый день.' : days >= MIN_DAYS ? 'Сделки редкие: быстро продать может не' + NB + 'получиться.' : days ? 'Сделок почти нет: продать может быть трудно.' : 'Сделок не было: продать может быть трудно.');
+      add('Оборот за' + NB + '12' + NB + 'месяцев', s.turnover_1y ? big(s.turnover_1y, 'KZT') : '—', s.turnover_1y ? 'На' + NB + 'такую сумму прошло сделок' + (s.currency === 'USD' ? ', в' + NB + 'пересчёте на' + NB + 'тенге.' : '.') : days ? 'Сумму сделок биржа не' + NB + 'сообщила.' : 'За' + NB + 'это время сделок не' + NB + 'было.');
+      add('Дивиденды за' + NB + '12' + NB + 'месяцев', dt ? this.p$(dt) : s.no_div_source || !HAS_DIV ? 'нет данных' : 'нет', dt ? 'Это ' + share(dy, 1).replace(/,0%$/, '%') + ' от' + NB + (s.days_since_trade > 60 ? 'цены последней сделки.' : 'сегодняшней цены.') : s.no_div_source ? 'Биржа не' + NB + 'публикует выплаты по' + NB + 'этой бумаге. Они могли быть.' : HAS_DIV ? 'За' + NB + 'это время их не' + NB + 'назначали.' : 'В' + NB + 'этот раз сведения не' + NB + 'загрузились.');
+      if (s.vol != null) add('Разброс цены за' + NB + 'год', share(s.vol), 'Волатильность: насколько сильно обычно колеблется цена. Больше' + NB + '— рискованнее.');
+      if (s.max_drawdown != null) add('Наибольшее падение за' + NB + (s.weeks >= 150 ? 'три' + NB + 'года' : 'это время'), pct(s.max_drawdown, 1), 'От' + NB + 'вершины до' + NB + 'дна, цены на' + NB + 'конец недели.');
+    }
+    if (f.equity != null) put('Капитал', big(f.equity, 'KZT'), 'Собственные деньги ' + (bankLike(s) && s.org_code !== 'KSPI' ? 'банка' : 'компании') + ' по' + NB + 'последнему отчёту, без' + NB + 'долгов.'); if (f.leverage != null) put('Обязательства к' + NB + 'капиталу', num(f.leverage, 1), 'Столько долгов на' + NB + '1' + NB + '₸ капитала.' + (bankLike(s) ? ' У' + NB + 'банков это всегда много: вклады клиентов тоже долги.' : ''));
+    add('Сигнал программы', s.signal || 'нет оценки', F ? 'Зависит только от' + NB + 'шансов обогнать депозит: здесь ' + rare(F.prob_beat_rf) + NB + 'из' + NB + '100. Это не' + NB + 'совет.' : 'Без прогноза программа бумагу не' + NB + 'оценивает.'); if (s.score != null) add('Рейтинг', num(s.score) + NB + 'из' + NB + '100', 'Сравнение с' + NB + 'другими бумагами по' + NB + 'ожидаемому доходу, росту, дивидендам, падениям и' + NB + 'числу сделок.');
+    const R = this.risk(), notes = this.notes(), fixed = (s.notes || []).some((n) => !/^KASE не публикует/.test(n)), T2 = { id: 'h-i', notes }; if (s.price == null) return [{ ...T2, title: R.riskTitle, text: R.riskText, rows: id.concat(o) }];
+    return [{ id: 'h-n', title: R.riskTitle, text: R.riskText, notes: null, rows: o }, { ...T2, title: fixed ? 'Данные биржи пришлось поправить' : isFund(s) ? 'Что это за' + NB + 'фонд' : 'Паспорт бумаги', text: fixed ? 'Вот что мы сделали, чтобы старые цены можно было сравнивать с' + NB + 'новыми.' : (isFund(s) ? 'Как его найти и' + NB + 'кто им управляет.' : 'Как найти бумагу у' + NB + 'брокера и' + NB + 'что за' + NB + 'ней стоит.'), rows: id }];
+  }); }
+
+  notes() { const s = this.s, bad = isFund(s) ? 'пай' : 'акцию'; const a = (s.notes || []).map((n) => { let m;
+    if ((m = /^торги возобновились (\S+) после перерыва (\d+) мес/.exec(n))) return 'Торги возобновились ' + m[1] + ' после перерыва в' + NB + count(+m[2], 'month') + '. Более старые цены не' + NB + 'используем.';
+    if ((m = /^убрано разовых сделок по аномальной цене: (\d+)/.exec(n))) return 'Убрали ' + num(+m[1]) + NB + plural(+m[1], 'разовую сделку', 'разовые сделки', 'разовых сделок') + ' по' + NB + 'странной цене: сразу после ' + (+m[1] === 1 ? 'неё' : 'них') + ' цена возвращалась к' + NB + 'прежней.';
+    if ((m = /^цена до (\S+) пересчитана с коэффициентом ([\d.e+-]+)/.exec(n))) return 'Цены до' + NB + m[1] + ' умножили на' + NB + m[2].replace('.', ',') + '. Похоже, тогда был сплит (' + bad + ' раздробили на' + NB + 'несколько), объединение или смена единицы, в' + NB + 'которой считают цену.';
+    if (/^KASE не публикует выплаты по фондам/.test(n)) return 'Выплаты фондов биржа не' + NB + 'публикует. Если фонд делится доходом, как фонды облигаций, настоящая доходность выше показанной.';
+    return cap(n) + (/[.!?]$/.test(n) ? '' : '.'); }); return a.length ? a : null; }
+
+  renderVals() {
+    const s = this.s, m = [['месяц', s.ret_1m, 30], ['3 месяца', s.ret_3m, 91], ['полгода', s.ret_6m, 182], ['год', s.ret_1y, 365], ['3 года, в' + NB + 'среднем за' + NB + 'год', s.cagr_3y, 1096]].map((x) => ((s.days_since_trade || 0) < x[2] ? x : [x[0], null]));
+    return { ...this.head(), ...this.priceBlock(), moves: m.some((x) => x[1] != null) ? m.map(([name, v]) => ({ name: 'За' + NB + name, v: pct(v, 1) })) : null, movesLead: 'Как изменилась одна только цена, без' + NB + 'дивидендов', ...this.forecast(), ...this.firm(), dv: this.dividends(), ...this.payRows(), tables: this.facts() };
+  }
+}
+</script>

@@ -1,0 +1,348 @@
+<title>Облигация</title>
+<style>
+.big{font-size:calc(290px * min(1, 2.4 / var(--em)))}
+.sent{position:relative;z-index:1}.sum{color:#1A2BC4}.thin{display:none}
+.btn:hover{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 6px}
+.steps span{border-top:1px solid #B3B7C0;height:5px;margin-top:4px}.steps .on{border-top:5px solid #111214;margin-top:0}
+.fact{width:100%;border-collapse:separate;border-spacing:0;text-align:left}
+.fact th{vertical-align:baseline;padding:10px 16px 10px 0;border-bottom:1px solid #DFE1E6;font-weight:350}
+.fact th span{display:block;font-size:14px;line-height:1.4;color:#4E525A}
+.fact td{vertical-align:baseline;padding:10px 0;border-bottom:1px solid #DFE1E6;font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.25;letter-spacing:-0.01em;text-align:right;overflow-wrap:anywhere}
+.fact tr:first-child th,.fact tr:first-child td{border-top:1px solid #111214}
+@media (max-width:1279.98px){.sent{font-size:2.3vw !important}.big{font-size:calc(22.5vw * min(1, 2.4 / var(--em)))}.say{min-height:0 !important}}
+@media (max-width:999.98px){.sent{font-size:2.6vw !important}.btn-line{margin-top:18px !important}.two{gap:28px !important}.two>*+*{border-top:0}.two.facts{gap:0 !important}.facts>*+* tr:first-child th,.facts>*+* tr:first-child td{border-top:0}}
+@media (max-width:759.98px){
+.sent{font-size:22px !important}.co{font-size:34px !important}.big{font-size:calc(clamp(130px, 42vw, 290px) * min(1, 2.1 / var(--em)));margin-bottom:12px !important}
+.fact{table-layout:fixed}.fact td{width:48% !important;white-space:normal !important;font-size:19px}
+.cp{font-size:15px !important}.cp th,.cp td{padding-right:10px !important}.wide,.line{display:none}.thin{display:inline}
+}
+</style>
+
+<section aria-labelledby="h-main">
+<div style="margin-top:20px;font-size:16px">Назад в раздел <a href="#/bonds" style="display:inline-block;line-height:44px">Облигации</a></div>
+<div class="g" style="margin-top:10px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 24px;align-items:end">
+<div style="grid-column:1 / span 7">
+<p class="co" style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:42px;font-weight:350;line-height:1.1;letter-spacing:-0.024em;text-wrap:balance;overflow-wrap:break-word">{{ name }}</p>
+<p style="margin:10px 0 0;font-size:16px;color:#4E525A">{{ sub }}</p>
+<sc-if value="{{ ok }}"><div class="sent" style="margin-top:22px;font-family:'Source Serif 4',Georgia,serif;font-size:29px;line-height:1.3;letter-spacing:-0.01em"><label for="sum">Если вложить сегодня</label> <span style="white-space:nowrap">{{ pre }}<input id="sum" class="field sum" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-invalid="{{ sumBad }}" aria-describedby="sum-note" value="{{ text }}" onInput="{{ setSum }}" onBlur="{{ tidy }}" onKeyDown="{{ sumKey }}" style="width:{{ sumW }};height:41px;margin:0 {{ sumGap }} 0 4px">{{ post }}</span> {{ till }}</div></sc-if>
+<sc-if value="{{ !ok }}"><p class="sent" style="margin:22px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:29px;line-height:1.3;letter-spacing:-0.01em">Одна облигация стоит сегодня</p></sc-if>
+<div class="big" style="--em:{{ em }};margin:26px 0 -5px -0.03em;font-family:'Source Serif 4',Georgia,serif;font-weight:300;line-height:0.8;letter-spacing:-0.055em;word-spacing:-0.06em;color:{{ ink }};white-space:nowrap"><sc-if value="{{ usd }}"><span style="font-size:0.5em;vertical-align:0.54em;letter-spacing:0;margin-right:0.04em">$</span></sc-if>{{ total }}<sc-if value="{{ !usd }}"><span style="font-size:0.46em;vertical-align:0.6em;letter-spacing:0;margin-left:0.14em">{{ sym }}</span></sc-if></div>
+</div>
+<div class="say" style="grid-column:8 / span 5">
+<h1 id="h-main" class="h1" style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:50px;line-height:1.04;letter-spacing:-0.022em;text-wrap:balance;overflow-wrap:break-word">{{ headline }}</h1>
+<p style="margin:16px 0 0;font-size:18px;text-wrap:pretty"><sc-if value="{{ deckB }}"><b style="font-weight:550;color:{{ ink }}">{{ deckB }}</b> </sc-if>{{ deck }}</p>
+<div class="btn-line" style="margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px"><sc-if value="{{ canAdd }}"><a href="{{ addHref }}" class="btn" style="display:inline-block;line-height:48px;font-size:17px;text-decoration:none">Записать в портфель</a></sc-if><a href="{{ site }}" target="_blank" rel="noopener noreferrer" style="line-height:44px;font-weight:500">{{ siteName }}</a></div>
+</div>
+</div>
+<p id="sum-note" aria-live="polite" style="margin:20px 0 0;font-size:14px;color:#4E525A;text-wrap:pretty">{{ pieces }}</p>
+</section>
+
+<sc-if value="{{ hasWarn }}">
+<section class="g" aria-labelledby="h-w" style="margin-top:36px;border-top:1px solid #111214;padding-top:18px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 24px">
+<h2 id="h-w" style="grid-column:1 / span 4;margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:28px;line-height:1.12;letter-spacing:-0.018em">Что важно знать заранее</h2>
+<ul style="grid-column:5 / span 8;margin:0;padding:0;list-style:none">
+<sc-for list="{{ warns }}" as="w"><li style="padding:{{ w.pt }} 0 11px;border-top:{{ w.line }};text-wrap:pretty">{{ w.t }}<sc-if value="{{ w.more }}"> <button type="button" class="link" aria-expanded="{{ w.open }}" onClick="{{ w.pick }}" style="min-height:40px;margin:-8px 0">{{ w.name }}</button></sc-if></li></sc-for>
+</ul>
+</section>
+</sc-if>
+
+<section class="gap" aria-labelledby="h-pay" style="margin-top:56px">
+<div class="g" style="border-top:1px solid #111214;padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px;align-items:end">
+<h2 id="h-pay" class="h2" style="grid-column:1 / span 9;margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:350;font-size:66px;line-height:1;letter-spacing:-0.034em;text-wrap:balance">{{ payTitle }}</h2>
+<p class="lead" style="grid-column:10 / span 3;margin:0 0 8px;font-size:16px;line-height:1.45;text-wrap:pretty">{{ payLead }}</p>
+</div>
+<sc-if value="{{ ok }}">
+<figure style="margin:34px 0 0">
+<sc-for list="{{ pay }}" as="p"><svg class="{{ p.cls }}" viewBox="{{ p.box }}" width="100%" role="img" aria-label="{{ payAria }}">
+<path d="{{ p.out }}" stroke="#111214" stroke-width="1.5" fill="none"></path>
+<path d="{{ p.inn }}" stroke="#1A2BC4" stroke-width="1.5" fill="none"></path>
+<path d="{{ p.axis }}" stroke="#111214" stroke-width="1" fill="none"></path>
+<sc-for list="{{ p.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+</svg></sc-for>
+<figcaption class="g" style="margin-top:14px;border-top:1px solid #C9CCD2;padding-top:12px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 24px;font-size:14px;color:#4E525A">
+<span style="grid-column:1 / span 5;text-wrap:pretty">{{ payCap }}</span>
+<span style="grid-column:6 / span 7;text-wrap:pretty">Это обещанные выплаты, а&nbsp;не&nbsp;гарантия. Купоны сложены, а&nbsp;не&nbsp;вложены снова. Налоги и&nbsp;комиссии не&nbsp;вычтены.</span>
+</figcaption>
+</figure>
+</sc-if>
+</section>
+
+<section class="gap" aria-labelledby="h-risk" style="margin-top:64px">
+<div class="two" style="border-top:1px solid #111214;padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px">
+<div style="grid-column:1 / span 5">
+<h2 id="h-risk" class="h3" style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-0.026em;text-wrap:balance">{{ riskTitle }}</h2>
+<sc-if value="{{ rated }}"><div style="margin-top:22px;max-width:400px" role="img" aria-label="{{ riskAria }}"><div class="steps"><sc-for list="{{ steps }}" as="s"><span class="{{ s }}"></span></sc-for></div><div style="display:flex;justify-content:space-between;margin-top:3px;font-size:14px;color:#4E525A"><span>низкий</span><span>очень высокий</span></div></div></sc-if>
+<sc-for list="{{ riskText }}" as="t"><p style="margin:16px 0 0;max-width:430px;text-wrap:pretty">{{ t }}</p></sc-for>
+<p style="margin:14px 0 0;max-width:430px;font-size:14px;color:#4E525A;text-wrap:pretty">Это наша грубая оценка по&nbsp;виду заёмщика и&nbsp;обещанной доходности, а&nbsp;не&nbsp;кредитный рейтинг. Рейтинги агентств (S&amp;P, Moody’s, Fitch) и&nbsp;отчётность заёмщика смотрите отдельно.</p>
+</div>
+<figure style="grid-column:6 / span 7;margin:6px 0 0">
+<figcaption style="font-size:14px;color:#4E525A">{{ ladCap }}</figcaption>
+<sc-for list="{{ ladder }}" as="p"><svg class="{{ p.cls }}" viewBox="{{ p.box }}" width="100%" style="margin-top:8px" role="img" aria-label="{{ ladAria }}">
+<path d="{{ p.zero }}" stroke="#111214" stroke-width="1" fill="none"></path>
+<path d="{{ p.stems }}" stroke="#8B9099" stroke-width="1" fill="none"></path>
+<path d="{{ p.own }}" stroke="#1A2BC4" stroke-width="3" fill="none"></path>
+<sc-for list="{{ p.dots }}" as="d"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.f }}" stroke="{{ d.s }}" stroke-width="1.6"></circle></sc-for>
+<sc-for list="{{ p.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+</svg></sc-for>
+</figure>
+</div>
+</section>
+
+<sc-if value="{{ hasRates }}">
+<section class="gap" aria-labelledby="h-rate" style="margin-top:64px">
+<div class="two" style="border-top:1px solid #111214;padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px">
+<div style="grid-column:1 / span 5"><h2 id="h-rate" class="h3" style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-0.026em;text-wrap:balance">{{ rateTitle }}</h2>
+<sc-if value="{{ sens }}"><sc-for list="{{ rateText }}" as="t"><p style="margin:16px 0 0;max-width:430px;text-wrap:pretty">{{ t }}</p></sc-for></sc-if>
+<sc-if value="{{ rateSmall }}"><p style="margin:14px 0 0;max-width:430px;font-size:14px;color:#4E525A;text-wrap:pretty">{{ rateSmall }}</p></sc-if></div>
+<sc-if value="{{ !sens }}"><div style="grid-column:6 / span 7"><sc-for list="{{ rateText }}" as="t"><p style="margin:6px 0 0;max-width:620px;font-size:18px;text-wrap:pretty">{{ t }}</p></sc-for></div></sc-if>
+<sc-if value="{{ sens }}"><div style="grid-column:6 / span 7">
+<table style="width:100%;border-collapse:separate;border-spacing:0;text-align:right">
+<thead><tr>
+<th scope="col" style="width:32%;text-align:left;vertical-align:bottom;padding:0 8px 12px 0;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">Если ставки сразу</th>
+<th scope="col" class="line" style="width:28%;text-align:left;vertical-align:bottom;padding:0 8px 12px;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">Меньше или больше, чем сейчас</th>
+<th scope="col" style="width:16%;vertical-align:bottom;padding:0 0 12px;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">Цена</th>
+<th scope="col" style="width:24%;vertical-align:bottom;padding:0 0 12px 8px;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">{{ sensHead }}</th>
+</tr></thead><tbody>
+<sc-for list="{{ sensList }}" as="r"><tr>
+<th scope="row" style="text-align:left;padding:12px 8px 12px 0;border-bottom:1px solid #DFE1E6;font-weight:350;line-height:1.35">{{ r.text }}</th>
+<td class="line" style="padding:0 8px;border-bottom:1px solid #DFE1E6"><svg viewBox="0 0 200 56" width="100%" style="display:block" aria-hidden="true"><path d="{{ r.zero }}" stroke="#111214" stroke-width="1" fill="none"></path><path d="{{ r.bar }}" stroke="{{ r.c }}" stroke-width="2" fill="none"></path><circle cx="{{ r.x }}" cy="28" r="5" fill="{{ r.f }}" stroke="{{ r.c }}" stroke-width="2"></circle></svg></td>
+<td style="padding:0;border-bottom:1px solid #DFE1E6;font-family:'Source Serif 4',Georgia,serif;font-size:25px;letter-spacing:-0.02em;white-space:nowrap;color:{{ r.ink }}">{{ r.v }}</td>
+<td style="padding:0 0 0 8px;border-bottom:1px solid #DFE1E6;white-space:nowrap">{{ r.left }}</td>
+</tr></sc-for>
+</tbody></table>
+</div></sc-if>
+</div>
+</section>
+</sc-if>
+
+<section class="gap" aria-labelledby="h-price" style="margin-top:64px">
+<div class="g" style="border-top:1px solid #111214;padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 24px;align-items:end">
+<h2 id="h-price" class="h3" style="grid-column:1 / span 8;margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-0.026em;text-wrap:balance">{{ pastTitle }}</h2>
+<p style="grid-column:9 / span 4;margin:0 0 5px;font-size:16px;line-height:1.45;text-wrap:pretty">{{ pastLead }}</p>
+</div>
+<sc-if value="{{ hasHist }}">
+<div class="sent" role="group" aria-label="За какой срок показать цену" style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px;font-family:'Source Serif 4',Georgia,serif;font-size:29px;line-height:1.3;letter-spacing:-0.01em">
+<span class="lab">Цена по сделкам за</span>
+<sc-for list="{{ terms }}" as="t"><button type="button" class="pick" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.name }}</button></sc-for>
+</div>
+<sc-if value="{{ drawn }}">
+<figure style="margin:16px 0 0">
+<sc-for list="{{ chart }}" as="a"><svg class="{{ a.cls }}" viewBox="{{ a.box }}" width="100%" role="img" aria-label="{{ chartAria }}">
+<path d="{{ a.grid }}" stroke="#DFE1E6" stroke-width="1" fill="none"></path>
+<path d="{{ a.par }}" stroke="#111214" stroke-width="1" stroke-dasharray="2 3" fill="none"></path>
+<path d="{{ a.past }}" stroke="#111214" stroke-width="{{ a.wp }}" fill="none" stroke-linejoin="round"></path>
+<sc-for list="{{ a.dots }}" as="d"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.f }}" stroke="{{ d.s }}" stroke-width="1.5"></circle></sc-for>
+<sc-for list="{{ a.texts }}" as="t"><text x="{{ t.x }}" y="{{ t.y }}" text-anchor="{{ t.a }}" font-size="{{ t.s }}" font-weight="{{ t.w }}" font-family="{{ t.f }}" fill="{{ t.c }}">{{ t.t }}</text></sc-for>
+</svg></sc-for>
+<figcaption style="margin-top:14px;border-top:1px solid #C9CCD2;padding-top:12px;font-size:14px;color:#4E525A;text-wrap:pretty">{{ chartCap }}</figcaption>
+</figure>
+</sc-if>
+</sc-if>
+<sc-if value="{{ !drawn }}"><p aria-live="polite" style="margin:18px 0 0;max-width:640px">{{ noChart }}</p></sc-if>
+</section>
+
+<sc-if value="{{ hasCp }}">
+<section class="gap" aria-labelledby="h-cp" style="margin-top:64px">
+<div class="two" style="border-top:1px solid #111214;padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px">
+<div style="grid-column:1 / span 4"><h2 id="h-cp" class="h3" style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-0.026em;text-wrap:balance">{{ cpTitle }}</h2>
+<p style="margin:18px 0 0;max-width:430px;text-wrap:pretty">{{ cpText }}</p>
+<p style="margin:14px 0 0;max-width:430px;font-size:14px;color:#4E525A;text-wrap:pretty">{{ cpSmall }}</p></div>
+<div style="grid-column:5 / span 8">
+<table class="cp" style="width:100%;border-collapse:separate;border-spacing:0;font-size:17px;text-align:right">
+<thead><tr>
+<th scope="col" style="width:27%;text-align:left;vertical-align:bottom;padding:0 8px 12px 0;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">Когда заплатят</th>
+<th scope="col" style="width:27%;text-align:left;vertical-align:bottom;padding:0 8px 12px 0;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">Кому: владельцам на&nbsp;дату</th>
+<th scope="col" style="width:13%;vertical-align:bottom;padding:0 0 12px;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">Ставка, в&nbsp;год</th>
+<th scope="col" class="wide" style="width:13%;vertical-align:bottom;padding:0 0 12px 12px;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">За раз, от&nbsp;долга</th>
+<th scope="col" style="width:20%;vertical-align:bottom;padding:0 0 12px;border-bottom:1px solid #111214;font-size:14px;line-height:1.3;font-weight:400;color:#4E525A">На одну облигацию</th>
+</tr></thead><tbody>
+<sc-for list="{{ cps }}" as="r" key="{{ r.id }}"><tr style="color:{{ r.c }}">
+<th scope="row" style="text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid #DFE1E6;font-weight:{{ r.w }};line-height:1.35"><span class="wide">{{ r.pay }}</span><span class="thin">{{ r.payS }}</span><sc-if value="{{ r.status }}"><span style="display:block;font-size:14px;color:#4E525A;font-weight:350">{{ r.status }}</span></sc-if></th>
+<td style="text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid #DFE1E6;line-height:1.35"><span class="wide">{{ r.date }}</span><span class="thin">{{ r.dateS }}</span></td>
+<td style="padding:8px 0;border-bottom:1px solid #DFE1E6">{{ r.rate }}</td>
+<td class="wide" style="padding:8px 0 8px 12px;border-bottom:1px solid #DFE1E6">{{ r.part }}</td>
+<td style="padding:8px 0;border-bottom:1px solid #DFE1E6;white-space:nowrap;font-weight:{{ r.w }}">{{ r.sum }}</td>
+</tr></sc-for>
+</tbody></table>
+<sc-if value="{{ moreCp }}"><button type="button" class="link" aria-expanded="{{ allCp }}" onClick="{{ toggleCp }}" style="margin-top:6px">{{ moreCp }}</button></sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+
+<section class="gap" aria-labelledby="h-f" style="margin-top:64px;border-top:1px solid #111214;padding-top:22px">
+<h2 id="h-f" class="h3" style="margin:0;max-width:980px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-0.026em;text-wrap:balance">{{ factTitle }}</h2>
+<div class="two facts" style="margin-top:28px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px">
+<sc-for list="{{ facts }}" as="f"><div style="grid-column:{{ f.col }}"><table class="fact"><tbody><sc-for list="{{ f.rows }}" as="r"><tr><th scope="row">{{ r.name }}<span>{{ r.text }}<sc-if value="{{ r.href }}"> <a href="{{ r.href }}" style="padding:12px 0">{{ r.link }}</a></sc-if></span></th><td style="width:{{ r.tw }};white-space:{{ r.nw }}">{{ r.value }}</td></tr></sc-for></tbody></table></div></sc-for>
+</div>
+</section>
+
+<script>
+const KIND = { 'Государственные РК': 'государство', 'Квазигосударственные': 'государственная компания', 'Банки': 'банк', 'Корпоративные': 'компания', 'МФО и ломбарды': 'микрокредитная компания', 'Международные организации': 'международная организация', 'Иностранные государства': 'другое государство' };
+const INCUR = { KZT: 'в тенге', USD: 'в долларах', EUR: 'в евро', RUB: 'в рублях', CNY: 'в юанях', AED: 'в дирхамах', GBP: 'в фунтах' }, inMoney = (c) => (INCUR[c] || 'в ' + c).replace(' ', NB);
+const OFTEN = { 1: 'каждый месяц', 2: 'раз в' + NB + 'два месяца', 3: 'раз в' + NB + 'три месяца', 4: 'раз в' + NB + 'четыре месяца', 6: 'дважды в' + NB + 'год', 12: 'раз в' + NB + 'год' };
+const MON = ['янв', 'фев', 'март', 'апр', 'май', 'июнь', 'июль', 'авг', 'сент', 'окт', 'нояб', 'дек']; // коротко для осей
+const SPANS = [[12, 'год'], [36, '3 года'], [0, 'всё время']];
+const trim = (v, d = 2) => rate(v, d).replace(/(,\d*?)0+%$/, '$1%').replace(',%', '%');
+const small = (v, c) => cash(v, c, v && Math.abs(v) < 0.095 ? 4 : Math.abs(v - Math.round(v)) > 0.004 ? 2 : 0); // деньги за одну облигацию, бывают доли цента
+const calm = (s) => s.replace(/эмитент(а|у|ом)?/g, (_, e) => 'заёмщик' + (e || '')).replace(/гособлигациям/g, 'облигациям государства').replace(/гособлигаций/g, 'облигаций государства').replace(/(\d)\.(\d)/g, '$1,$2').replace(/(^|\s)-(?=\d)/g, '$1−').replace(/ п\.п\./g, NB + 'п.п.');
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props); const b = findBond(props.ex, props.code), amt = b.currency === 'KZT' || b.currency === 'RUB' ? 100000 : 1000, H = b.hist && b.hist.t.length ? b.hist : { t: [], p: [] };
+    const fit = SPANS.find(([m]) => H.t.filter((t) => !m || t >= monthsAgo(m)).length > 1); this.state = { amt, text: showSum(amt), term: fit ? fit[0] : 0, all: false, full: false };
+  }
+  get b() { return findBond(this.props.ex, this.props.code); }
+  title() { return bondTitle(this.b); }
+
+  // ---- выплаты: один штрих — сотая доля вложенного (или больше, если выплаты очень велики)
+  flows() { // будущие выплаты, % от вложенного: {pay, c — купон, d — долг}
+    const b = this.b, k = 100 / b.dirty, m = {}; const at = (d) => (m[d] = m[d] || { pay: d, c: 0, d: 0 });
+    couponRows(b, 0).forEach((r) => { at(r.pay.slice(0, 7) === b.maturity.slice(0, 7) ? b.maturity : r.pay).c += r.amount * k; }); at(b.maturity).d += 100 * k; return Object.values(m).sort((p, q) => (p.pay < q.pay ? -1 : 1));
+  }
+  payChart(W, amt) {
+    const b = this.b, F = this.flows(), tiny = W < 500, slim = W < 700, cap0 = W > 1100 ? 10 : W > 900 ? 9 : W > 700 ? 7 : W > 500 ? 6 : 4, cur = b.currency, money = (v) => (tiny || Math.abs(v) >= 1e7 ? cashShort(v, cur) : cash(v, cur, cashDec(amt, cur))); let cols;
+    if (F.length <= cap0) cols = F.map((f) => ({ c: f.c, d: f.d, t: monthNom(f.pay), t2: '', two: [NOM[YM(f.pay)[1]], String(YM(f.pay)[0])] }));
+    else { const y0 = YM(F[0].pay)[0], y1 = YM(F[F.length - 1].pay)[0], n = y1 - y0 + 1, near = [3, 6].map((q) => { const g = new Map(); F.forEach((f) => { const [yy, mm] = YM(f.pay), i = Math.floor(mm / q), k = yy + '.' + i; if (!g.has(k)) g.set(k, { t: MON[i * q] + '–' + MON[i * q + q - 1], t2: String(yy), c: 0, d: 0 }); g.get(k).c += f.c; g.get(k).d += f.d; }); return [...g.values()]; }).find((g) => g.length <= (tiny ? 3 : cap0));
+      if (near) cols = near; else { const step = [1, 2, 3, 4, 5, 10, 15, 20, 25, 50].find((s) => Math.ceil(n / s) <= cap0) || Math.ceil(n / cap0); cols = Array.from({ length: Math.ceil(n / step) }, (_, i) => { const a = y0 + i * step, z = Math.min(y1, a + step - 1); const cut = slim && Math.floor(a / 100) !== Math.floor(z / 100); return { a, z, c: 0, d: 0, t: a === z ? String(a) : a + '–' + (cut ? '' : slim ? String(z).slice(2) : z), t2: cut && a !== z ? String(z) : '' }; }); F.forEach((f) => { const q = cols[Math.floor((YM(f.pay)[0] - y0) / step)]; q.c += f.c; q.d += f.d; }); } }
+    const n = cols.length, pitch = W / (n + 1), bw = Math.min(n < 4 ? 170 : 120, pitch * (tiny ? 0.72 : 0.62)), x = (i) => i * (W - bw) / n, wide = Math.max(...cols.map((c) => measure(c.t))), per = 4, gx = 3, dash = (bw - (per - 1) * gx) / per, dy = 4, most = Math.max(100, ...cols.map((c) => c.c + c.d)), u = [1, 2, 5, 10, 20, 50].find((q) => Math.ceil(most / q / per) <= 48) || 100;
+    if (cols[0].two && (tiny || wide + 10 > x(1) || (n > 1 && x(n - 1) + wide + 10 > W - measure(cols[n - 1].t)))) cols.forEach((c) => { [c.t, c.t2] = c.two; }); // месяц и год в две строки, если в одну тесно
+    const rowsOf = (v) => Math.ceil(Math.max(0, v / u - 0.1) / per), tall = Math.max(rowsOf(100), ...cols.map((c) => rowsOf(c.c) + rowsOf(c.d) + (c.c && c.d ? 1.5 : 0))) * dy, bigS = tiny ? 21 : slim ? 25 : 34, top = bigS + 34, B = top + tall + 26, texts = [];
+    const stack = (i, from, v) => { let p = ''; const q = v / u; for (let k = 0; k < Math.ceil(q - 0.1); k++) { const row = Math.floor(k / per), l = x(i) + (k % per) * (dash + gx), yy = B - 6 - from - row * dy; p += seg(l, yy, l + dash * Math.min(1, q - k), yy); } return p; };
+    let inn = '', axis = seg(0, B, W, B); const H = (i) => { const c = cols[i - 1]; return B - 6 - (rowsOf(c.c) + rowsOf(c.d) + (c.c && c.d ? 1.5 : 0)) * dy; };
+    cols.forEach((c, i) => { inn += stack(i + 1, 0, c.c); inn += stack(i + 1, c.c ? rowsOf(c.c) * dy + 6 : 0, c.d); }); for (let i = 0; i <= n; i++) axis += seg(x(i), B, x(i), B + 6);
+    const label = (i, t, t2) => { const a = i === n ? 'end' : 'start', px = i === n ? W : x(i); texts.push(T(px, B + 24, t, { a, c: i ? MUT : INK, w: i ? 400 : 500 })); if (t2) texts.push(T(px, B + 42, t2, { a, c: MUT })); };
+    label(0, 'сегодня', ''); cols.forEach((c, i) => label(i + 1, c.t, c.t2));
+    const boxes = [], end = money(amt * (cols[n - 1].c + cols[n - 1].d) / 100), endT = cols[n - 1].c ? (n < 3 && tiny ? 'долг и купон' : F.length <= cap0 ? 'долг и последний купон' : 'долг и последние купоны') : 'возврат долга', first = money(amt), firstT = 'отдаёте сегодня';
+    const small0 = cols.slice(0, -1).map((c, i) => { const t = '+' + money(amt * c.c / 100), s = tiny ? 14.5 : slim ? 16 : 20, w = measure(t, s, true); return { t, s, w, x: x(i + 1), y: H(i + 1) - 9 }; }), room = (W - bw) / n - 8, each = Math.max(1, Math.ceil(Math.max(0, ...small0.map((q) => q.w)) / room)), shown = small0.filter((q, i) => i % each === 0);
+    shown.forEach((q) => { texts.push(T(q.x, q.y, q.t, { s: q.s, serif: true, c: U })); boxes.push([q.x, q.y - q.s, q.x + q.w, q.y + 4]); });
+    const lift = (l, r, y) => { let v = y; boxes.forEach((q) => { if (l < q[2] + 8 && r > q[0] - 8 && v > q[1] - 6 && v - bigS - 16 < q[3]) v = q[1] - 8; }); return Math.max(bigS + 14, v); };
+    const w0 = Math.max(measure('−' + first, bigS, true), measure(firstT, 14)), wn = Math.max(measure('+' + end, bigS, true), measure(endT, 14)), ya = lift(0, w0, B - 6 - rowsOf(100) * dy - 9), yz = lift(W - wn, W, H(n) - 9);
+    texts.push(T(0, ya - 18, '−' + first, { s: bigS, serif: true }), T(0, ya, firstT), T(W, yz - 18, '+' + end, { s: bigS, serif: true, c: U, a: 'end' }), T(W, yz, endT, { a: 'end' }));
+    return { box: '0 0 ' + W + ' ' + Math.ceil(B + (cols.some((c) => c.t2) ? 50 : 32)), out: stack(0, 0, 100), inn, axis, texts, u };
+  }
+
+  // ---- сколько платят другие: строки, самая доходная сверху
+  ladder(L, W) {
+    const tiny = W < 500, h = tiny ? 66 : 62, X0 = tiny ? 0 : Math.max(W < 600 ? 212 : 236, ...L.map((a) => measure(a.n, 15.5, false, a.own ? 550 : 400) + 18)), big = tiny ? 34 : 44, wv = Math.max(...L.map((a) => measure(a.v, a.own ? big : 25, true))), X1 = W - wv - 26, lo = Math.min(0, ...L.map((a) => a.y)), hi = Math.max(0.5, ...L.map((a) => a.y)), x = (v) => X0 + (X1 - X0) * (v - lo) / (hi - lo), texts = [], dots = []; let stems = '', own = 'M0 0';
+    L.forEach((a, i) => { const y = (tiny ? 46 : 32) + i * h, px = x(a.y); if (a.own) own = seg(x(0), y, px, y); else stems += seg(x(0), y, px, y); dots.push({ x: f1(px), y, r: a.own ? 7 : 5.5, f: a.own ? U : '#fff', s: a.own ? U : GREY });
+      texts.push(tiny ? T(0, y - 16, a.n, { w: a.own ? 500 : 400, c: a.own ? U : INK }) : T(0, y + 5, a.n, { s: 15.5, w: a.own ? 550 : 400, c: a.own ? U : INK }), T(Math.max(px, x(0)) + 16, y + (a.own ? big * 0.32 : 8), a.v, { s: a.own ? big : 25, serif: true, c: a.own ? U : INK })); });
+    return { box: '0 0 ' + W + ' ' + (L.length * h + (tiny ? 0 : 6)), zero: tiny ? 'M0 0' : seg(x(0), 6, x(0), L.length * h), stems: stems || 'M0 0', own, texts, dots };
+  }
+
+  // ---- цена по сделкам
+  priceChart(P, W, H) {
+    const small0 = W < 600, tiny = W < 500, n = P.length, X0 = tiny ? 46 : 58, X1 = W - (small0 ? 104 : 176), Y0 = 34, Y1 = H - 34, YB = Y1 - 34, v = P.map((p) => p.p), mn = Math.min(...v), mx = Math.max(...v), flat = mx - mn < 0.02, a = ms(P[0].t), z = Math.max(ms(ASOF), a + DAY), x = (t) => X0 + (X1 - X0) * (ms(t) - a) / (z - a), y = (q) => (flat ? (Y0 + YB) / 2 : YB - (YB - Y0) * (q - mn) / (mx - mn)), texts = [], dots = []; let grid = '', par = 'M0 0';
+    const ticks = flat ? [mn] : niceTicks(mn, mx, 5), d = !flat && niceStep(mx - mn, 5) < 1 ? 1 : flat ? 2 : 0, has100 = mn <= 100 && mx >= 100;
+    ticks.forEach((q) => { if (has100 && Math.abs(y(q) - y(100)) < 20 && q !== 100) return; if (q === 100 && has100) return; grid += seg(0, y(q), X1, y(q)); texts.push(T(0, y(q) - 6, trim(q, d), { c: MUT })); });
+    if (has100) { par = seg(0, y(100), X1, y(100)); texts.push(T(0, y(100) - 6, '100%', { w: 500 })); }
+    grid += seg(0, Y1, X1, Y1); const days = (z - a) / DAY, last = 'сегодня'; let free = X0 - 4;
+    const put = (iso0, t) => { const px = x(iso0); if (px < X0 - 1 || px > X1 - 8) return; grid += seg(px, Y1, px, Y1 + 6); if (px >= free && px + measure(t) + 14 < X1 - measure(last, 14, false, 500)) { texts.push(T(px, Y1 + 24, t, { c: MUT })); free = px + measure(t) + 14; } };
+    if (days < 50) { const st = Math.max(3, Math.ceil(days / (tiny ? 2 : 5))); for (let k = 0; k < days; k += st) put(addDays(P[0].t, k), dayMonth(addDays(P[0].t, k))); }
+    else { const span = days / 30.44, most = tiny ? 3 : 6, st = [1, 2, 3, 4, 6, 12, 24, 36, 60, 120].find((s) => span / s <= most + 0.2) || 240; let [yy, mm] = YM(P[0].t); for (let k = 0, m = mm + 1; k < 700; k++, m++) { const dd = iso(Date.UTC(yy, m, 1)); if (dd > ASOF) break; const [y2, m2] = YM(dd); if ((y2 * 12 + m2) % st) continue; put(dd, st >= 12 ? String(y2) : m2 ? NOM[m2] : String(y2)); } }
+    texts.push(T(X1, Y1 + 24, last, { a: 'end', w: 500 }));
+    if (n <= 40) P.forEach((p) => dots.push({ x: f1(x(p.t)), y: f1(y(p.p)), r: 3, f: INK, s: '#fff' }));
+    let hi = 0, lo = 0; v.forEach((q, i) => { if (q > v[hi]) hi = i; if (q < v[lo]) lo = i; }); const say = (i, up) => { const px = x(P[i].t), t = rate(v[i]) + (small0 ? '' : ', ' + (days < 400 ? dayMonth(P[i].t) : monthNom(P[i].t))), w = measure(t, 14.5) / 2, cx = Math.max(X0 + w - 6, Math.min(X1 - w, px)); dots.push({ x: f1(px), y: f1(y(v[i])), r: 4.5, f: '#fff', s: INK }); texts.push(T(cx, y(v[i]) + (up ? -13 : 24), t, { s: 14.5, a: 'middle' })); };
+    if (!flat && hi !== n - 1) say(hi, true); if (!flat && lo !== n - 1) say(lo, false);
+    const e = P[n - 1], big = small0 ? 21 : 27, ey = Math.max(24, Math.min(Y1 - 24, y(e.p))), stale = daysBetween(e.t, ASOF) > 20, ex = x(e.t); dots.push({ x: f1(ex), y: f1(y(e.p)), r: 5, f: INK, s: '#fff' }); if (stale) grid += seg(ex, y(e.p), X1, y(e.p));
+    texts.push(T(X1 + 14, ey + big * 0.32, rate(e.p), { s: big, serif: true }), T(X1 + 14, ey + big * 0.32 + 19, small0 ? 'сделка' : 'последняя сделка'), T(X1 + 14, ey + big * 0.32 + 37, small0 ? fmtDate(e.t) : dateLong(e.t), { c: MUT }));
+    return { box: '0 0 ' + W + ' ' + H, grid, par, past: line(P.map((p) => [x(p.t), y(p.p)])), wp: n > 300 ? 1.4 : small0 ? 1.6 : 2, texts, dots };
+  }
+
+  // ---- всё, что не зависит от суммы и срока
+  fixed() {
+    if (this.memo) return this.memo; const b = this.b, cur = b.currency, bank = cur === 'KZT' ? DATA.rf_kzt : cur === 'USD' ? DATA.rf_usd : null, hold = bondHold(b, 100), ok = !!hold && b.dirty > 0 && !!b.maturity, gap = b.ytm == null || bank == null || b.short ? null : Math.round((b.ytm - bank) * 100) / 100, risk = riskRank(b), o = { ok, bank, gap };
+    const who = KIND[b.category] || b.category, depN = (cur === 'USD' ? 'Долларовый депозит' : 'Депозит'), sane = b.ytm != null && !b.short && b.ytm > 0, y = trim(b.ytm), left = yearsLeft(b), money = (v) => small(v, cur);
+    o.name = issuerName(b); o.sub = 'Облигация ' + b.code + ', биржа ' + b.exchange + ', ' + who; o.usd = cur === 'USD'; o.sym = curSym(cur); o.pre = cur === 'USD' ? '$' : ''; o.post = cur === 'USD' ? ',' : curSym(cur) + ','; o.till = ok ? 'к' + NB + dateLong(b.maturity) + NB + 'года обещают вернуть' : '';
+    o.parts = !b.amortizing && /част\S* номинальн|номинальн\S* стоимост\S* будет уменьшаться/i.test(b.special || '');
+    o.site = b.url; o.siteName = 'Страница на сайте ' + b.exchange; o.canAdd = b.dirty != null; o.addHref = '#/portfolio?add=' + encodeURIComponent(pfText(asPaper(b)));
+    o.headline = !ok ? (b.amortizing ? 'Долг возвращают частями, поэтому итог заранее не' + NB + 'посчитать' : 'Биржа не' + NB + 'публикует выплаты, поэтому итог не' + NB + 'посчитать')
+      : b.short ? (hold.gain < 0 ? 'Долг вернут через ' + left + ', но' + NB + 'меньше, чем вы заплатите' : 'Долг вернут уже через ' + left)
+        : hold.gain < 0 || b.ytm < 0 ? 'По такой цене вернут меньше, чем вы заплатите' : b.ytm == null ? 'Доходность по' + NB + 'этой облигации посчитать нельзя'
+          : risk === 5 ? 'Обещает ' + y + ' в' + NB + 'год, но' + NB + 'оценить риск не' + NB + 'получилось' : risk > 1 ? (gap != null && gap < 0 ? 'Обещает меньше депозита, хотя риск ' + b.risk : 'Обещает ' + y + ' в' + NB + 'год, но' + NB + 'риск ' + b.risk)
+            : gap == null ? 'Обещает ' + y + ' в' + NB + 'год ' + inMoney(cur) : Math.abs(gap) < 0.25 ? 'Обещает ' + y + ' в' + NB + 'год, почти как депозит' : 'Обещает ' + y + ' в' + NB + 'год, это ' + (gap > 0 ? 'больше' : 'меньше') + ' депозита';
+    o.gain = hold ? hold.gain : 0; o.when = left; const dep = b.short ? 'Годовой процент на' + NB + 'таком коротком сроке обманчив, смотрите на' + NB + 'сумму.' : gap == null ? (b.ytm == null ? '' : 'Ставки депозита ' + inMoney(cur) + ' у' + NB + 'нас нет, сравнить не' + NB + 'с' + NB + 'чем.') : depN + ' сегодня даёт ' + trim(bank) + ' в' + NB + 'год, ' + (gap === 0 ? 'столько же.' : 'это на' + NB + num(Math.abs(gap), 2) + NB + 'п.п. ' + (gap > 0 ? 'меньше.' : 'больше.'));
+    o.deck = !ok ? (b.maturity ? 'Последнюю часть долга обещают вернуть ' + dateLong(b.maturity) + NB + 'года. График частей биржа не' + NB + 'публикует в' + NB + 'пригодном для расчёта виде, смотрите его в' + NB + 'документах выпуска.' : 'Когда и' + NB + 'сколько заплатит заёмщик, смотрите в' + NB + 'документах выпуска на' + NB + 'сайте биржи.') + (b.ytm == null || b.short ? '' : ' Доходность по' + NB + 'расчёту биржи' + NB + '— ' + y + ' в' + NB + 'год.')
+      : (hold.gain < 0 ? 'Столько вы потеряете, даже если заёмщик заплатит всё вовремя' : 'Столько сверху ' + (couponRows(b, 0).length ? 'дадут купоны и' + NB + 'возврат долга' : 'даст возврат долга: вернут больше, чем вы заплатите сегодня') + ', если заёмщик заплатит всё вовремя') + (b.link ? ', а' + NB + 'купон не' + NB + 'изменится' : '') + '. ' + (b.special ? (o.parts ? 'На' + NB + 'деле долг отдают частями раньше, поэтому и' + NB + 'купоны будут меньше: расчёт этого не' + NB + 'учитывает. ' : 'Особенность выпуска расчёт не' + NB + 'учитывает, она описана ниже. ') : '') + dep;
+
+    // предупреждения
+    o.warn = bondWarnings(b).map((t) => cap(calm(t.replace(/^Внимание: /, '').replace(/^Номинал гасится частями до даты погашения/, 'Долг возвращают частями до' + NB + 'последнего дня').replace(/^До погашения меньше/, 'До возврата долга меньше').replace('продать её до погашения', 'продать её раньше срока').replace('купон и цену', 'цену и купон')).replace(/&quot;/g, '"')));
+
+    // выплаты; у некоторых выпусков то, что долг возвращают частями, видно только из описания особенности
+    const fut = couponRows(b, 0), all = couponRows(b, 999), gaps = (fut.length > 1 ? fut : all).map((c, i, q) => (i ? daysBetween(q[i - 1].pay, c.pay) : null)).filter(Boolean), step = gaps.length ? Math.round(median(gaps) / 30.4) : 0, often = OFTEN[step] || 'по' + NB + 'графику', end = b.maturity ? monthIn(b.maturity) + NB + 'года' : '';
+    o.payTitle = !b.maturity ? 'График выплат биржа не' + NB + 'публикует' : b.amortizing || o.parts ? 'Проценты приходят ' + often + ', а' + NB + 'долг возвращают частями до' + NB + OF[YM(b.maturity)[1]] + NB + YM(b.maturity)[0] + NB + 'года' : !fut.length ? 'Купонов нет: ' + (all.length ? 'остался только возврат долга ' : 'всё вернут одним платежом ') + end : fut.length === 1 ? 'Остался последний купон, и' + NB + (daysBetween(fut[0].pay, b.maturity) < 15 ? 'он придёт вместе с' + NB + 'долгом ' : 'потом вернут долг, ') + end : 'Проценты приходят ' + often + ', а' + NB + 'сам долг вернут ' + end;
+    const one = fut[0]; o.payLead = !b.maturity ? 'Без' + NB + 'графика не' + NB + 'видно, когда и' + NB + 'сколько вам заплатят.' : one && b.coupon_rate ? 'Эти проценты называют купоном. ' + (b.link ? 'Сейчас он ' : 'Он постоянный: ') + trim(b.coupon_rate) + ' в' + NB + 'год от' + NB + 'долга в' + NB + money(b.nominal) + ', то' + NB + 'есть ' + money(one.sum) + ' за' + NB + 'раз на' + NB + 'одну облигацию.' + (b.link ? ' Потом он изменится.' : '') : 'Купон' + NB + '— это проценты по' + NB + 'ходу дела. Здесь их нет: облигацию продают дешевле, чем вернут, эта разница и' + NB + 'есть доход.';
+
+    // риск
+    o.rated = risk < 5; o.riskTitle = risk < 5 ? 'Риск, что деньги не' + NB + 'вернут, ' + b.risk : 'Риск, что деньги не' + NB + 'вернут, оценить не' + NB + 'получилось'; o.riskAria = 'Риск ' + b.risk + ': ' + (risk + 1) + ' из 5'; o.steps = [0, 1, 2, 3, 4].map((i) => (i <= risk ? 'on' : ''));
+    const gov = b.category === 'Государственные РК', note = b.ytm == null && /^не с чем сравнить/.test(b.risk_note || '') ? 'доходность посчитать нельзя, поэтому сравнить её не' + NB + 'с' + NB + 'чем' : /^Республика Казахстан или/.test(b.risk_note || '') ? (gov ? 'заёмщик' + NB + '— само государство' : 'заёмщик' + NB + '— международная организация развития') : calm((b.risk_note || '').replace(/^премия к гособлигациям [+\-−]?[\d.]+ п\.п\.( — )?/, '')).trim(), sp = sane ? b.spread : null, spr = sp == null ? null : Math.round(sp * 100) / 100;
+    o.riskText = [spr == null ? '' : Math.abs(spr) < 0.1 ? 'Облигация обещает почти столько же, сколько ' + (gov ? 'другие облигации государства' : 'государство') + ' на' + NB + 'похожий срок.' : spr > 0 ? 'Облигация обещает на' + NB + num(spr, 2) + NB + 'п.п. больше, чем государство на' + NB + 'похожий срок.' + (gov ? '' : ' Эта надбавка и' + NB + 'есть плата за' + NB + 'риск.') : 'Облигация обещает на' + NB + num(spr, 2) + NB + 'п.п. меньше, чем государство на' + NB + 'похожий срок.', note ? cap(note) + '.' : ''].filter(Boolean);
+    const S = bondStats(), mfo = b.category === 'МФО и ломбарды', corp = ['Банки', 'Корпоративные', 'Квазигосударственные'].includes(b.category), usual = cur !== 'KZT' ? null : mfo ? S.mfo : corp ? S.corp : null;
+    const L = [sane && { n: 'Эта облигация', y: b.ytm, own: true }, b.gov_yield != null && { n: 'Государство, тот же срок', y: b.gov_yield }, bank != null && { n: depN + ' сегодня', y: bank }, usual != null && { n: mfo ? 'Обычно у микрокредитных' : 'Обычно у банков и компаний', y: usual }].filter(Boolean).map((a) => ({ ...a, v: rate(a.y) })).sort((p, q) => q.y - p.y);
+    if (!sane && L.length < 2) L.length = 0; o.ladder = L.length ? views([[708], [540], [712], [520], [350]], (w) => this.ladder(L, w)) : []; o.ladCap = !L.length ? 'Сравнить доходность не' + NB + 'с' + NB + 'чем.' : 'Сколько процентов в' + NB + 'год обещают ' + inMoney(cur) + (sane ? '' : '. Доходности этой облигации здесь нет: ' + (b.ytm == null ? 'посчитать её нельзя' : b.short ? 'до' + NB + 'возврата долга слишком мало времени' : 'по' + NB + 'такой цене она отрицательная')) + '.'; o.ladAria = 'Доходность в год: ' + L.map((a) => a.n + ' ' + a.v).join(', ');
+
+    // ставки
+    o.sens = !!b.sens; o.hasRates = !!(b.sens || b.link); if (o.hasRates) { const u = b.sens && b.sens.up1, z = u != null && Math.abs(u) < 0.0005;
+      o.rateTitle = !b.sens ? (b.link === 'rate' ? 'Купон меняется вслед за' + NB + 'ставками, поэтому цена от' + NB + 'них почти не' + NB + 'зависит' : b.link === 'inflation' ? 'Купон меняется вслед за' + NB + 'инфляцией' : 'Купон может измениться') : z ? 'Ставки на' + NB + 'цену почти не' + NB + 'влияют: долг вернут уже скоро' : 'Если ставки вырастут на' + NB + '1' + NB + 'п.п., цена ' + (u < 0 ? 'упадёт' : 'вырастет') + ' на' + NB + num(u * 100, 1) + '%';
+      o.rateText = [b.link && LINK[b.link] ? LINK[b.link][1] : '', b.sens ? 'Это важно, только если продавать раньше срока. Если держать до' + NB + 'конца и' + NB + 'заёмщик платит, вы получите обещанное при' + NB + 'любых ставках.' : ''].filter(Boolean);
+      o.rateSmall = b.sens ? 'П.п.' + NB + '— процентный пункт, например с' + NB + '14% до' + NB + '15%. Показано мгновенное изменение цены, без' + NB + 'купонов. Дюрация ' + num(b.sens.dur, 1) + ': чем больше это число, тем сильнее цена зависит от' + NB + 'ставок.' : ''; }
+
+    // купоны
+    o.hasCp = all.length > 0; o.fut = fut.length; const rows4 = couponRows(b, 4), oldN = rows4.length - fut.length, wait = rows4.find((c) => c.status === 'отсечён, ждёт выплаты'); o.cp = rows4; o.oldN = oldN;
+    o.cpTitle = one ? 'Ближайший ваш купон ' + (one.pay.slice(0, 4) === ASOF.slice(0, 4) ? dayMonth(one.pay) : dayMonth(one.pay) + ' ' + one.pay.slice(0, 4) + NB + 'года') + ', ' + money(one.sum) + ' на' + NB + 'облигацию' : 'Купонов больше не' + NB + 'будет';
+    o.cpText = one ? 'Чтобы его получить, облигацией надо владеть ' + dateLong(one.date) + NB + 'года.' + (wait ? ' Купон, который заплатят ' + dayMonth(wait.pay) + ', достанется прежнему владельцу.' : '') : 'Осталось дождаться возврата долга.'; o.cpSmall = (b.link ? 'Ставка будущих купонов неизвестна, здесь стоит последняя объявленная. ' : '') + (oldN ? (oldN === 1 ? 'Показан последний купон, срок которого' : 'Показаны ' + numWord(oldN, 'm') + ' последних ' + plural(oldN, 'купон', 'купона', 'купонов') + ', срок которых') + ' прошёл, и' + NB + 'все предстоящие. ' : '') + 'Если биржа не' + NB + 'публикует полный график, он достроен по' + NB + 'частоте выплат.';
+
+    // прошлое
+    const r = b.ret_1y; o.pastTitle = r == null ? 'Итог за' + NB + 'последние 12' + NB + 'месяцев посчитать не' + NB + 'получилось' : pct(r, 1) === '0,0%' ? 'За' + NB + 'последние 12' + NB + 'месяцев облигация не' + NB + 'принесла ничего' : 'За' + NB + 'последние 12' + NB + 'месяцев облигация ' + (r > 0 ? 'принесла' : 'потеряла') + ' ' + share(r, 1); o.pastLead = r == null ? b.issue_date && b.issue_date > monthsAgo(12) ? 'Облигацию выпустили ' + dateLong(b.issue_date) + NB + 'года, ей ещё нет года.' : 'Для этого нужны сделки около года назад и' + NB + 'в' + NB + 'последний месяц, без' + NB + 'резких скачков цены.' : 'Это уже случилось: изменение цены и' + NB + 'полученные купоны вместе. Обещанная доходность выше' + NB + '— это про' + NB + 'будущее.';
+    const H = b.hist && b.hist.t.length ? b.hist : { t: [], p: [] }; o.hist = H.t.map((t, i) => ({ t, p: H.p[i] })); o.hasHist = H.t.length > 1;
+
+    // показатели
+    const twin = BONDS.find((q) => q !== b && q.isin && q.isin === b.isin), cp = b.coupon_rate ? trim(b.coupon_rate) : b.coupon_type === 'нет данных' ? 'нет данных' : 'нет', F = [
+      ['Заёмщик', who, String(b.issuer_full || b.issuer || '').replace(/(^|[\s(«])"/g, '$1«').replace(/"/g, '»')],
+      ['Код на' + NB + 'бирже', b.code, 'По нему облигацию ищут у' + NB + 'брокера. Биржа ' + b.exchange],
+      ['ISIN', b.isin || '—', twin ? 'Международный номер. Этот выпуск торгуется и' + NB + 'на' + NB + twin.exchange + ':' : 'Международный номер бумаги', twin && bondHref(twin), twin && twin.code],
+      ['Вид выпуска', b.kind || '—', b.board ? (b.exchange === 'AIX' ? 'Как его называет биржа AIX' : 'Площадка на' + NB + 'бирже: ' + b.board) : 'Как его называет биржа'],
+      ['Выпущена', fmtDate(b.issue_date), 'С' + NB + 'этого дня облигация обращается'],
+      ['Вернут долг', fmtDate(b.maturity), b.maturity ? 'Осталось ' + left : 'Дата неизвестна'],
+      ['Номинал', money(b.nominal), 'Столько долга в' + NB + 'одной облигации'],
+      ['Купон', cp, b.coupon_rate ? ({ 'фиксированная': 'Постоянный', 'плавающая': 'Плавающий', 'индексированная': 'Привязан к' + NB + 'другому показателю' }[b.coupon_type] || cap(b.coupon_type || 'Проценты')) + (b.link ? ', дальше изменится' : ', % в' + NB + 'год от' + NB + 'номинала') : b.coupon_type === 'нет данных' ? 'Биржа не' + NB + 'публикует график выплат' : 'Доход' + NB + '— разница между ценой покупки и' + NB + 'номиналом'],
+      ['Цена без' + NB + 'накопленного купона', rate(b.price), (b.price_note ? 'Обычная цена последних дней' : 'Цена последней сделки') + ', % от' + NB + 'номинала'],
+      ['Накопленный купон', rate(b.accrued), 'Часть следующего купона, её доплачивают продавцу'],
+      ['Доходность к' + NB + 'погашению', rate(b.ytm), b.ytm == null ? 'Посчитать нельзя' : (b.short ? 'До' + NB + 'возврата мало времени, цифра случайна' : 'В' + NB + 'год, если держать до' + NB + 'возврата долга') + (b.ytm_calc != null && b.exchange === 'KASE' ? '. Наш расчёт: ' + rate(b.ytm_calc) : '')],
+      ['Государство на' + NB + 'похожий срок', rate(b.gov_yield), 'Доходность его облигаций ' + inMoney(cur)],
+      ['Надбавка к' + NB + 'государству', b.spread == null ? '—' : pp(b.spread, 2), 'Плата за' + NB + 'риск заёмщика'],
+      [depN, bank == null ? '—' : trim(bank), bank == null ? 'Ставки ' + inMoney(cur) + ' у' + NB + 'нас нет' : cur === 'KZT' ? 'По ставке TONIA, под неё банки занимают друг у' + NB + 'друга' : 'Ставка, с' + NB + 'которой мы сравниваем'],
+      ['За' + NB + '12' + NB + 'месяцев', pct(r, 1), 'Изменение цены и' + NB + 'купоны вместе'],
+      ['Последняя сделка', fmtDate(b.last_trade), b.days_since_trade > 0 ? count(b.days_since_trade, 'day') + ' назад' : 'В день обновления данных'],
+      ['Дней со' + NB + 'сделками за' + NB + '12' + NB + 'месяцев', num(b.trade_days_1y), b.trade_days_1y >= 200 ? 'Торгуется почти каждый рабочий день' : b.trade_days_1y >= 60 ? 'Торгуется часто' : b.trade_days_1y >= 12 ? 'Торгуется редко, быстро продать может не' + NB + 'получиться' : 'Почти не' + NB + 'торгуется, продать может быть трудно'],
+      ['Кто может купить', b.retail ? 'любой' : 'не все', b.retail ? 'Доступна обычным инвесторам' : 'Только профессиональные инвесторы'],
+    ].map(([name, value, text, href, lk]) => ({ name, value, text, href: href || '', link: lk || '', tw: String(value).length > 20 ? '42%' : '1%', nw: String(value).length > 20 ? 'normal' : 'nowrap' }));
+    o.facts = [{ col: '1 / span 6', rows: F.slice(0, 9) }, { col: '7 / span 6', rows: F.slice(9) }]; const oneC = b.dirty == null ? null : b.dirty * b.nominal / 100; o.oneC = oneC;
+    o.factTitle = oneC == null ? 'Показатели выпуска' : 'Одна облигация стоит сегодня ' + money(oneC) + (ok ? ', а' + NB + 'долг по' + NB + 'ней ' + money(b.nominal) : '');
+    return (this.memo = o);
+  }
+
+  renderVals() {
+    const S = this.state, F = this.fixed(), b = this.b, cur = b.currency, dec = cashDec(S.amt, cur), set = (o) => () => this.setState(o), back = F.ok ? bondHold(b, S.amt).back : F.oneC, total = F.ok ? num(back, dec) : num(F.oneC, F.oneC % 1 && F.oneC < 1e5 ? 2 : 0), digits = total.replace(/\D/g, '').length, money = (v) => cash(v, cur, dec), n = Math.floor(S.amt / F.oneC + 1e-9);
+    const em = f1((Math.max(digits * 0.4 + (total.length - digits) * 0.08, (measure(total, 100, true, 300) - total.length * 5.5 - (total.length - digits) * 6) / 100) + (F.usd ? 0.35 : 0.16 + measure(F.sym, 46, true, 300) / 100)) * 100) / 100, P = F.hist.filter((p) => !S.term || p.t >= monthsAgo(S.term)), drawn = P.length > 1, all0 = SPANS.filter(([m], i) => i === SPANS.length - 1 || F.hist.some((p) => p.t < monthsAgo(m)));
+    const zones = F.warn.map((t, i) => { const q = /^(.*?«)(.{260,})(».*)$/s.exec(t), cut = q && !S.full; return { t: cut ? q[1] + q[2].slice(0, 200).replace(/\s\S*$/, '') + '…»' : t, more: !!q, open: S.full, name: S.full ? 'Свернуть' : 'Прочитать целиком', pick: set({ full: !S.full }), pt: i ? '11px' : '3px', line: i ? '1px solid #DFE1E6' : '0' }; });
+    const cps = S.all ? F.cp : F.cp.slice(0, F.oldN + 6), hid = F.cp.length - (F.oldN + 6), pay = F.ok ? views([[1232], [1000], [760], [560], [350]], (w) => this.payChart(w, S.amt)) : [], sens = sensRows(b, S.amt), far = Math.max(1e-9, ...sens.map((r) => Math.abs(r.v)));
+    const units = [...new Set(pay.map((p) => p.u))], gainB = back - S.amt;
+    return {
+      ...F, text: S.text, sumW: Math.max(1.6, S.text.replace(/\D/g, '').length * 0.5 + S.text.replace(/\d/g, '').length * 0.3 + 0.25, measure(S.text, 100, true) / 100 + 0.2) + 'em', sumGap: F.usd ? '0' : '6px', sumBad: isNaN(parseSum(S.text)), setSum: (e) => { const t = e.target.value, v = parseSum(t); this.setState(isNaN(v) ? { text: t } : { text: t, amt: v }); }, tidy: () => this.setState((s) => ({ text: showSum(s.amt) })), sumKey: (e) => { if (e.key === 'Enter') e.target.blur(); },
+      total, em, ink: !F.ok ? INK : F.gain >= 0 ? U : INK, deckB: F.ok ? cashSign(gainB, cur, dec) + ', или' + NB + pct(F.gain, 1) + ' за' + NB + F.when + '.' : '',
+      pieces: !F.ok ? (b.dirty == null ? '' : 'Это цена вместе с' + NB + 'накопленным купоном.') : isNaN(parseSum(S.text)) ? 'Впишите сумму цифрами. Пока показан расчёт для ' + money(S.amt) + '.' : n < 1 ? 'Одна облигация стоит ' + small(F.oneC, cur) + ', это больше вашей суммы, а' + NB + 'частями их не' + NB + 'продают. Здесь показано, во' + NB + 'что превратилась' + NB + 'бы такая доля.' : 'По сегодняшней цене на' + NB + 'эту сумму выйдет ' + count(n, 'bond') + ' по' + NB + small(F.oneC, cur) + '. Облигации продают поштучно, а' + NB + 'здесь посчитано на' + NB + 'всю сумму.',
+      hasWarn: zones.length > 0, warns: zones,
+      pay, payAria: F.ok ? 'Сегодня отдаёте ' + money(S.amt) + ', получаете: ' + (() => { const f = this.flows(); return f.length > 8 ? count(f.length, 'payment') + ' с ' + dateLong(f[0].pay) + ' по ' + dateLong(b.maturity) + ', всего ' + money(back) : f.map((q) => dateLong(q.pay) + ' ' + money(S.amt * (q.c + q.d) / 100)).join(', '); })() : '',
+      payCap: 'Один штрих' + NB + '— ' + (units.length === 1 ? money(S.amt * units[0] / 100) : 'равная доля вложенного') + '. Чёрным показано, сколько отдаёте, синим' + NB + '— сколько обещают заплатить' + (F.fut ? ': снизу купоны, над' + NB + 'ними сам долг.' : '.'),
+      sensHead: 'Из ' + money(S.amt) + ' станет', sensList: sens.map((r) => { const up = r.v >= 0, px = 100 + r.v / far * 88; return { text: r.text.replace(/ на (\d) /, ' на' + NB + '$1' + NB), v: pct(r.v, 1), left: money(r.left), x: f1(px), zero: seg(100, 0, 100, 56), bar: Math.abs(px - 100) > 6 ? seg(100, 28, px + (up ? -5 : 5), 28) : 'M0 0', c: up ? U : INK, f: up ? U : '#fff', ink: up ? U : INK }; }),
+      terms: all0.map(([m, name]) => ({ name, on: S.term === m || (!all0.some((q) => q[0] === S.term) && m === 0), pick: set({ term: m }) })), drawn, noChart: F.hasHist ? 'За этот срок было меньше двух сделок, поэтому графика нет. Выберите срок длиннее.' : 'Для графика слишком мало сделок: в' + NB + 'наших данных ' + (F.hist.length ? 'всего одна.' : 'нет ни' + NB + 'одной.'),
+      chart: drawn ? views([[1232, 420], [1000, 400], [760, 380], [560, 380], [350, 360]], (w, h) => this.priceChart(P, w, Math.max(...P.map((p) => p.p)) - Math.min(...P.map((p) => p.p)) < 0.02 ? 190 : h)) : [], chartAria: drawn ? 'Цена вместе с накопленным купоном, % от долга: ' + dateLong(P[0].t) + ' ' + rate(P[0].p) + ', ' + dateLong(P[P.length - 1].t) + ' ' + rate(P[P.length - 1].p) : '',
+      chartCap: 'Цена вместе с' + NB + 'накопленным купоном, в' + NB + 'процентах от' + NB + 'долга; 100%' + NB + '— ровно сам долг. Пила на' + NB + 'графике' + NB + '— это нормально: цена растёт, пока копится купон, и' + NB + 'падает, когда его выплатили.',
+      cps: cps.map((r) => { const old = r.pay <= ASOF, soon = r.status === 'отсечён, ждёт выплаты', next = r === F.cp[F.oldN]; return { id: r.date, pay: dateLong(r.pay), date: dateLong(r.date), payS: fmtDate(r.pay), dateS: fmtDate(r.date), rate: trim(r.rate), part: trim(r.amount, 3), sum: small(r.sum, cur), status: old ? 'выплачен' : soon ? 'ждёт выплаты прежнему владельцу' : next ? 'предстоит, ближайший' : '', c: old || soon ? MUT : INK, w: next ? 550 : 350 }; }),
+      allCp: S.all, moreCp: hid > 1 ? (S.all ? 'Свернуть' : 'Показать ещё ' + count(hid, ['купон', 'купона', 'купонов'])) : '', toggleCp: set({ all: !S.all }),
+    };
+  }
+}
+</script>
